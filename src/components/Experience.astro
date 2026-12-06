@@ -2,60 +2,79 @@
 import ExperienceItem from "./ExperienceItem.astro"
 
 // Datos tomados del CV vigente (CV_PedroChacolla_Programador.pdf).
+// Agrupado por institución y ordenado del más reciente al más antiguo.
 const EXPERIENCIA = [
   {
-    date: "Ago. 2024 — Presente",
-    title: "Tesista — Sistema de Realidad Mixta (Vislumbres)",
     company: "Mi Teleférico — Parque de las Culturas",
-    points: [
-      "Diseñar e implementar una aplicación de realidad mixta con ARCore para el Parque de las Culturas y de la Madre Tierra.",
-      "Documentar el sistema para su entrega como proyecto de grado.",
+    place: "La Paz, Bolivia",
+    period: "Ago. 2024 — Presente",
+    roles: [
+      {
+        title: "Practicante — Soporte de Servidores e Infraestructura",
+        date: "Ene. 2025 — Ago. 2025",
+        points: [
+          "Mantener servidores Linux y administrar servicios de red.",
+          "Monitorear el rendimiento de los servidores con Grafana.",
+        ],
+      },
+      {
+        title: "Tesista — Sistema de Realidad Mixta",
+        date: "Ago. 2024 — Presente",
+        points: [
+          "Diseñar e implementar una aplicación de realidad mixta con ARCore para el Parque de las Culturas y de la Madre Tierra.",
+          "Documentar el sistema para su entrega como proyecto de grado.",
+        ],
+        link: "https://play.google.com/store/apps/details?id=com.univalle.pedrochacolla",
+        linkText: "Ver la app en Google Play",
+      },
     ],
-    link: "https://play.google.com/store/apps/details?id=com.univalle.pedrochacolla",
-    linkText: "Ver la app en Google Play",
-    logo: "https://www.google.com/s2/favicons?domain=teleferico.com.bo&sz=64",
   },
   {
-    date: "Ene. 2025 — Ago. 2025",
-    title: "Practicante — Soporte de Servidores e Infraestructura",
-    company: "Mi Teleférico — Parque de las Culturas",
-    points: [
-      "Mantener servidores Linux y administrar servicios de red.",
-      "Monitorear el rendimiento de los servidores con Grafana.",
-    ],
-    logo: "https://www.google.com/s2/favicons?domain=teleferico.com.bo&sz=64",
-  },
-  {
-    date: "Jun. 2024 — Dic. 2024",
-    title: "Desarrollador Web — Freelance",
     company: "Astrogeomática",
-    points: [
-      "Desplegar y configurar astrogeomatics.com (WordPress, CloudFlare y Nginx).",
-      "Montar una plataforma Moodle de capacitación interna.",
+    place: "La Paz, Bolivia",
+    period: "Jun. 2024 — Dic. 2024",
+    roles: [
+      {
+        title: "Desarrollador Web — Freelance",
+        date: "Jun. 2024 — Dic. 2024",
+        points: [
+          "Desplegar y configurar astrogeomatics.com (WordPress, CloudFlare y Nginx).",
+          "Montar una plataforma Moodle de capacitación interna.",
+        ],
+        link: "https://astrogeomatics.com/",
+        linkText: "Ver el sitio",
+      },
     ],
-    link: "https://astrogeomatics.com/",
-    linkText: "Ver el sitio",
-    logo: "https://www.google.com/s2/favicons?domain=astrogeomatics.com&sz=64",
   },
   {
-    date: "Feb. 2024 — May. 2024",
-    title: "Practicante — Desarrollador Web",
     company: "Centro Boliviano Americano (CBA)",
-    points: [
-      "Desarrollar una plataforma de control de acceso con Angular y .NET Core.",
-      "Implementar Entity Framework, JWT, gestión de roles y auditoría.",
+    place: "La Paz, Bolivia",
+    period: "Feb. 2024 — May. 2024",
+    roles: [
+      {
+        title: "Practicante — Desarrollador Web",
+        date: "Feb. 2024 — May. 2024",
+        points: [
+          "Desarrollar una plataforma de control de acceso con Angular y .NET Core.",
+          "Implementar Entity Framework, JWT, gestión de roles y auditoría.",
+        ],
+      },
     ],
-    logo: "https://www.google.com/s2/favicons?domain=cba.org.bo&sz=64",
   },
   {
-    date: "2022 — Ene. 2024",
-    title: "Auxiliar de Docencia — Lógica y Programación",
     company: "Universidad Privada del Valle (Univalle)",
-    points: [
-      "Dictar clases prácticas y diseñar evaluaciones.",
-      "Dar tutoría individual a estudiantes de primer año de Ingeniería de Sistemas.",
+    place: "La Paz, Bolivia",
+    period: "2022 — Ene. 2024",
+    roles: [
+      {
+        title: "Auxiliar de Docencia — Lógica y Programación",
+        date: "2022 — Ene. 2024",
+        points: [
+          "Dictar clases prácticas y diseñar evaluaciones.",
+          "Dar tutoría individual a estudiantes de primer año de Ingeniería de Sistemas.",
+        ],
+      },
     ],
-    logo: "https://www.google.com/s2/favicons?domain=univalle.edu&sz=64",
   },
 ]
 ---

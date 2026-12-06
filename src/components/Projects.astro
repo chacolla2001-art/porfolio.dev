@@ -4,144 +4,241 @@ import Link from "./icons/Link.astro"
 import LinkButton from "./LinkButton.astro"
 
 // Los 12 proyectos del CV. Código en github.com/chacolla2001-art y demo en Vercel.
+// Fechas: primer y último commit del repositorio. Cifras: contadas en el código de cada repo.
+// Las empresas de los datos de ejemplo (SurtiBolivia, NovaTech, OpsBoard) son ficticias.
 const GH = "https://github.com/chacolla2001-art/"
-const PROYECTOS = [
+
+interface Proyecto {
+  title: string
+  repo: string
+  demo: string
+  image?: string // sin imagen = «En mantenimiento»
+  color: string // color de marca del sistema
+  period: string
+  context: string
+  description: string
+  data: string[]
+  tags: string[]
+}
+
+const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
   {
-    title: "SMB Commerce Platform",
-    description: "Tienda en línea para pequeños negocios con catálogo, carrito y pagos con Stripe.",
-    repo: "smb-commerce-platform",
-    demo: "https://smb-commerce-platform.vercel.app",
-    image: "/projects/surtibolivia-ecommerce.webp",
-    tags: ["Next.js", "Prisma", "PostgreSQL", "Stripe"],
+    mes: "Abril 2026",
+    proyectos: [
+      {
+        title: "Novatech RRHH",
+        repo: "novatech-rrhh",
+        demo: "https://novatech-rrhh.vercel.app",
+        image: "/projects/novatech-rrhh.png",
+        color: "#1F5F8B",
+        period: "15 – 20 abr. 2026",
+        context: "Recursos humanos de una empresa de servicios ficticia en La Paz: 20 empleados en 9 departamentos, planilla en bolivianos.",
+        description: "Sistema de recursos humanos para gestionar empleados, asistencia, permisos, planilla, contratos y reportes.",
+        data: ["21 pantallas", "23 rutas de API", "29 modelos de datos"],
+        tags: ["Next.js 14", "Prisma", "PostgreSQL (Neon)", "NextAuth"],
+      },
+      {
+        title: "Novatech Contabilidad",
+        repo: "novatech-contabilidad",
+        demo: "https://novatech-contabilidad.vercel.app",
+        image: "/projects/novatech-contabilidad.png",
+        color: "#24426B",
+        period: "15 – 20 abr. 2026",
+        context: "Contabilidad de la misma empresa ficticia: plan de cuentas, libros y facturación con montos en bolivianos.",
+        description: "Módulo contable para registrar ingresos y egresos, asientos, libro diario y mayor, facturas y reportes.",
+        data: ["36 pantallas", "55 rutas de API", "31 tablas"],
+        tags: ["Nuxt 4", "Vue 3", "Prisma", "PostgreSQL (Neon)", "Chart.js"],
+      },
+      {
+        title: "Habit Tracker React Native",
+        repo: "habit-tracker-reactnative",
+        demo: "https://habit-tracker-reactnative.vercel.app",
+        image: "/projects/habit-tracker-reactnative.png",
+        color: "#B8731F",
+        period: "14 – 20 abr. 2026",
+        context: "App personal que guarda los datos en el propio dispositivo; la versión web se genera con Expo.",
+        description: "App móvil para registrar y seguir hábitos diarios, con racha, calendario, logros y estadísticas.",
+        data: ["7 pantallas", "6 categorías de hábitos", "Sin servidor"],
+        tags: ["React Native", "Expo", "TypeScript"],
+      },
+      {
+        title: "Habit Tracker Flutter",
+        repo: "habit-tracker-flutter",
+        demo: "https://habit-tracker-flutter-rho.vercel.app",
+        color: "#3D5A80",
+        period: "14 – 21 abr. 2026",
+        context: "La misma app de hábitos, hecha con Flutter. La demo publicada muestra solo la página de presentación.",
+        description: "La misma app de hábitos, hecha con Flutter y el patrón Provider.",
+        data: ["7 pantallas", "Prueba de widgets incluida"],
+        tags: ["Flutter", "Dart", "Provider"],
+      },
+    ],
   },
   {
-    title: "Retail Inventory Platform",
-    description: "Control de inventario y stock para tiendas, con usuarios y roles.",
-    repo: "retail-inventory-platform",
-    demo: "https://retail-inventory-platform-gamma.vercel.app",
-    image: "/projects/inventario-surtibolivia.webp",
-    tags: ["Next.js", "Prisma", "PostgreSQL"],
-  },
-  {
-    title: "Marketing Content Platform",
-    description: "Gestión y planificación de contenido para campañas de marketing.",
-    repo: "marketing-content-platform",
-    demo: "https://marketing-content-platform-seven.vercel.app",
-    image: "/projects/marketing-content-platform.png",
-    tags: ["Next.js", "MongoDB", "JWT"],
-  },
-  {
-    title: "Realtime Ops Dashboard",
-    description: "Panel de operaciones con métricas y gráficos en tiempo real.",
-    repo: "realtime-ops-dashboard",
-    demo: "https://realtime-ops-dashboard.vercel.app",
-    image: "/projects/realtime-dashboard.webp",
-    tags: ["Next.js", "MongoDB", "WebSockets"],
-  },
-  {
-    title: "Web Quality Test Suite",
-    description: "Conjunto de pruebas automatizadas para verificar la calidad de sitios web.",
-    repo: "web-quality-test-suite",
-    demo: "https://web-quality-test-suite.vercel.app",
-    image: "/projects/qa-test-suite.webp",
-    tags: ["Angular", "Node.js", "Jasmine", "Karma"],
-  },
-  {
-    title: "Novatech RRHH",
-    description: "Sistema de recursos humanos para gestionar empleados y datos del personal.",
-    repo: "novatech-rrhh",
-    demo: "https://novatech-rrhh.vercel.app",
-    image: "/projects/novatech-rrhh.webp",
-    tags: ["Next.js", "Prisma", "PostgreSQL"],
-  },
-  {
-    title: "Novatech Contabilidad",
-    description: "Módulo contable para registrar ingresos y egresos y ver reportes.",
-    repo: "novatech-contabilidad",
-    demo: "https://novatech-contabilidad.vercel.app",
-    image: "/projects/novatech-contabilidad.webp",
-    tags: ["Nuxt", "Vue 3", "Prisma", "PostgreSQL"],
-  },
-  {
-    title: "Collaborative Workboard",
-    description: "Tablero colaborativo con actualizaciones en vivo entre usuarios.",
-    repo: "collaborative-workboard",
-    demo: "https://collaborative-workboard.vercel.app",
-    image: "/projects/collaborative-workboard.webp",
-    tags: ["Next.js", "MongoDB", "WebSockets"],
-  },
-  {
-    title: "SaaS Auth Service",
-    description: "Servicio de autenticación con JWT y control de acceso por roles.",
-    repo: "saas-auth-service",
-    demo: "https://saas-auth-service.vercel.app",
-    image: "/projects/saas-auth-service.png",
-    tags: ["Next.js", "JWT", "Roles", "PostgreSQL"],
-  },
-  {
-    title: "KPI Observability Platform",
-    description: "Recolección y visualización de indicadores (KPI) en tableros de Grafana.",
-    repo: "kpi-observability-platform",
-    demo: "https://kpi-observability-platform.vercel.app",
-    image: "/projects/kpi-observability-platform.png",
-    tags: ["Grafana", "KPI", "Vercel"],
-  },
-  {
-    title: "Habit Tracker React Native",
-    description: "App móvil para registrar y seguir hábitos diarios.",
-    repo: "habit-tracker-reactnative",
-    demo: "https://habit-tracker-reactnative.vercel.app",
-    image: "/projects/habit-tracker-reactnative.png",
-    tags: ["React Native", "Móvil"],
-  },
-  {
-    title: "Habit Tracker Flutter",
-    description: "La misma app de hábitos, hecha con Flutter.",
-    repo: "habit-tracker-flutter",
-    demo: "https://habit-tracker-flutter-rho.vercel.app",
-    image: "/projects/habit-tracker-flutter.png",
-    tags: ["Flutter", "Dart", "Móvil"],
+    mes: "Marzo 2026",
+    proyectos: [
+      {
+        title: "Web Quality Test Suite",
+        repo: "web-quality-test-suite",
+        demo: "https://web-quality-test-suite.vercel.app",
+        image: "/projects/web-quality-test-suite.png",
+        color: "#0E7490",
+        period: "19 mar. – 20 abr. 2026",
+        context: "Prueba contra las APIs reales de SMB Commerce y Retail Inventory, dos de los proyectos de este portafolio.",
+        description: "Conjunto de pruebas automatizadas para verificar la calidad de sitios web, con historial y reportes.",
+        data: ["10 suites", "88 pruebas definidas", "16 pantallas"],
+        tags: ["Angular 17", "TypeScript", "Jest", "Chart.js"],
+      },
+      {
+        title: "KPI Observability Platform",
+        repo: "kpi-observability-platform",
+        demo: "https://kpi-observability-platform.vercel.app",
+        image: "/projects/kpi-observability-platform.png",
+        color: "#9B2C5E",
+        period: "19 mar. – 20 abr. 2026",
+        context: "Junta 18 indicadores de negocio y de sistema (ventas, conversión, errores 5xx, tiempo de respuesta) con 30 días de datos.",
+        description: "Recolección y visualización de indicadores (KPI) en un panel web y en tableros de Grafana.",
+        data: ["18 indicadores", "8 pantallas", "3 tablas"],
+        tags: ["Python", "Flask", "PostgreSQL (Neon)", "Grafana"],
+      },
+      {
+        title: "SMB Commerce Platform",
+        repo: "smb-commerce-platform",
+        demo: "https://smb-commerce-platform.vercel.app",
+        image: "/projects/smb-commerce-platform.png",
+        color: "#2E7D4F",
+        period: "18 mar. – 20 abr. 2026",
+        context: "SurtiBolivia, un supermercado en línea ficticio de La Paz: 36 productos con precios en bolivianos y 15 pedidos de ejemplo.",
+        description: "Tienda en línea para pequeños negocios con catálogo, carrito, cupones, panel de administración y pagos con Stripe.",
+        data: ["30 pantallas", "39 rutas de API", "25 modelos de datos"],
+        tags: ["Next.js 14", "Prisma", "PostgreSQL (Neon)", "Stripe"],
+      },
+      {
+        title: "Retail Inventory Platform",
+        repo: "retail-inventory-platform",
+        demo: "https://retail-inventory-platform-gamma.vercel.app",
+        image: "/projects/retail-inventory-platform.png",
+        color: "#A85A1B",
+        period: "18 mar. – 20 abr. 2026",
+        context: "El inventario del mismo supermercado: comparte base de datos con la tienda, 2.863 unidades en 36 productos.",
+        description: "Control de inventario y stock para tiendas, con movimientos, alertas de stock bajo, usuarios y roles.",
+        data: ["10 pantallas", "10 rutas de API", "3 roles"],
+        tags: ["Next.js 14", "Prisma", "PostgreSQL (Neon)", "NextAuth"],
+      },
+      {
+        title: "Marketing Content Platform",
+        repo: "marketing-content-platform",
+        demo: "https://marketing-content-platform-seven.vercel.app",
+        image: "/projects/marketing-content-platform.png",
+        color: "#B84A32",
+        period: "18 mar. – 6 dic. 2026",
+        context: "Agencia de marketing ficticia: 12 publicaciones, 7 campañas y 15 contactos de ejemplo.",
+        description: "Gestión y planificación de contenido para campañas de marketing, con calendario, audiencias y analíticas.",
+        data: ["21 pantallas", "28 rutas de API", "11 modelos de datos"],
+        tags: ["Next.js 14", "MongoDB", "JWT"],
+      },
+      {
+        title: "Realtime Ops Dashboard",
+        repo: "realtime-ops-dashboard",
+        demo: "https://realtime-ops-dashboard.vercel.app",
+        image: "/projects/realtime-ops-dashboard.png",
+        color: "#C08A0E",
+        period: "18 mar. – 20 abr. 2026",
+        context: "Centro de operaciones ficticio: 30 incidencias con severidad, tiempo de resolución y reglas de alerta.",
+        description: "Panel de operaciones con incidencias, alertas, SLA y gráficos que se actualizan cada 30 segundos.",
+        data: ["18 pantallas", "19 rutas de API", "5 reglas de alerta"],
+        tags: ["Next.js 14", "MongoDB", "Chart.js"],
+      },
+      {
+        title: "Collaborative Workboard",
+        repo: "collaborative-workboard",
+        demo: "https://collaborative-workboard.vercel.app",
+        image: "/projects/collaborative-workboard.png",
+        color: "#0F766E",
+        period: "18 mar. – 20 abr. 2026",
+        context: "Tablero Kanban de un equipo ficticio, con tareas asignadas por persona y prioridad.",
+        description: "Tablero colaborativo con actualizaciones en vivo entre usuarios.",
+        data: ["7 pantallas", "12 rutas de API", "Tiempo real con Pusher"],
+        tags: ["Next.js 14", "MongoDB", "Pusher"],
+      },
+      {
+        title: "SaaS Auth Service",
+        repo: "saas-auth-service",
+        demo: "https://saas-auth-service.vercel.app",
+        image: "/projects/saas-auth-service.png",
+        color: "#8E2B4E",
+        period: "18 mar. – 20 abr. 2026",
+        context: "Base de autenticación para un producto SaaS: sesiones, roles y registro de auditoría por organización.",
+        description: "Servicio de autenticación con JWT y control de acceso por roles.",
+        data: ["13 rutas de API", "5 modelos de datos", "Tokens de acceso y renovación"],
+        tags: ["Next.js 14", "JWT", "Prisma", "PostgreSQL (Neon)"],
+      },
+    ],
   },
 ]
 ---
 
-<div class="grid gap-6 mt-10 sm:grid-cols-2">
+<div class="mt-10 space-y-14">
   {
-    PROYECTOS.map((p) => (
-      <article
-        data-anim
-        class="flex flex-col overflow-hidden transition border group rounded-xl bg-panel border-linea hover:border-acento/50 hover:-translate-y-0.5"
-      >
-        <a href={p.demo} target="_blank" rel="noopener noreferrer" class="block overflow-hidden border-b aspect-[16/10] border-linea bg-fondo" aria-label={`Abrir la demo de ${p.title}`}>
-          <img
-            alt={`Captura de ${p.title}`}
-            src={p.image}
-            width="640"
-            height="400"
-            loading="lazy"
-            class="object-cover object-top w-full h-full transition duration-500 group-hover:scale-[1.03]"
-          />
-        </a>
-        <div class="flex flex-col flex-1 p-5">
-          <h3 class="text-lg font-semibold text-tinta">{p.title}</h3>
-          <p class="mt-1.5 text-suave">{p.description}</p>
-          <ul class="flex flex-wrap gap-1.5 mt-3">
-            {p.tags.map((t) => (
-              <li class="px-2 py-0.5 text-xs font-medium border rounded-md border-linea text-suave">{t}</li>
-            ))}
-          </ul>
-          <footer class="flex gap-3 pt-5 mt-auto">
-            <LinkButton href={p.demo} primary>
-              <Link class="size-4" />
-              Demo
-            </LinkButton>
-            <LinkButton href={GH + p.repo}>
-              <GitHub class="size-4" />
-              Código
-            </LinkButton>
-          </footer>
+    GRUPOS.map((g) => (
+      <section>
+        <h3 data-anim class="flex items-center gap-3 mb-6 text-sm font-semibold tracking-widest uppercase text-suave">
+          <span>{g.mes}</span>
+          <span class="flex-1 h-px bg-linea" />
+          <span class="font-normal normal-case tracking-normal">{g.proyectos.length} proyectos</span>
+        </h3>
+        <div class="grid gap-6 sm:grid-cols-2">
+          {g.proyectos.map((p) => (
+            <article
+              data-anim
+              class="flex flex-col overflow-hidden transition border group rounded-xl bg-panel border-linea hover:border-acento/50 hover:-translate-y-0.5"
+            >
+              {p.image ? (
+                <a href={p.demo} target="_blank" rel="noopener noreferrer" class="block overflow-hidden border-b aspect-[16/10] border-linea bg-fondo" aria-label={`Abrir la demo de ${p.title}`}>
+                  <img alt={`Panel de ${p.title}`} src={p.image} width="640" height="400" loading="lazy" class="object-cover object-top w-full h-full transition duration-500 group-hover:scale-[1.03]" />
+                </a>
+              ) : (
+                <div class="flex flex-col items-center justify-center gap-2 border-b aspect-[16/10] border-linea bg-fondo text-suave">
+                  <span class="px-3 py-1 text-xs font-semibold tracking-wide uppercase border rounded-full border-linea">En mantenimiento</span>
+                  <span class="text-sm">La captura del panel estará disponible pronto.</span>
+                </div>
+              )}
+              <div class="flex flex-col flex-1 p-5">
+                <div class="flex items-center justify-between gap-3">
+                  <h4 class="flex items-center gap-2 text-lg font-semibold text-tinta">
+                    <span class="flex-shrink-0 rounded-full size-2.5" style={`background:${p.color}`} title={`Color del sistema: ${p.color}`} />
+                    {p.title}
+                  </h4>
+                  <span class="text-xs text-suave whitespace-nowrap">{p.period}</span>
+                </div>
+                <p class="mt-2 text-tinta/90">{p.description}</p>
+                <p class="mt-2 text-sm text-suave">{p.context}</p>
+                <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-sm font-medium text-acento">
+                  {p.data.map((d) => <li>{d}</li>)}
+                </ul>
+                <ul class="flex flex-wrap gap-1.5 mt-3">
+                  {p.tags.map((t) => (
+                    <li class="px-2 py-0.5 text-xs font-medium border rounded-md border-linea text-suave">{t}</li>
+                  ))}
+                </ul>
+                <footer class="flex gap-3 pt-5 mt-auto">
+                  <LinkButton href={p.demo} primary>
+                    <Link class="size-4" />
+                    Demo
+                  </LinkButton>
+                  <LinkButton href={GH + p.repo}>
+                    <GitHub class="size-4" />
+                    Código
+                  </LinkButton>
+                </footer>
+              </div>
+            </article>
+          ))}
         </div>
-      </article>
+      </section>
     ))
   }
 </div>
+<p data-anim class="mt-8 text-sm text-suave">
+  Cada demo muestra en su pantalla de acceso un usuario de prueba. Las empresas y personas de los datos de ejemplo son ficticias.
+</p>

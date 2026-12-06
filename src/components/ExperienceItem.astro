@@ -1,50 +1,55 @@
 ---
 import LinkInline from "./LinkInline.astro"
 
-interface Props {
+interface Role {
   title: string
-  company: string
+  date: string
   points: string[]
   link?: string
   linkText?: string
-  date: string
-  logo?: string
 }
 
-const { title, company, points, link, linkText = "Saber más", date, logo } = Astro.props
+interface Props {
+  company: string
+  place: string
+  period: string
+  roles: Role[]
+}
+
+const { company, place, period, roles } = Astro.props
 ---
 
-<span class="absolute -left-[31px] top-7 size-3 rounded-full border-2 border-fondo bg-acento"></span>
+<span class="absolute -left-[31px] top-6 size-3 rounded-full border-2 border-fondo bg-acento"></span>
 <div class="p-5 border rounded-xl bg-panel border-linea transition hover:border-acento/50">
-  <div class="flex items-start justify-between gap-4">
-    <div>
-      <time class="text-xs font-semibold tracking-wide uppercase text-acento">{date}</time>
-      <h3 class="mt-1 text-lg font-semibold text-tinta">{title}</h3>
-      <h4 class="text-suave">{company}</h4>
-    </div>
-    {
-      logo && (
-        <img
-          src={logo}
-          alt=""
-          width="40"
-          height="40"
-          class="flex-shrink-0 object-contain p-1 bg-white rounded-lg size-10 border border-linea"
-          loading="lazy"
-          onerror="this.style.display='none'"
-        />
-      )
-    }
+  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+    <h3 class="text-lg font-semibold text-tinta">{company}</h3>
+    <time class="text-xs font-semibold tracking-wide uppercase text-acento">{period}</time>
   </div>
-  <ul class="mt-3 space-y-1.5 text-suave">
+  <p class="text-sm text-suave">{place}</p>
+
+  <div class="mt-4 space-y-5">
     {
-      points.map((p) => (
-        <li class="flex gap-2">
-          <span class="mt-2 size-1.5 flex-shrink-0 rounded-full bg-acento/70" />
-          <span>{p}</span>
-        </li>
+      roles.map((role) => (
+        <div class:list={[roles.length > 1 && "pl-4 border-l-2 border-linea"]}>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h4 class="font-medium text-tinta">{role.title}</h4>
+            {roles.length > 1 && <span class="text-xs text-suave">{role.date}</span>}
+          </div>
+          <ul class="mt-2 space-y-1.5 text-suave">
+            {role.points.map((p) => (
+              <li class="flex gap-2">
+                <span class="mt-2 size-1.5 flex-shrink-0 rounded-full bg-acento/70" />
+                <span>{p}</span>
+              </li>
+            ))}
+          </ul>
+          {role.link && (
+            <div class="mt-2 text-sm">
+              <LinkInline href={role.link}>{role.linkText ?? "Saber más"} →</LinkInline>
+            </div>
+          )}
+        </div>
       ))
     }
-  </ul>
-  {link && <div class="mt-3 text-sm"><LinkInline href={link}>{linkText} →</LinkInline></div>}
+  </div>
 </div>
