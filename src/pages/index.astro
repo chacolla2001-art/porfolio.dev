@@ -1,57 +1,50 @@
 ---
 import Layout from "@/layouts/Layout.astro"
 
-import AboutMe from "@/components/AboutMe.astro"
 import Briefcase from "@/components/icons/Briefcase.astro"
 import CodeIcon from "@/components/icons/Code.astro"
+import Education from "@/components/Education.astro"
 import Experience from "@/components/Experience.astro"
+import Hero from "@/components/Hero.astro"
 import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
 import SectionContainer from "@/components/SectionContainer.astro"
-import Hero from "@/components/Hero.astro"
+import Skills from "@/components/Skills.astro"
+
+const h2 = "flex items-center gap-x-3 text-3xl font-semibold text-tinta"
 ---
 
 <Layout
-  title="Pedro Chacolla - Desarrollador Full Stack | La Paz, Bolivia"
-  description="Portfolio de Pedro Abad Chacolla Espinoza. Desarrollador Full Stack con +3 anos de experiencia. Especializado en Next.js, Angular, Kotlin, Prisma y despliegues en Vercel."
+  title="Pedro Chacolla — Desarrollador de Software | La Paz, Bolivia"
+  description="Pedro Abad Chacolla Espinoza, egresado de Ingeniería de Sistemas. Desarrollo web (Next.js, Angular, .NET Core), realidad mixta con ARCore y soporte de servidores Linux. Portafolio con 12 proyectos desplegados."
 >
   <main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
+    <SectionContainer class="pt-28 pb-16 md:pt-40 md:pb-24">
       <Hero />
     </SectionContainer>
     <div class="space-y-24">
-    <SectionContainer id="experiencia">
-      <h2
-        class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-black/80 dark:text-white"
-        data-anim="anim-fade-right"
-      >
-        <Briefcase class="size-8" />
-        Experiencia laboral
-      </h2>
-      <Experience />
-    </SectionContainer>
+      <SectionContainer id="experiencia">
+        <h2 class={h2} data-anim><Briefcase class="size-7 text-acento" />Experiencia profesional</h2>
+        <Experience />
+      </SectionContainer>
 
-    <SectionContainer id="proyectos">
-      <h2
-        class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-black/80 dark:text-white"
-        data-anim="anim-fade-right"
-      >
-        <CodeIcon class="size-7" />
-        Proyectos
-      </h2>
-      <Projects />
-    </SectionContainer>
+      <SectionContainer id="proyectos">
+        <h2 class={h2} data-anim><CodeIcon class="size-7 text-acento" />Proyectos personales</h2>
+        <p class="mt-3 text-suave" data-anim>
+          Doce aplicaciones desplegadas en Vercel, con código público en GitHub.
+        </p>
+        <Projects />
+      </SectionContainer>
 
-    <SectionContainer id="sobre-mi">
-      <h2
-        class="flex items-center mb-6 text-3xl font-semibold gap-x-8 text-black/80 dark:text-white"
-        data-anim="anim-fade-right"
-      >
-        <ProfileCheck class="size-8" />
-        Sobre mí
-      </h2>
-      <AboutMe />
-    </SectionContainer>
-  </div>
+      <SectionContainer id="habilidades">
+        <h2 class={h2} data-anim><CodeIcon class="size-7 text-acento" />Habilidades técnicas</h2>
+        <Skills />
+      </SectionContainer>
+
+      <SectionContainer id="formacion">
+        <h2 class={h2} data-anim><ProfileCheck class="size-7 text-acento" />Formación y certificaciones</h2>
+        <Education />
+      </SectionContainer>
+    </div>
   </main>
 </Layout>

@@ -1,270 +1,147 @@
 ---
 import GitHub from "./icons/GitHub.astro"
-import NextJS from "./icons/NextJS.astro"
-import Tailwind from "./icons/Tailwind.astro"
-import Angular from "./icons/Angular.astro"
-import Kotlin from "./icons/Kotlin.astro"
-import Vercel from "./icons/Vercel.astro"
 import Link from "./icons/Link.astro"
 import LinkButton from "./LinkButton.astro"
-import Prisma from "./icons/Prisma.astro"
-import NodeJS from "./icons/NodeJS.astro"
-import MongoDB from "./icons/MongoDB.astro"
-import DotNet from "./icons/DotNet.astro"
-import Puppeteer from "./icons/Puppeteer.astro"
-import Nuxt from "./icons/Nuxt.astro"
-import PostgreSQL from "./icons/PostgreSQL.astro"
-import Flutter from "./icons/Flutter.astro"
-import PHP from "./icons/PHP.astro"
-import MySQL from "./icons/MySQL.astro"
 
-const TAGS = {
-  NEXT: {
-    name: "Next.js",
-    class: "bg-black text-white",
-    icon: NextJS,
-  },
-  TAILWIND: {
-    name: "Tailwind CSS",
-    class: "bg-[#003159] text-white",
-    icon: Tailwind,
-  },
-  ANGULAR: {
-    name: "Angular",
-    class: "bg-[#DD0031] text-white",
-    icon: Angular,
-  },
-  KOTLIN: {
-    name: "Kotlin",
-    class: "bg-[#7F52FF] text-white",
-    icon: Kotlin,
-  },
-  VERCEL: {
-    name: "Vercel",
-    class: "bg-black text-white",
-    icon: Vercel,
-  },
-  PRISMA: {
-    name: "Prisma",
-    class: "bg-[#2D3748] text-white",
-    icon: Prisma,
-  },
-  NEON: {
-    name: "Neon DB",
-    class: "bg-[#00E699] text-black",
-    icon: PostgreSQL,
-  },
-  NODE: {
-    name: "Node.js",
-    class: "bg-[#339933] text-white",
-    icon: NodeJS,
-  },
-  MONGODB: {
-    name: "MongoDB",
-    class: "bg-[#47A248] text-white",
-    icon: MongoDB,
-  },
-  DOTNET: {
-    name: ".NET Core",
-    class: "bg-[#512BD4] text-white",
-    icon: DotNet,
-  },
-  PUPPETEER: {
-    name: "Puppeteer",
-    class: "bg-[#00D8A2] text-black",
-    icon: Puppeteer,
-  },
-  NUXT: {
-    name: "Nuxt 4",
-    class: "bg-[#00DC82] text-black",
-    icon: Nuxt,
-  },
-  POSTGRESQL: {
-    name: "PostgreSQL",
-    class: "bg-[#336791] text-white",
-    icon: PostgreSQL,
-  },
-  FLUTTER: {
-    name: "Flutter",
-    class: "bg-[#027DFD] text-white",
-    icon: Flutter,
-  },
-  PHP: {
-    name: "PHP 8",
-    class: "bg-[#777BB4] text-white",
-    icon: PHP,
-  },
-  MYSQL: {
-    name: "MySQL",
-    class: "bg-[#4479A1] text-white",
-    icon: MySQL,
-  },
-}
-
-const STACKS = [
+// Los 12 proyectos del CV. Código en github.com/chacolla2001-art y demo en Vercel.
+const GH = "https://github.com/chacolla2001-art/"
+const PROYECTOS = [
   {
-    name: "Next.js Full-Stack (Next.js + Prisma + PostgreSQL + Tailwind)",
-    projects: [
-      {
-        title: "SurtiBolivia E-Commerce",
-        description:
-          "Plataforma e-commerce completa con catálogo de productos, carrito de compras, pasarela de pagos Stripe, panel de administración, gestión de vendors, sistema de reviews, cupones de descuento, flash deals, sección de Moda Boliviana por departamento y búsqueda avanzada con Ctrl+K. Autenticación con NextAuth y base de datos PostgreSQL en Neon.",
-        link: "https://smb-commerce-platform.vercel.app",
-        image: "/projects/surtibolivia-ecommerce.webp",
-        tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.PRISMA, TAGS.NEON, TAGS.VERCEL],
-      },
-      {
-        title: "Inventario SurtiBolivia",
-        description:
-          "Sistema de gestión de inventario empresarial. Control de stock en tiempo real, movimientos de entrada/salida con historial, alertas de stock bajo, gestión de usuarios por roles (admin, gestor, empleado), subida de imágenes, búsqueda y filtros avanzados. Comparte base de datos con el e-commerce para sincronización automática.",
-        link: "https://retail-inventory-platform-gamma.vercel.app",
-        image: "/projects/inventario-surtibolivia.webp",
-        tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.PRISMA, TAGS.NEON, TAGS.VERCEL],
-      },
-      {
-        title: "NovaTech RRHH — Recursos Humanos",
-        description:
-          "Sistema completo de gestión de recursos humanos. Administración de empleados, departamentos, cálculo de nóminas, control de asistencias, reportes analíticos y dashboard interactivo. Autenticación segura y gestión de roles.",
-        link: "https://novatech-rrhh.vercel.app",
-        image: "/projects/novatech-rrhh.webp",
-        tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.PRISMA, TAGS.NEON, TAGS.VERCEL],
-      },
-      {
-        title: "Dashboard Analítica en Tiempo Real",
-        description:
-          "Panel de visualización en tiempo real con WebSockets y Pusher. Gráficas interactivas con Chart.js, filtros dinámicos, exportación CSV/PDF. Arquitectura orientada a eventos con actualizaciones push instantáneas.",
-        link: "https://realtime-ops-dashboard.vercel.app",
-        image: "/projects/realtime-dashboard.webp",
-        tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.MONGODB, TAGS.VERCEL],
-      },
-      {
-        title: "Collaborative Workboard",
-        description:
-          "Tablero Kanban colaborativo en tiempo real con drag & drop, asignación de tareas, WebSockets con Pusher para sincronización entre usuarios, notificaciones en vivo y filtros por estado y prioridad.",
-        link: "https://collaborative-workboard.vercel.app",
-        image: "/projects/collaborative-workboard.webp",
-        tags: [TAGS.NEXT, TAGS.TAILWIND, TAGS.MONGODB, TAGS.VERCEL],
-      },
-    ],
+    title: "SMB Commerce Platform",
+    description: "Tienda en línea para pequeños negocios con catálogo, carrito y pagos con Stripe.",
+    repo: "smb-commerce-platform",
+    demo: "https://smb-commerce-platform.vercel.app",
+    image: "/projects/surtibolivia-ecommerce.webp",
+    tags: ["Next.js", "Prisma", "PostgreSQL", "Stripe"],
   },
   {
-    name: "Nuxt Full-Stack (Nuxt 4 + Vue 3 + Prisma + PostgreSQL)",
-    projects: [
-      {
-        title: "NovaTech Contabilidad",
-        description:
-          "Sistema de contabilidad empresarial con plan de cuentas, libro diario, libro mayor, balance general y estado de resultados. Dashboard con gráficas Chart.js, autenticación JWT y gestión de períodos contables.",
-        link: "https://novatech-contabilidad.vercel.app",
-        image: "/projects/novatech-contabilidad.webp",
-        tags: [TAGS.NUXT, TAGS.TAILWIND, TAGS.PRISMA, TAGS.POSTGRESQL, TAGS.VERCEL],
-      },
-    ],
+    title: "Retail Inventory Platform",
+    description: "Control de inventario y stock para tiendas, con usuarios y roles.",
+    repo: "retail-inventory-platform",
+    demo: "https://retail-inventory-platform-gamma.vercel.app",
+    image: "/projects/inventario-surtibolivia.webp",
+    tags: ["Next.js", "Prisma", "PostgreSQL"],
   },
   {
-    name: "MEAN Stack (MongoDB + Express + Angular + Node.js)",
-    projects: [
-      {
-        title: "QA Test Suite",
-        description:
-          "Suite profesional de testing y QA para todo el ecosistema SurtiBolivia. 10 suites con +90 tests reales contra APIs de producción. Dashboard con métricas en tiempo real, historial de ejecuciones, modo oscuro, sistema de notificaciones, configuración avanzada, atajos de teclado y exportación CSV.",
-        link: "https://web-quality-test-suite.vercel.app",
-        image: "/projects/qa-test-suite.webp",
-        tags: [TAGS.ANGULAR, TAGS.NODE, TAGS.VERCEL],
-      },
-    ],
+    title: "Marketing Content Platform",
+    description: "Gestión y planificación de contenido para campañas de marketing.",
+    repo: "marketing-content-platform",
+    demo: "https://marketing-content-platform-seven.vercel.app",
+    image: "/projects/marketing-content-platform.png",
+    tags: ["Next.js", "MongoDB", "JWT"],
   },
   {
-    name: "Móvil & Backend Web (Flutter · Kotlin · PHP + MySQL)",
-    projects: [
-      {
-        title: "Habit Tracker Flutter",
-        description:
-          "App de seguimiento de hábitos cross-platform desarrollada con Flutter y Dart. Streaks automáticos, estadísticas de progreso, notificaciones y Material You. Arquitectura con Provider pattern y shared_preferences.",
-        link: "https://habit-tracker-flutter-rho.vercel.app",
-        github: "https://github.com/Rybak2001/habit-tracker-flutter",
-        image: "/projects/habit-tracker-flutter.webp",
-        tags: [TAGS.FLUTTER, TAGS.VERCEL],
-      },
-      {
-        title: "Habit Tracker Android",
-        description:
-          "App Android nativa con Kotlin, arquitectura MVVM, Room DB para persistencia local, LiveData para reactividad y Material You. Gestión completa de hábitos con histórico de completados y estadísticas.",
-        github: "https://github.com/Rybak2001/habit-tracker-android",
-        image: "/projects/habit-tracker-android.webp",
-        tags: [TAGS.KOTLIN],
-      },
-      {
-        title: "PHP MySQL Panel",
-        description:
-          "Panel de gestión de productos con CRUD completo en PHP nativo, PDO MySQL, autenticación por sesión y API REST serverless. Interfaz dark-mode responsiva. Desplegado en Vercel con runtime vercel-php.",
-        link: "https://php-mysql-panel.vercel.app",
-        github: "https://github.com/Rybak2001/php-mysql-panel",
-        image: "/projects/php-mysql-panel.webp",
-        tags: [TAGS.PHP, TAGS.MYSQL, TAGS.VERCEL],
-      },
-    ],
+    title: "Realtime Ops Dashboard",
+    description: "Panel de operaciones con métricas y gráficos en tiempo real.",
+    repo: "realtime-ops-dashboard",
+    demo: "https://realtime-ops-dashboard.vercel.app",
+    image: "/projects/realtime-dashboard.webp",
+    tags: ["Next.js", "MongoDB", "WebSockets"],
+  },
+  {
+    title: "Web Quality Test Suite",
+    description: "Conjunto de pruebas automatizadas para verificar la calidad de sitios web.",
+    repo: "web-quality-test-suite",
+    demo: "https://web-quality-test-suite.vercel.app",
+    image: "/projects/qa-test-suite.webp",
+    tags: ["Angular", "Node.js", "Jasmine", "Karma"],
+  },
+  {
+    title: "Novatech RRHH",
+    description: "Sistema de recursos humanos para gestionar empleados y datos del personal.",
+    repo: "novatech-rrhh",
+    demo: "https://novatech-rrhh.vercel.app",
+    image: "/projects/novatech-rrhh.webp",
+    tags: ["Next.js", "Prisma", "PostgreSQL"],
+  },
+  {
+    title: "Novatech Contabilidad",
+    description: "Módulo contable para registrar ingresos y egresos y ver reportes.",
+    repo: "novatech-contabilidad",
+    demo: "https://novatech-contabilidad.vercel.app",
+    image: "/projects/novatech-contabilidad.webp",
+    tags: ["Nuxt", "Vue 3", "Prisma", "PostgreSQL"],
+  },
+  {
+    title: "Collaborative Workboard",
+    description: "Tablero colaborativo con actualizaciones en vivo entre usuarios.",
+    repo: "collaborative-workboard",
+    demo: "https://collaborative-workboard.vercel.app",
+    image: "/projects/collaborative-workboard.webp",
+    tags: ["Next.js", "MongoDB", "WebSockets"],
+  },
+  {
+    title: "SaaS Auth Service",
+    description: "Servicio de autenticación con JWT y control de acceso por roles.",
+    repo: "saas-auth-service",
+    demo: "https://saas-auth-service.vercel.app",
+    image: "/projects/saas-auth-service.png",
+    tags: ["Next.js", "JWT", "Roles", "PostgreSQL"],
+  },
+  {
+    title: "KPI Observability Platform",
+    description: "Recolección y visualización de indicadores (KPI) en tableros de Grafana.",
+    repo: "kpi-observability-platform",
+    demo: "https://kpi-observability-platform.vercel.app",
+    image: "/projects/kpi-observability-platform.png",
+    tags: ["Grafana", "KPI", "Vercel"],
+  },
+  {
+    title: "Habit Tracker React Native",
+    description: "App móvil para registrar y seguir hábitos diarios.",
+    repo: "habit-tracker-reactnative",
+    demo: "https://habit-tracker-reactnative.vercel.app",
+    image: "/projects/habit-tracker-reactnative.png",
+    tags: ["React Native", "Móvil"],
+  },
+  {
+    title: "Habit Tracker Flutter",
+    description: "La misma app de hábitos, hecha con Flutter.",
+    repo: "habit-tracker-flutter",
+    demo: "https://habit-tracker-flutter-rho.vercel.app",
+    image: "/projects/habit-tracker-flutter.png",
+    tags: ["Flutter", "Dart", "Móvil"],
   },
 ]
 ---
 
-<div class="flex flex-col gap-y-16">
+<div class="grid gap-6 mt-10 sm:grid-cols-2">
   {
-    STACKS.map((stack, si) => (
-      <div>
-        <h3
-          data-anim="anim-fade-right"
-          class={`text-lg font-semibold text-purple-600 dark:text-purple-400 mb-8 delay-${si + 1}`}
-        >
-          {stack.name}
-        </h3>
-        <div class="flex flex-col gap-y-16">
-          {stack.projects.map((project, i) => (
-            <article data-anim="anim-fade-up" class={`flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0 delay-${i + 1}`}>
-              <div class="w-full md:w-1/2">
-                <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
-                  <img alt={project.title} class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105" loading="eager" src={project.image} />
-                </div>
-              </div>
-
-              <div class="w-full md:w-1/2 md:max-w-lg">
-                <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-                  {project.title}
-                </h3>
-                <div class="flex flex-wrap mt-2">
-                  <ul class="flex flex-row flex-wrap mb-2 gap-2">
-                    {project.tags.map((tag) => (
-                      <li>
-                        <span
-                          class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-                        >
-                          <tag.icon class="size-4" />
-                          {tag.name}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div class="mt-2 text-gray-700 dark:text-gray-400">{project.description}</div>
-                  <footer class="flex items-end justify-start mt-4 gap-x-4">
-                    {"github" in project && (
-                      <LinkButton href={project.github}>
-                        <GitHub class="size-6" />
-                        Code
-                      </LinkButton>
-                    )}
-                    {"link" in project && (
-                      <LinkButton href={project.link}>
-                        <Link class="size-4" />
-                        Preview
-                      </LinkButton>
-                    )}
-                  </footer>
-                </div>
-              </div>
-            </article>
-          ))}
+    PROYECTOS.map((p) => (
+      <article
+        data-anim
+        class="flex flex-col overflow-hidden transition border group rounded-xl bg-panel border-linea hover:border-acento/50 hover:-translate-y-0.5"
+      >
+        <a href={p.demo} target="_blank" rel="noopener noreferrer" class="block overflow-hidden border-b aspect-[16/10] border-linea bg-fondo" aria-label={`Abrir la demo de ${p.title}`}>
+          <img
+            alt={`Captura de ${p.title}`}
+            src={p.image}
+            width="640"
+            height="400"
+            loading="lazy"
+            class="object-cover object-top w-full h-full transition duration-500 group-hover:scale-[1.03]"
+          />
+        </a>
+        <div class="flex flex-col flex-1 p-5">
+          <h3 class="text-lg font-semibold text-tinta">{p.title}</h3>
+          <p class="mt-1.5 text-suave">{p.description}</p>
+          <ul class="flex flex-wrap gap-1.5 mt-3">
+            {p.tags.map((t) => (
+              <li class="px-2 py-0.5 text-xs font-medium border rounded-md border-linea text-suave">{t}</li>
+            ))}
+          </ul>
+          <footer class="flex gap-3 pt-5 mt-auto">
+            <LinkButton href={p.demo} primary>
+              <Link class="size-4" />
+              Demo
+            </LinkButton>
+            <LinkButton href={GH + p.repo}>
+              <GitHub class="size-4" />
+              Código
+            </LinkButton>
+          </footer>
         </div>
-      </div>
+      </article>
     ))
   }
 </div>

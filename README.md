@@ -1,27 +1,19 @@
-# 👨🏻‍💻 Porfolio para programadores y desarrolladores
+# Portafolio de Pedro Chacolla
 
-<div align="center">
-<a href="https://porfolio.dev/">
-<img src="./public/porfolio.webp">
-</a>
-<p></p>
-</div>
+Sitio personal: https://porfolio-dev-amber.vercel.app
 
-<div align="center">
+Hecho con Astro y Tailwind CSS. Contenido tomado del CV vigente: experiencia, 12 proyectos con demo y código, habilidades, formación y certificaciones. Tema oscuro y claro, con una paleta de azul profundo y un solo color de acento.
 
-![Astro Badge](https://img.shields.io/badge/Astro-FF3E00?logo=astro&logoColor=fff&style=flat)
-![Tailwind CSS Badge](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?logo=tailwindcss&logoColor=fff&style=flat)
-![GitHub stars](https://img.shields.io/github/stars/midudev/porfolio.dev)
-![GitHub PRs](https://img.shields.io/github/issues-pr/midudev/porfolio.dev)
-![GitHub forks](https://img.shields.io/github/forks/midudev/porfolio.dev)
-![GitHub issues](https://img.shields.io/github/issues/midudev/porfolio.dev)
+## Cómo editarlo
+- `src/components/Experience.astro`, `Projects.astro`, `Skills.astro` y `Education.astro` tienen los datos al inicio de cada archivo.
+- Los colores están en `src/layouts/Layout.astro` (variables CSS) y se usan en Tailwind con los nombres `fondo`, `panel`, `linea`, `tinta`, `suave`, `acento` y `verde`.
+- `public/cv.pdf` es el CV que descarga el botón «Descargar CV».
 
-</div>
+## Comandos
+```bash
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # revisa tipos y genera dist/
+```
 
-## 🫂 Contribuidores
-
-<a href="https://github.com/midudev/porfolio.dev/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=midudev/porfolio.dev" />
-</a>
-
-<p></p>
+Cada push a `main` se despliega solo en Vercel.

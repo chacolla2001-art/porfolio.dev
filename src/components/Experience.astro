@@ -1,71 +1,70 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro"
-const EXPERIENCIE = [
+
+// Datos tomados del CV vigente (CV_PedroChacolla_Programador.pdf).
+const EXPERIENCIA = [
   {
-    date: "Agosto 2024 — Presente",
-    title: "Tesista — Sistema de Realidad Mixta",
+    date: "Ago. 2024 — Presente",
+    title: "Tesista — Sistema de Realidad Mixta (Vislumbres)",
     company: "Mi Teleférico — Parque de las Culturas",
-    description:
-      "Diseño e implementación de plataforma web (MEAN stack) + app Android nativa (Kotlin) con WebSockets en tiempo real. API REST con Swagger, deploy en VPS con Nginx, ORM Mongoose. Proyecto de grado.",
+    points: [
+      "Diseñar e implementar una aplicación de realidad mixta con ARCore para el Parque de las Culturas y de la Madre Tierra.",
+      "Documentar el sistema para su entrega como proyecto de grado.",
+    ],
+    link: "https://play.google.com/store/apps/details?id=com.univalle.pedrochacolla",
+    linkText: "Ver la app en Google Play",
     logo: "https://www.google.com/s2/favicons?domain=teleferico.com.bo&sz=64",
   },
   {
-    date: "Enero 2025 — Presente",
-    title: "Practicante — Soporte de Servidores",
+    date: "Ene. 2025 — Ago. 2025",
+    title: "Practicante — Soporte de Servidores e Infraestructura",
     company: "Mi Teleférico — Parque de las Culturas",
-    description:
-      "Mantenimiento de servidores Linux, monitoreo con Grafana, administración de servicios de red e infraestructura.",
+    points: [
+      "Mantener servidores Linux y administrar servicios de red.",
+      "Monitorear el rendimiento de los servidores con Grafana.",
+    ],
     logo: "https://www.google.com/s2/favicons?domain=teleferico.com.bo&sz=64",
   },
   {
-    date: "Junio 2024 — Diciembre 2024",
+    date: "Jun. 2024 — Dic. 2024",
     title: "Desarrollador Web — Freelance",
-    company: "Astrogeomatica",
-    description:
-      "Despliegue de astrogeomatics.com (WordPress + CloudFlare + Nginx) y plataforma Moodle de capacitación interna en fotogrametría.",
+    company: "Astrogeomática",
+    points: [
+      "Desplegar y configurar astrogeomatics.com (WordPress, CloudFlare y Nginx).",
+      "Montar una plataforma Moodle de capacitación interna.",
+    ],
     link: "https://astrogeomatics.com/",
+    linkText: "Ver el sitio",
     logo: "https://www.google.com/s2/favicons?domain=astrogeomatics.com&sz=64",
   },
   {
-    date: "Febrero 2024 — Mayo 2024",
-    title: "Pasante — Desarrollo Web",
+    date: "Feb. 2024 — May. 2024",
+    title: "Practicante — Desarrollador Web",
     company: "Centro Boliviano Americano (CBA)",
-    description:
-      "Desarrollo de plataforma de control de acceso: Angular + .NET Core con Entity Framework, JWT, gestión de roles y auditoría completa.",
+    points: [
+      "Desarrollar una plataforma de control de acceso con Angular y .NET Core.",
+      "Implementar Entity Framework, JWT, gestión de roles y auditoría.",
+    ],
     logo: "https://www.google.com/s2/favicons?domain=cba.org.bo&sz=64",
   },
   {
-    date: "Diciembre 2024 — Presente",
-    title: "Ecosistema SurtiBolivia",
-    company: "Proyecto Independiente",
-    description:
-      "E-commerce + inventario + suite QA + tests E2E. Next.js 14, Angular, Prisma, PostgreSQL Neon, Puppeteer. 12 aplicaciones desplegadas en Vercel.",
-    link: "https://smb-commerce-platform.vercel.app",
-  },
-  {
-    date: "Enero 2025",
-    title: "NovaTech RRHH — Recursos Humanos",
-    company: "Proyecto Independiente",
-    description:
-      "Sistema completo de gestión de recursos humanos con nóminas, departamentos, asistencias y reportes analíticos. Next.js 14, Prisma, Neon PostgreSQL.",
-    link: "https://novatech-rrhh.vercel.app",
-  },
-  {
-    date: "Marzo 2025",
-    title: "NovaTech Contabilidad",
-    company: "Proyecto Independiente",
-    description:
-      "Sistema de contabilidad empresarial con plan de cuentas, libro diario, libro mayor, balance general y estado de resultados. Nuxt 4, Vue 3, Prisma, PostgreSQL.",
-    link: "https://novatech-contabilidad.vercel.app",
+    date: "2022 — Ene. 2024",
+    title: "Auxiliar de Docencia — Lógica y Programación",
+    company: "Universidad Privada del Valle (Univalle)",
+    points: [
+      "Dictar clases prácticas y diseñar evaluaciones.",
+      "Dar tutoría individual a estudiantes de primer año de Ingeniería de Sistemas.",
+    ],
+    logo: "https://www.google.com/s2/favicons?domain=univalle.edu&sz=64",
   },
 ]
 ---
 
-<ol class="relative mt-16">
+<ol class="relative mt-10 ml-3 border-l border-linea">
   {
-    EXPERIENCIE.map((experiencie, i) => (
-      <li data-anim="anim-fade-left" class={`delay-${i + 1}`}>
-        <ExperienceItem {...experiencie} />
+    EXPERIENCIA.map((item) => (
+      <li data-anim class="relative mb-10 ml-6 last:mb-0">
+        <ExperienceItem {...item} />
       </li>
     ))
   }

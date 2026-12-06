@@ -1,5 +1,4 @@
 ---
-const personalImageAlt = "Pedro Chacolla"
 import Badge from "@/components/Badge.astro"
 import LinkedInIcon from "@/components/icons/LinkedIn.astro"
 import MailIcon from "@/components/icons/Mail.astro"
@@ -7,35 +6,40 @@ import GitHubIcon from "@/components/icons/GitHub.astro"
 import SocialPill from "@/components/SocialPill.astro"
 ---
 
-<div class="max-w-xl" data-anim="anim-fade-up">
-  <div class="flex gap-4 mb-4">
+<div class="max-w-2xl" data-anim>
+  <div class="flex items-center gap-4 mb-6">
     <img
-      class="rounded-full shadow-lg size-16 anim-scale-bounce"
+      class="rounded-full size-20 object-cover ring-2 ring-acento/40 ring-offset-4 ring-offset-fondo"
       src="/me.png"
-      alt={personalImageAlt}
+      alt="Pedro Chacolla"
+      width="80"
+      height="80"
     />
+    <Badge>Disponible para trabajar</Badge>
+  </div>
+  <p class="text-sm font-semibold tracking-widest uppercase text-acento">
+    Desarrollador de Software · Web &amp; Mobile
+  </p>
+  <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-6xl text-tinta">
+    Pedro Abad Chacolla
+  </h1>
+  <p class="mt-6 text-lg sm:text-xl text-suave leading-relaxed">
+    Egresado de <strong class="font-semibold text-tinta">Ingeniería de Sistemas</strong> con experiencia en
+    desarrollo web (Next.js, Angular, .NET Core), realidad mixta con ARCore y soporte de servidores Linux.
+    Trabajo sin interrupción desde 2022, entre docencia, prácticas, freelance y proyectos propios.
+  </p>
+  <p class="mt-4 text-suave">
+    La Paz, Bolivia · Disponibilidad inmediata, remoto o presencial en La Paz / El Alto.
+  </p>
+  <nav class="flex flex-wrap gap-3 mt-8">
     <a
-      href="https://linkedin.com/in/pedro-chacolla-b18918359"
+      href="/cv.pdf"
       target="_blank"
       rel="noopener"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
+      class="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold transition rounded-full bg-acento text-fondo hover:brightness-110"
     >
-      <Badge>Disponible para trabajar</Badge>
+      Descargar CV
     </a>
-  </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white anim-tracking-in delay-2"
-  >
-    Hey, soy Pedro Chacolla
-  </h1>
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300 anim-fade-up delay-4"
-  >
-    +4 años de experiencia. <strong
-      >Egresado en Ingeniería de Sistemas y desarrollador Full-Stack</strong
-    > de La Paz, Bolivia. Especializado en desarrollo web (Next.js, Angular, .NET) y aplicaciones Android nativas con Kotlin.
-  </p>
-  <nav class="flex flex-wrap gap-4 mt-8 anim-fade-up delay-6">
     <SocialPill href="mailto:chacolla43@gmail.com">
       <MailIcon class="size-4" />
       Contáctame
@@ -44,17 +48,9 @@ import SocialPill from "@/components/SocialPill.astro"
       <LinkedInIcon class="size-4" />
       LinkedIn
     </SocialPill>
-    <SocialPill href="https://github.com/Rybak1234">
+    <SocialPill href="https://github.com/chacolla2001-art">
       <GitHubIcon class="size-4" />
       GitHub
     </SocialPill>
   </nav>
-  <div class="flex flex-wrap gap-3 mt-4 anim-fade-up delay-7">
-    <a href="/cv-casual.html" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
-      CV Casual
-    </a>
-    <a href="/cv-harvard.html" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">
-      CV Harvard
-    </a>
-  </div>
 </div>

@@ -1,0 +1,30 @@
+---
+// Habilidades técnicas tomadas del CV vigente.
+const GRUPOS = [
+  { nombre: "Frontend", items: ["TypeScript", "JavaScript", "Next.js", "Angular", "Vue 3", "HTML5", "CSS3", "Tailwind CSS", "Astro"] },
+  { nombre: "Backend", items: [".NET Core / C#", "Python (básico)"] },
+  { nombre: "Bases de datos", items: ["MongoDB", "SQL (en formación)"] },
+  { nombre: "ORM", items: ["Entity Framework", "Prisma", "TypeORM"] },
+  { nombre: "Realidad mixta y móvil", items: ["ARCore", "Flutter"] },
+  { nombre: "DevOps e infraestructura", items: ["Git", "Linux", "Nginx", "Grafana", "Vercel", "Neon", "VPS"] },
+  { nombre: "Testing", items: ["Jest", "Jasmine", "Karma"] },
+  { nombre: "Arquitectura", items: ["MVC", "API REST", "WebSockets"] },
+  { nombre: "Herramientas", items: ["VSCode", "Visual Studio 2022", "Swagger/OpenAPI", "Figma", "WordPress", "Moodle", "CloudFlare", "Scrum"] },
+  { nombre: "IA", items: ["Google Gemini", "Claude", "OpenCode", "GitHub Copilot", "Midjourney", "DALL·E", "Leonardo AI"] },
+]
+---
+
+<dl class="grid gap-x-8 gap-y-6 mt-10 sm:grid-cols-2">
+  {
+    GRUPOS.map((g) => (
+      <div data-anim>
+        <dt class="text-sm font-semibold tracking-wide uppercase text-acento">{g.nombre}</dt>
+        <dd class="flex flex-wrap gap-2 mt-2">
+          {g.items.map((i) => (
+            <span class="px-2.5 py-1 text-sm border rounded-md bg-panel border-linea text-tinta">{i}</span>
+          ))}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

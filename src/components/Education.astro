@@ -1,0 +1,40 @@
+---
+// Educación, certificaciones e idiomas tomados del CV vigente.
+const EDUCACION = [
+  { titulo: "Universidad Privada del Valle (Univalle)", detalle: "Egresado en Ingeniería de Sistemas", fecha: "2019 — 2025" },
+  { titulo: "Centro Boliviano Americano (CBA)", detalle: "Inglés, nivel intermedio", fecha: "2019 — 2025" },
+]
+const CERTIFICACIONES = [
+  { titulo: "CCNA 1 y 2 — Cisco Networking Academy", detalle: "Redes y fundamentos de networking", fecha: "Nov. 2023" },
+  { titulo: "Scrum y Metodologías Ágiles", detalle: "Meetup con certificado", fecha: "2023" },
+  { titulo: "Comunidad Ubuntu Linux — La Paz", detalle: "Instalación y soporte a usuarios", fecha: "2023 — Presente" },
+]
+const BLOQUES = [
+  { nombre: "Educación", items: EDUCACION },
+  { nombre: "Certificaciones y actividades", items: CERTIFICACIONES },
+]
+---
+
+<div class="grid gap-8 mt-10 md:grid-cols-2">
+  {
+    BLOQUES.map((b) => (
+      <div data-anim>
+        <h3 class="text-sm font-semibold tracking-wide uppercase text-acento">{b.nombre}</h3>
+        <ul class="mt-3 space-y-3">
+          {b.items.map((i) => (
+            <li class="p-4 border rounded-xl bg-panel border-linea">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-semibold text-tinta">{i.titulo}</span>
+                <span class="text-xs text-suave whitespace-nowrap">{i.fecha}</span>
+              </div>
+              <p class="mt-0.5 text-suave">{i.detalle}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+<p data-anim class="mt-8 text-suave">
+  <span class="font-semibold text-tinta">Idiomas:</span> Español, nativo · Inglés, intermedio.
+</p>
