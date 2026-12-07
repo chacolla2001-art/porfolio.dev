@@ -4,7 +4,7 @@ import Link from "./icons/Link.astro"
 import LinkButton from "./LinkButton.astro"
 
 // Los 12 proyectos del CV. Código en github.com/chacolla2001-art y demo en Vercel.
-// Fechas: primer y último commit del repositorio. Cifras: contadas en el código de cada repo.
+// Fechas: primer y último commit del repositorio.
 // Las empresas de los datos de ejemplo (SurtiBolivia, NovaTech, OpsBoard) son ficticias.
 const GH = "https://github.com/chacolla2001-art/"
 
@@ -17,7 +17,6 @@ interface Proyecto {
   period: string
   context: string
   description: string
-  data: string[]
   tags: string[]
 }
 
@@ -34,7 +33,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "15 – 20 abr. 2026",
         context: "Recursos humanos de una empresa de servicios ficticia en La Paz: 20 empleados en 9 departamentos, planilla en bolivianos.",
         description: "Sistema de recursos humanos para gestionar empleados, asistencia, permisos, planilla, contratos y reportes.",
-        data: ["21 pantallas", "23 rutas de API", "29 modelos de datos"],
         tags: ["Next.js 14", "Prisma", "PostgreSQL (Neon)", "NextAuth"],
       },
       {
@@ -46,7 +44,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "15 – 20 abr. 2026",
         context: "Contabilidad de la misma empresa ficticia: plan de cuentas, libros y facturación con montos en bolivianos.",
         description: "Módulo contable para registrar ingresos y egresos, asientos, libro diario y mayor, facturas y reportes.",
-        data: ["36 pantallas", "55 rutas de API", "31 tablas"],
         tags: ["Nuxt 4", "Vue 3", "Prisma", "PostgreSQL (Neon)", "Chart.js"],
       },
       {
@@ -58,7 +55,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "14 – 20 abr. 2026",
         context: "App personal que guarda los datos en el propio dispositivo; la versión web se genera con Expo.",
         description: "App móvil para registrar y seguir hábitos diarios, con racha, calendario, logros y estadísticas.",
-        data: ["7 pantallas", "6 categorías de hábitos", "Sin servidor"],
         tags: ["React Native", "Expo", "TypeScript"],
       },
       {
@@ -69,7 +65,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "14 – 21 abr. 2026",
         context: "La misma app de hábitos, hecha con Flutter. La demo publicada muestra solo la página de presentación.",
         description: "La misma app de hábitos, hecha con Flutter y el patrón Provider.",
-        data: ["7 pantallas", "Prueba de widgets incluida"],
         tags: ["Flutter", "Dart", "Provider"],
       },
     ],
@@ -86,7 +81,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "19 mar. – 20 abr. 2026",
         context: "Prueba contra las APIs reales de SMB Commerce y Retail Inventory, dos de los proyectos de este portafolio.",
         description: "Conjunto de pruebas automatizadas para verificar la calidad de sitios web, con historial y reportes.",
-        data: ["10 suites", "88 pruebas definidas", "16 pantallas"],
         tags: ["Angular 17", "TypeScript", "Jest", "Chart.js"],
       },
       {
@@ -98,7 +92,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "19 mar. – 20 abr. 2026",
         context: "Junta 18 indicadores de negocio y de sistema (ventas, conversión, errores 5xx, tiempo de respuesta) con 30 días de datos.",
         description: "Recolección y visualización de indicadores (KPI) en un panel web y en tableros de Grafana.",
-        data: ["18 indicadores", "8 pantallas", "3 tablas"],
         tags: ["Python", "Flask", "PostgreSQL (Neon)", "Grafana"],
       },
       {
@@ -110,7 +103,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "18 mar. – 20 abr. 2026",
         context: "SurtiBolivia, un supermercado en línea ficticio de La Paz: 36 productos con precios en bolivianos y 15 pedidos de ejemplo.",
         description: "Tienda en línea para pequeños negocios con catálogo, carrito, cupones, panel de administración y pagos con Stripe.",
-        data: ["30 pantallas", "39 rutas de API", "25 modelos de datos"],
         tags: ["Next.js 14", "Prisma", "PostgreSQL (Neon)", "Stripe"],
       },
       {
@@ -122,7 +114,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "18 mar. – 20 abr. 2026",
         context: "El inventario del mismo supermercado: comparte base de datos con la tienda, 2.863 unidades en 36 productos.",
         description: "Control de inventario y stock para tiendas, con movimientos, alertas de stock bajo, usuarios y roles.",
-        data: ["10 pantallas", "10 rutas de API", "3 roles"],
         tags: ["Next.js 14", "Prisma", "PostgreSQL (Neon)", "NextAuth"],
       },
       {
@@ -134,7 +125,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "18 mar. – 6 dic. 2026",
         context: "Agencia de marketing ficticia: 12 publicaciones, 7 campañas y 15 contactos de ejemplo.",
         description: "Gestión y planificación de contenido para campañas de marketing, con calendario, audiencias y analíticas.",
-        data: ["21 pantallas", "28 rutas de API", "11 modelos de datos"],
         tags: ["Next.js 14", "MongoDB", "JWT"],
       },
       {
@@ -146,7 +136,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "18 mar. – 20 abr. 2026",
         context: "Centro de operaciones ficticio: 30 incidencias con severidad, tiempo de resolución y reglas de alerta.",
         description: "Panel de operaciones con incidencias, alertas, SLA y gráficos que se actualizan cada 30 segundos.",
-        data: ["18 pantallas", "19 rutas de API", "5 reglas de alerta"],
         tags: ["Next.js 14", "MongoDB", "Chart.js"],
       },
       {
@@ -158,7 +147,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "18 mar. – 20 abr. 2026",
         context: "Tablero Kanban de un equipo ficticio, con tareas asignadas por persona y prioridad.",
         description: "Tablero colaborativo con actualizaciones en vivo entre usuarios.",
-        data: ["7 pantallas", "12 rutas de API", "Tiempo real con Pusher"],
         tags: ["Next.js 14", "MongoDB", "Pusher"],
       },
       {
@@ -170,7 +158,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
         period: "18 mar. – 20 abr. 2026",
         context: "Base de autenticación para un producto SaaS: sesiones, roles y registro de auditoría por organización.",
         description: "Servicio de autenticación con JWT y control de acceso por roles.",
-        data: ["13 rutas de API", "5 modelos de datos", "Tokens de acceso y renovación"],
         tags: ["Next.js 14", "JWT", "Prisma", "PostgreSQL (Neon)"],
       },
     ],
@@ -213,9 +200,6 @@ const GRUPOS: { mes: string; proyectos: Proyecto[] }[] = [
                 </div>
                 <p class="mt-2 text-tinta/90">{p.description}</p>
                 <p class="mt-2 text-sm text-suave">{p.context}</p>
-                <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-sm font-medium text-acento">
-                  {p.data.map((d) => <li>{d}</li>)}
-                </ul>
                 <ul class="flex flex-wrap gap-1.5 mt-3">
                   {p.tags.map((t) => (
                     <li class="px-2 py-0.5 text-xs font-medium border rounded-md border-linea text-suave">{t}</li>
