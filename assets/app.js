@@ -17,7 +17,7 @@
     if (raiz.dataset.tema === "system") aplicar("system");
   });
 
-  var items = Array.prototype.slice.call(document.querySelectorAll("[data-anim], [data-linea]"));
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-anim]"));
   function mostrar(el) { el.classList.add("is-visible"); }
   if (!("IntersectionObserver" in window)) {
     items.forEach(mostrar);
@@ -32,7 +32,7 @@
   // Red de seguridad: si el navegador no avisa de la visibilidad, se muestra todo igualmente
   setTimeout(function () { items.forEach(mostrar); }, 3500);
 
-  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".cab a"));
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".menu a"));
   var secciones = document.querySelectorAll("section[id]");
   if ("IntersectionObserver" in window) {
     var menu = new IntersectionObserver(function (entradas) {

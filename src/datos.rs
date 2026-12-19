@@ -215,8 +215,8 @@ pub const BASES: &[BaseDatos] = &[
 ];
 
 pub const OTRAS_BASES: T = T(
-    "También he trabajado con MongoDB (Marketing Content, Realtime Ops y Collaborative Workboard).",
-    "I have also worked with MongoDB (Marketing Content, Realtime Ops and Collaborative Workboard).",
+    "También: MongoDB.",
+    "Also: MongoDB.",
 );
 
 // ---------- Proyectos (cada uno tiene su propia página) ----------
@@ -256,8 +256,8 @@ pub const PROYECTOS: &[Proyecto] = &[
         color: "#6F4528",
         periodo: T("Diciembre 2026", "December 2026"),
         contexto: T(
-            "Una app para que un punto de recojo en La Paz y El Alto sepa dónde está cada paquete, quién lo recoge y cuánto se cobró.",
-            "An app that lets a pickup point in La Paz and El Alto know where each package is, who collects it and how much was charged.",
+            "Un punto de recojo en La Paz y El Alto sabe dónde está cada paquete, quién lo recoge y cuánto se cobró.",
+            "A pickup point in La Paz and El Alto knows where each package is, who collects it and how much was charged.",
         ),
         descripcion: T(
             "Registro de paquetes con fotos y código, avisos por WhatsApp, traslados entre sucursales, entrega, cobro y caja del día.",
@@ -270,28 +270,28 @@ pub const PROYECTOS: &[Proyecto] = &[
             (
                 T("El problema", "The problem"),
                 T(
-                    "Un punto de recojo recibe paquetes de vendedores en línea para entregarlos a sus compradores. Llevar eso en cuadernos y chats hace que se pierdan códigos, cobros y fotos.",
-                    "A pickup point receives packages from online sellers to hand them to their buyers. Keeping track of that in notebooks and chats makes codes, payments and photos get lost.",
+                    "Los paquetes de vendedores en línea se llevan en cuadernos y chats: se pierden códigos, cobros y fotos.",
+                    "Packages from online sellers are tracked in notebooks and chats: codes, payments and photos get lost.",
                 ),
             ),
             (
                 T("Lo que hace", "What it does"),
                 T(
-                    "La paquetería registra cada paquete con fotos y un código de 5 caracteres, avisa por WhatsApp, lo traslada entre sucursales, lo entrega y cobra. Lleva la caja del día y el saldo de cada vendedor. El cliente ve desde su celular sus paquetes y el código para recogerlos.",
-                    "The pickup staff register each package with photos and a 5-character code, notify the buyer on WhatsApp, move it between branches, hand it over and collect payment. The app keeps the daily cash and each seller's balance. Customers see their packages and pickup code from their phone.",
+                    "Registra cada paquete con fotos y código, avisa por WhatsApp, lo traslada entre sucursales, lo entrega y cobra. El cliente ve su código desde el celular.",
+                    "Registers each package with photos and a code, notifies by WhatsApp, moves it between branches, hands it over and collects payment. Customers see their pickup code on their phone.",
                 ),
             ),
             (
                 T("Cómo está hecho", "How it is built"),
                 T(
-                    "JavaScript sin dependencias ni paso de compilación, con Supabase (base de datos, cuentas y fotos) y publicación automática en Vercel. Un cliente solo ve un paquete si el código y su celular coinciden. Tema claro y oscuro con contraste verificado.",
-                    "Dependency-free JavaScript with no build step, using Supabase (database, accounts and photos) and automatic deployment on Vercel. A customer only sees a package if the code and their phone number match. Light and dark themes with verified contrast.",
+                    "JavaScript sin dependencias, Supabase y publicación automática en Vercel. Tema claro y oscuro.",
+                    "Dependency-free JavaScript, Supabase and automatic deployment on Vercel. Light and dark themes.",
                 ),
             ),
         ],
         nota: Some(T(
-            "La app publicada pide iniciar sesión: el panel de la paquetería es para el personal del punto. Las capturas son del modo de demostración, con paquetes y personas de ejemplo.",
-            "The published app requires signing in: the staff panel is for the pickup point's team. The screenshots come from the demo mode, with sample packages and people.",
+            "La app pide iniciar sesión (es para el personal del punto). Las capturas son del modo demo, con datos de ejemplo.",
+            "The app requires sign-in (it is for the pickup point's staff). Screenshots are from demo mode, with sample data.",
         )),
     },
     Proyecto {
