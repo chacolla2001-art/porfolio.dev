@@ -68,6 +68,12 @@ fn boton(href: &str, texto: &str, icon: &str, principal: bool) -> String {
     format!(r#"<a class="{clase}" href="{}"{ext}>{}{}</a>"#, e(href), icono(icon, "ico"), e(texto))
 }
 
+fn pastilla(href: &str, texto: &str, icon: Option<&str>) -> String {
+    let ico = icon.map(|i| icono(i, "ico")).unwrap_or_default();
+    let ext = if externo(href) { r#" target="_blank" rel="noopener noreferrer""# } else { "" };
+    format!(r#"<a class="pastilla" href="{}"{ext}>{ico}{}</a>"#, e(href), e(texto))
+}
+
 fn estado(l: Idioma, est: Estado) -> String {
     let clase = if est == Estado::EnUso { "estado en-uso" } else { "estado construccion" };
     format!(r#"<span class="{clase}">{}</span>"#, est.etiqueta(l))
@@ -80,54 +86,74 @@ fn nombre_stack(l: Idioma, n: usize) -> String {
 
 // ---------- Piezas comunes ----------
 
-/// Panel lateral: identidad, contacto y menú siempre a la vista (en móvil queda arriba).
-fn lateral(l: Idioma, ruta_otra: &str, h1: bool) -> String {
+/// (id, nombre en español, nombre en inglés, color de muestra). Los valores están en estilos.css.
+const PALETAS: [(&str, &str, &str, &str); 6] = [
+    ("indigo", "Índigo", "Indigo", "#4f7cf0"),
+    ("esmeralda", "Esmeralda", "Emerald", "#14a89a"),
+    ("violeta", "Violeta", "Violet", "#8b5cf6"),
+    ("terracota", "Terracota", "Terracotta", "#e0651f"),
+    ("lima", "Lima", "Lime", "#84cc16"),
+    ("rosa", "Rosa", "Rose", "#e0407f"),
+];
+
+fn cabecera(l: Idioma, ruta_otra: &str) -> String {
     let base = l.inicio();
-    let nombre = if h1 { "h1" } else { "p" };
     let items = [
-        (x(l, "Proyectos", "Projects"), "projects"),
-        (x(l, "Enfoque", "Focus"), "focus"),
-        (x(l, "Experiencia", "Experience"), "experience"),
-        (x(l, "Habilidades", "Skills"), "skills"),
-        (x(l, "Formación", "Education"), "education"),
+        (x(l, "Enfoque", "Focus"), "focus", "focus"),
+        (x(l, "Proyectos", "Projects"), "featured", "featured projects"),
+        (x(l, "Experiencia", "Experience"), "experience", "experience customer-service"),
+        (x(l, "Habilidades", "Skills"), "skills", "skills"),
+        (x(l, "Formación", "Education"), "education", "education"),
+        (x(l, "Contacto", "Contact"), "contact", "contact"),
     ];
-    let mut menu = String::new();
-    for (t, h) in items {
-        let _ = write!(menu, r##"<a href="{base}#{h}" data-sec="{h}">{t}</a>"##);
+    let mut o = String::from(r#"<header class="cab"><nav aria-label=""#);
+    o.push_str(x(l, "Secciones", "Sections"));
+    o.push_str(r#"">"#);
+    for (t, h, s) in items {
+        let _ = write!(o, r##"<a href="{base}#{h}" data-sec="{s}">{t}</a>"##);
     }
     let otro = l.otro();
-    format!(
-        r#"<aside class="lateral"><div class="lat-sup"><a class="marca-lat" href="{base}"><img src="/me.png" alt="" width="56" height="56"><span><{nombre} class="nombre">Pedro Abad Chacolla</{nombre}><span class="rol">{rol}</span></span></a><div class="herr"><a class="idioma" href="{ruta_otra}" hreflang="{oc}" lang="{oc}" aria-label="{aria_idioma}">{os}</a><button id="tema" type="button" aria-label="{aria_tema}"><span class="t-claro">{sol}</span><span class="t-oscuro">{luna}</span><span class="t-auto">{sis}</span></button></div></div>
-<p class="insignia"><span class="punto"></span>{disp}</p>
-<p class="bio">{bio}</p>
-<div class="acciones"><a class="boton principal" href="/cv.pdf" target="_blank" rel="noopener">{cv}</a><a class="boton" href="mailto:{CORREO}">{correo}{mail}</a></div>
-<ul class="redes"><li><a href="{LINKEDIN}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="{GITHUB}" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="{WHATSAPP}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li></ul>
-<nav class="menu" aria-label="{secc}">{menu}</nav></aside>"#,
-        rol = x(l, "Programador", "Programmer"),
-        oc = otro.codigo(),
-        os = otro.siglas(),
-        aria_idioma = x(l, "Read this page in English", "Leer esta página en español"),
-        aria_tema = x(l, "Cambiar tema", "Change theme"),
-        sol = icono("sol", "ico"),
-        luna = icono("luna", "ico"),
-        sis = icono("sistema", "ico"),
-        disp = x(l, "Disponible para trabajar", "Available for work"),
-        bio = x(
-            l,
-            "Programador de La Paz, Bolivia. Construyo aplicaciones web de punta a punta y las publico en línea. Remoto o presencial en La Paz y El Alto.",
-            "Programmer from La Paz, Bolivia. I build web applications end to end and publish them online. Remote, or on site in La Paz and El Alto.",
-        ),
-        cv = x(l, "Descargar CV", "Download CV"),
-        correo = icono("correo", "ico"),
-        mail = x(l, "Escríbeme", "Email me"),
-        secc = x(l, "Secciones", "Sections"),
-    )
+    let _ = write!(
+        o,
+        r#"<a class="idioma" href="{ruta_otra}" hreflang="{}" lang="{}" aria-label="{}">{}</a>"#,
+        otro.codigo(),
+        otro.codigo(),
+        x(l, "Read this page in English", "Leer esta página en español"),
+        otro.siglas()
+    );
+    let _ = write!(
+        o,
+        r#"<button id="apar-btn" type="button" aria-expanded="false" aria-controls="apar-panel" aria-label="{}"><span class="t-claro">{}</span><span class="t-oscuro">{}</span><span class="t-auto">{}</span></button></nav>"#,
+        x(l, "Apariencia", "Appearance"),
+        icono("sol", "ico"),
+        icono("luna", "ico"),
+        icono("sistema", "ico")
+    );
+    let _ = write!(
+        o,
+        r#"<div id="apar-panel" class="apar-panel" hidden><p class="apar-t">{}</p><div class="modos" role="group" aria-label="{}"><button type="button" data-tema="light" aria-pressed="false">{}{}</button><button type="button" data-tema="dark" aria-pressed="false">{}{}</button><button type="button" data-tema="system" aria-pressed="false">{}Auto</button></div><p class="apar-t">{}</p><div class="paletas" role="group" aria-label="{}">"#,
+        x(l, "Modo", "Mode"),
+        x(l, "Modo de color", "Color mode"),
+        icono("sol", "ico"),
+        x(l, "Día", "Day"),
+        icono("luna", "ico"),
+        x(l, "Noche", "Night"),
+        icono("sistema", "ico"),
+        x(l, "Paleta", "Palette"),
+        x(l, "Paleta de color", "Color palette"),
+    );
+    for (id, es, en, color) in PALETAS {
+        let nombre = x(l, es, en);
+        let _ = write!(o, r#"<button type="button" data-paleta="{id}" aria-pressed="false" aria-label="{nombre}" title="{nombre}"><span class="muestra" style="background:{color}"></span><span class="nom">{nombre}</span></button>"#);
+    }
+    o.push_str("</div></div></header>");
+    o
 }
 
 fn pie(l: Idioma) -> String {
     format!(
-        r#"<footer class="pie-pagina"><span>&copy; 2026 Pedro Abad Chacolla Espinoza</span><a href="mailto:{CORREO}">{CORREO}</a><span>{}</span></footer>"#,
-        x(l, "Hecho con Rust", "Built with Rust")
+        r#"<footer class="contenedor pie-pagina"><span>&copy; 2026 Pedro Abad Chacolla Espinoza. La Paz, Bolivia. {}</span><ul><li><a href="mailto:{CORREO}">{CORREO}</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="{GITHUB}">GitHub</a></li></ul></footer>"#,
+        x(l, "Sitio generado con Rust.", "Site generated with Rust.")
     )
 }
 
@@ -139,7 +165,7 @@ struct Meta<'a> {
     imagen: &'a str,
 }
 
-fn documento(l: Idioma, m: &Meta, ruta_otra: &str, h1: bool, cuerpo: &str) -> String {
+fn documento(l: Idioma, m: &Meta, ruta_otra: &str, cuerpo: &str) -> String {
     let propia = if l == Idioma::Es { &m.ruta_es } else { &m.ruta_en };
     format!(
         r##"<!doctype html>
@@ -168,17 +194,16 @@ fn documento(l: Idioma, m: &Meta, ruta_otra: &str, h1: bool, cuerpo: &str) -> St
   var oscuro = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", oscuro);
   document.documentElement.dataset.tema = t;
+  document.documentElement.dataset.paleta = localStorage.getItem("palette") || "indigo";
 }})();
 </script>
 </head>
 <body>
-<div class="envoltura">
-{lat}
+{cab}
 <main>
 {cuerpo}
-{pie}
 </main>
-</div>
+{pie}
 <script src="/app.js" defer></script>
 </body>
 </html>
@@ -191,145 +216,363 @@ fn documento(l: Idioma, m: &Meta, ruta_otra: &str, h1: bool, cuerpo: &str) -> St
         ruta_en = m.ruta_en,
         ruta_es = m.ruta_es,
         imagen = m.imagen,
-        lat = lateral(l, ruta_otra, h1),
+        cab = cabecera(l, ruta_otra),
         pie = pie(l),
     )
 }
 
 // ---------- Inicio ----------
 
-fn etiquetas_n(lista: &[&str], n: usize) -> String {
-    etiquetas(&lista[..lista.len().min(n)])
-}
-
-fn miniatura(l: Idioma, p: &Proyecto) -> String {
-    match p.imagen {
-        Some(i) => format!(r#"<img alt="" src="{}" width="640" height="400" loading="lazy">"#, e(i)),
-        None => format!(r#"<span class="sin-img">{}</span>"#, x(l, "En mantenimiento", "Under maintenance")),
-    }
-}
-
-fn tarjeta(l: Idioma, p: &Proyecto, grande: bool) -> String {
-    let ruta = l.proyecto(p.slug);
-    let mut enlaces = format!(r#"<a href="{}" target="_blank" rel="noopener noreferrer">Demo ↗</a>"#, e(p.demo));
-    if let Some(r) = p.repo {
-        let _ = write!(enlaces, r#"<a href="{GH}{r}" target="_blank" rel="noopener noreferrer">{} ↗</a>"#, x(l, "Código", "Code"));
-    }
-    let clase = if grande { "proy grande" } else { "proy" };
-    let reciente = if grande { format!(r#"<span class="estado en-uso">{}</span>"#, x(l, "Más reciente", "Latest")) } else { String::new() };
-    format!(
-        r#"<article class="{clase}" data-anim><a class="miniatura" href="{ruta}" aria-label="{}">{}</a><div class="cuerpo"><h3><span class="color" style="background:{}" aria-hidden="true"></span><a href="{ruta}">{}</a>{reciente}</h3><p class="desc">{}</p>{}<p class="enlaces-mini"><a href="{ruta}">{} →</a>{enlaces}</p></div></article>"#,
-        e(p.titulo.g(l)),
-        miniatura(l, p),
-        p.color,
-        e(p.titulo.g(l)),
-        e(p.descripcion.g(l)),
-        etiquetas_n(p.etiquetas, if grande { 5 } else { 3 }),
-        x(l, "Detalles", "Details"),
-    )
-}
-
-fn proyectos(l: Idioma) -> String {
-    let mut o = format!(r#"<section id="projects" class="seccion"><h2 class="titulo">{}</h2><div class="rejilla-proy">"#, x(l, "Proyectos", "Projects"));
-    o.push_str(&tarjeta(l, &PROYECTOS[PRINCIPAL], true));
-    for (i, p) in PROYECTOS.iter().enumerate() {
-        if i != PRINCIPAL && p.destacado {
-            o.push_str(&tarjeta(l, p, false));
-        }
-    }
-    for (i, p) in PROYECTOS.iter().enumerate() {
-        if i != PRINCIPAL && !p.destacado {
-            o.push_str(&tarjeta(l, p, false));
-        }
-    }
+fn hero(l: Idioma) -> String {
+    let p = &PROYECTOS[PRINCIPAL];
+    let mut o = String::from(r#"<section class="contenedor hero"><div class="hero-grid"><div data-anim>"#);
+    let _ = write!(
+        o,
+        r#"<div class="perfil"><img src="/me.png" alt="Pedro Chacolla" width="64" height="64"><span class="insignia"><span class="punto"></span>{}</span></div>
+<p class="sobre">{}</p>
+<h1>Pedro Abad Chacolla</h1>
+<p class="lead">{}</p>
+<p class="texto">{}</p>
+<nav class="acciones" aria-label="{}">"#,
+        x(l, "Disponible para trabajar", "Available for work"),
+        x(l, "Programador", "Programmer"),
+        x(
+            l,
+            "Soy programador de La Paz, Bolivia, e ingeniero de sistemas egresado. Construyo aplicaciones web de punta a punta, desde la base de datos y la API hasta la interfaz, y las publico en línea con despliegue automático.",
+            "I'm a programmer from La Paz, Bolivia, and a Systems Engineering graduate. I build web applications end to end, from the database and the API to the interface, and I publish them online with automated deployments."
+        ),
+        x(
+            l,
+            "Estoy disponible de inmediato para trabajo remoto, o presencial en La Paz y El Alto. Mi inglés es intermedio y me adapto a equipos de cualquier zona horaria.",
+            "I'm available right away for remote work, or on site in La Paz and El Alto. My English is intermediate, and I'm happy to work with teams in any time zone."
+        ),
+        x(l, "Contacto y enlaces", "Contact and links"),
+    );
+    let _ = write!(
+        o,
+        r#"<a class="boton principal redondo" href="/cv.pdf" target="_blank" rel="noopener">{}</a>"#,
+        x(l, "Descargar CV", "Download CV")
+    );
+    o.push_str(&pastilla(&format!("mailto:{CORREO}"), x(l, "Escríbeme", "Email me"), Some("correo")));
+    o.push_str(&pastilla(LINKEDIN, "LinkedIn", Some("linkedin")));
+    o.push_str(&pastilla(GITHUB, "GitHub", Some("github")));
+    let _ = write!(
+        o,
+        r#"</nav><dl class="datos"><div><dt>13</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
+        x(l, "aplicaciones publicadas", "applications online"),
+        x(l, "trabajo continuo desde", "working continuously since"),
+        x(l, "nativo · intermedio", "native · intermediate"),
+    );
+    let _ = write!(
+        o,
+        r##"<a href="{}" class="tarjeta-hero" data-anim aria-label="{}"><p class="sobre-chico">{}</p><div class="marco"><div class="recorte"><img src="{}" alt="{}" width="390" height="760"></div><div class="pie"><p class="nombre">Punto de recojo</p><p class="suave">{}</p><p class="ver">{}</p></div></div></a>"##,
+        l.proyecto(p.slug),
+        x(l, "Ver el proyecto destacado: Punto de recojo", "See the featured project: Punto de recojo"),
+        x(l, "Proyecto más reciente", "Latest project"),
+        p.imagen_movil.unwrap_or(""),
+        x(l, "Vista del cliente en Punto de recojo: código para recoger un paquete", "Customer view in Punto de recojo: pickup code for a package"),
+        x(l, "Control de paquetes para La Paz y El Alto", "Package control for La Paz and El Alto"),
+        x(l, "Ver el caso →", "See the case →"),
+    );
     o.push_str("</div></section>");
     o
 }
 
 fn enfoque(l: Idioma) -> String {
-    let mut o = format!(
-        r#"<section id="focus" class="seccion"><h2 class="titulo">{}</h2><p class="sub">{}</p><ul class="filas">"#,
-        x(l, "Enfoque", "Focus"),
-        x(l, "Tres stacks y tres bases de datos, elegidos por demanda laboral.", "Three stacks and three databases, chosen for job demand.")
+    let mut o = String::from(r#"<section id="focus" class="contenedor seccion">"#);
+    let _ = write!(
+        o,
+        r#"<p class="sobre" data-anim>{}</p><h2 class="titulo" data-anim>{}{}</h2><p class="sub" data-anim>{}</p>"#,
+        x(l, "Enfoque profesional", "Professional focus"),
+        icono("capas", "ico-t"),
+        x(l, "Tres stacks full stack y tres bases de datos", "Three full stack stacks and three databases"),
+        x(
+            l,
+            "Concentro mi trabajo en tres stacks y tres gestores de bases de datos, elegidos por la demanda que tienen en las ofertas de empleo. Lo que ya está publicado figura como «En uso»; lo que estoy construyendo, como «En construcción».",
+            "I focus my work on three stacks and three database systems, chosen for how much demand they have in job postings. What is already published is marked \u{201c}In use\u{201d}; what I am building is marked \u{201c}In progress\u{201d}."
+        ),
     );
+    let _ = write!(o, r#"<h3 class="grupo" data-anim><span>Full stacks</span><span class="regla"></span></h3><div class="rejilla-3">"#);
     for s in STACKS {
-        let mut ayuda = s.motivo.g(l).to_string();
-        if let Some(sig) = s.siguiente {
-            ayuda = format!("{ayuda} {} {}", x(l, "Siguiente paso:", "Next step:"), sig.g(l));
+        let _ = write!(
+            o,
+            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4><dl class="capas">"#,
+            s.numero,
+            estado(l, s.estado),
+            e(s.nombre.g(l))
+        );
+        for (capa, tec) in s.capas {
+            let _ = write!(o, "<div><dt>{}</dt><dd>{}</dd></div>", e(capa.g(l)), e(tec.g(l)));
         }
-        let mut enl = String::new();
+        let _ = write!(o, r#"</dl><p class="motivo">{}</p><ul class="enlaces">"#, e(s.motivo.g(l)));
         for p in s.proyectos {
             let (href, ext) = if externo(p.url) { (p.url.to_string(), r#" target="_blank" rel="noopener noreferrer""#) } else { (l.proyecto(p.url), "") };
-            let _ = write!(enl, r#"<a href="{}"{ext}>{}</a>"#, e(&href), e(p.texto.g(l)));
+            let _ = write!(o, r#"<li><a href="{}"{ext}>{} →</a></li>"#, e(&href), e(p.texto.g(l)));
+        }
+        o.push_str("</ul>");
+        if let Some(sig) = s.siguiente {
+            let _ = write!(o, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
+        }
+        o.push_str("</article>");
+    }
+    let _ = write!(
+        o,
+        r#"</div><h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-3">"#,
+        x(l, "Gestores de bases de datos", "Database systems")
+    );
+    for b in BASES {
+        let _ = write!(
+            o,
+            r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}</h4>{}</div><p class="motivo">{}</p><p class="evidencia">{}</p>"#,
+            e(b.nombre),
+            estado(l, b.estado),
+            e(b.motivo.g(l)),
+            e(b.evidencia.g(l))
+        );
+        if let Some(sig) = b.siguiente {
+            let _ = write!(o, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
+        }
+        o.push_str("</article>");
+    }
+    let _ = write!(
+        o,
+        r#"</div><p class="nota" data-anim>{} {} <a href="https://survey.stackoverflow.co/2025/technology/" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2025</a>{}</p></section>"#,
+        e(OTRAS_BASES.g(l)),
+        x(l, "Datos de demanda:", "Demand data:"),
+        x(l, " y análisis de ofertas de empleo de 2026.", " and 2026 job posting analyses.")
+    );
+    o
+}
+
+fn destacado(l: Idioma) -> String {
+    let p = &PROYECTOS[PRINCIPAL];
+    let mut o = String::from(r#"<section id="featured" class="contenedor seccion">"#);
+    let _ = write!(
+        o,
+        r#"<p class="sobre" data-anim>{}</p><h2 class="titulo plano" data-anim>{}</h2><p class="sub" data-anim>{}</p>"#,
+        x(l, "Proyecto destacado · diciembre 2026", "Featured project · December 2026"),
+        e(p.titulo.g(l)),
+        e(p.contexto.g(l))
+    );
+    let _ = write!(
+        o,
+        r#"<div class="caso" data-anim><div class="capturas"><figure class="captura"><img src="{}" alt="{}" width="2000" height="1280" loading="lazy"></figure><figure class="captura movil"><img src="{}" alt="{}" width="780" height="1520" loading="lazy"></figure></div><p class="pie-captura">{}</p><div class="bloques">"#,
+        p.imagen.unwrap_or(""),
+        x(l, "Panel de la paquetería con la lista de paquetes pendientes", "Staff panel with the list of pending packages"),
+        p.imagen_movil.unwrap_or(""),
+        x(l, "Vista del cliente en el celular, con el código para recoger su paquete", "Customer view on a phone, with the pickup code for their package"),
+        x(
+            l,
+            "Capturas del modo de demostración, con paquetes y personas de ejemplo: el panel de la paquetería (computador) y la vista del cliente (celular).",
+            "Screenshots from the demo mode, with sample packages and people: the staff panel (desktop) and the customer view (phone)."
+        ),
+    );
+    for (t, tx) in p.bloques {
+        let _ = write!(o, "<div><h3>{}</h3><p>{}</p></div>", e(t.g(l)), e(tx.g(l)));
+    }
+    let _ = write!(
+        o,
+        r#"</div><div class="fila-acciones">{}{}{}</div></div></section>"#,
+        etiquetas(p.etiquetas),
+        boton(&l.proyecto(p.slug), x(l, "Ver el caso completo", "Full case study"), "codigo", true),
+        boton(p.demo, x(l, "Abrir la app", "Open the app"), "enlace", false),
+    );
+    o
+}
+
+fn tarjeta_proyecto(l: Idioma, p: &Proyecto) -> String {
+    let ruta = l.proyecto(p.slug);
+    let mut botones = boton(&ruta, x(l, "Detalles", "Details"), "codigo", true);
+    botones.push_str(&boton(p.demo, "Demo", "enlace", false));
+    if let Some(r) = p.repo {
+        botones.push_str(&boton(&format!("{GH}{r}"), x(l, "Código", "Code"), "github", false));
+    }
+    format!(
+        r#"<article class="proy" data-anim><a class="miniatura" href="{ruta}" aria-label="{}"><img alt="{}" src="{}" width="640" height="400" loading="lazy"></a><div class="cuerpo"><div class="cab-proy"><h4><span class="color" style="background:{}" aria-hidden="true"></span><a href="{ruta}">{}</a></h4><span class="fecha">{}</span></div><p class="desc">{}</p><p class="ctx">{}</p>{}<div class="botones">{botones}</div></div></article>"#,
+        e(p.titulo.g(l)),
+        e(&format!("{} — {}", p.titulo.g(l), x(l, "panel", "dashboard"))),
+        e(p.imagen.unwrap_or("")),
+        p.color,
+        e(p.titulo.g(l)),
+        e(p.periodo.g(l)),
+        e(p.descripcion.g(l)),
+        e(p.contexto.g(l)),
+        etiquetas(p.etiquetas),
+    )
+}
+
+fn proyectos(l: Idioma) -> String {
+    let destacados: Vec<&Proyecto> = PROYECTOS.iter().enumerate().filter(|(i, p)| *i != PRINCIPAL && p.destacado).map(|(_, p)| p).collect();
+    let resto: Vec<&Proyecto> = PROYECTOS.iter().enumerate().filter(|(i, p)| *i != PRINCIPAL && !p.destacado).map(|(_, p)| p).collect();
+    let mut o = String::from(r#"<section id="projects" class="contenedor seccion">"#);
+    let _ = write!(
+        o,
+        r#"<h2 class="titulo" data-anim>{}{}</h2><p class="sub" data-anim>{}</p>"#,
+        icono("codigo", "ico-t"),
+        x(l, "Proyectos personales", "Personal projects"),
+        x(
+            l,
+            "Doce aplicaciones más, desplegadas en Vercel, con código público en GitHub. Cada una tiene su propia página.",
+            "Twelve more applications deployed on Vercel, with public code on GitHub. Each one has its own page."
+        ),
+    );
+    let _ = write!(o, r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-2">"#, x(l, "Destacados", "Highlights"));
+    for p in destacados {
+        o.push_str(&tarjeta_proyecto(l, p));
+    }
+    let _ = write!(
+        o,
+        r#"</div><h3 class="grupo" data-anim><span>{}</span><span class="regla"></span><span class="cuenta">{}</span></h3><ul class="lista">"#,
+        x(l, "Más proyectos", "More projects"),
+        resto.len()
+    );
+    for p in resto {
+        let ruta = l.proyecto(p.slug);
+        let mut botones = boton(&ruta, x(l, "Detalles", "Details"), "codigo", true);
+        botones.push_str(&boton(p.demo, "Demo", "enlace", false));
+        if let Some(r) = p.repo {
+            botones.push_str(&boton(&format!("{GH}{r}"), x(l, "Código", "Code"), "github", false));
         }
         let _ = write!(
             o,
-            r#"<li class="fila-stack" title="{}"><span class="num">{}</span><div><b>{}</b><span class="suave chico">{}</span><span class="enlaces-mini">{enl}</span></div>{}</li>"#,
-            e(&ayuda),
-            s.numero,
-            e(s.nombre.g(l)),
-            e(s.capas[1].1.g(l)),
-            estado(l, s.estado)
+            r#"<li class="fila-proy" data-anim><div><h4><span class="color" style="background:{}" aria-hidden="true"></span><a href="{ruta}">{}</a> <span class="fecha">{}</span></h4><p class="desc chico">{}</p>{}</div><div class="botones">{botones}</div></li>"#,
+            p.color,
+            e(p.titulo.g(l)),
+            e(p.periodo.g(l)),
+            e(p.descripcion.g(l)),
+            etiquetas(p.etiquetas),
         );
     }
-    o.push_str(r#"</ul><ul class="bases">"#);
-    for b in BASES {
-        let mut ayuda = format!("{} {}", b.motivo.g(l), b.evidencia.g(l));
-        if let Some(sig) = b.siguiente {
-            ayuda = format!("{ayuda} {} {}", x(l, "Siguiente paso:", "Next step:"), sig.g(l));
-        }
-        let _ = write!(o, r#"<li title="{}"><b>{}</b>{}</li>"#, e(&ayuda), e(b.nombre), estado(l, b.estado));
-    }
-    let _ = write!(o, r#"<li class="suave chico">{}</li></ul></section>"#, e(OTRAS_BASES.g(l)));
+    let _ = write!(
+        o,
+        r#"</ul><p class="nota" data-anim>{}</p></section>"#,
+        x(
+            l,
+            "Cada demo muestra en su pantalla de acceso un usuario de prueba. Las empresas y personas de los datos de ejemplo son ficticias.",
+            "Each demo shows a test user on its sign-in screen. The companies and people in the sample data are fictional."
+        )
+    );
     o
 }
 
 fn experiencia(l: Idioma) -> String {
-    let mut o = format!(r#"<section id="experience" class="seccion"><h2 class="titulo">{}</h2><ul class="filas exp">"#, x(l, "Experiencia", "Experience"));
-    for emp in EXPERIENCIA {
-        let _ = write!(o, r#"<li><div class="exp-cab"><b title="{}">{}</b><time>{}</time></div><ul>"#, e(emp.lugar), e(emp.nombre), e(emp.periodo.g(l)));
-        for pu in emp.puestos {
-            let enlace = match &pu.enlace {
-                Some(en) => format!(r#" · <a class="enlace" href="{}" target="_blank" rel="noopener noreferrer">{}</a>"#, e(en.url), e(en.texto.g(l))),
-                None => String::new(),
-            };
-            let detalle: Vec<&str> = pu.puntos.iter().map(|t| t.g(l)).collect();
-            let fecha = if emp.puestos.len() > 1 { format!(" ({})", pu.fecha.g(l)) } else { String::new() };
-            let _ = write!(o, r#"<li class="suave" title="{}">{}{}{enlace}</li>"#, e(&detalle.join(" ")), e(pu.titulo.g(l)), e(&fecha));
-        }
-        o.push_str("</ul></li>");
-    }
-    let atencion: Vec<String> = ATENCION.iter().map(|(n, f)| format!("{} ({})", n, f.g(l))).collect();
+    let mut o = String::from(r#"<section id="experience" class="contenedor seccion">"#);
     let _ = write!(
         o,
-        r#"<li><div class="exp-cab"><b>{}</b></div><ul><li class="suave">{}</li></ul></li></ul></section>"#,
-        x(l, "Atención al cliente", "Customer service"),
-        e(&atencion.join(" · "))
+        r#"<h2 class="titulo" data-anim>{}{}</h2><ol class="linea-tiempo" data-linea>"#,
+        icono("maletin", "ico-t"),
+        x(l, "Experiencia profesional", "Professional experience")
     );
+    for emp in EXPERIENCIA {
+        let varios = emp.puestos.len() > 1;
+        let _ = write!(
+            o,
+            r#"<li data-anim><span class="marca"></span><div class="exp"><div class="exp-cab"><h3>{}</h3><time>{}</time></div><p class="suave chico">{}</p><div class="puestos">"#,
+            e(emp.nombre),
+            e(emp.periodo.g(l)),
+            e(emp.lugar)
+        );
+        for pu in emp.puestos {
+            let clase = if varios { "puesto con-borde" } else { "puesto" };
+            let fecha = if varios { format!(r#"<span class="suave chico">{}</span>"#, e(pu.fecha.g(l))) } else { String::new() };
+            let _ = write!(o, r#"<div class="{clase}"><div class="exp-cab"><h4>{}</h4>{fecha}</div><ul class="puntos">"#, e(pu.titulo.g(l)));
+            for pt in pu.puntos {
+                let _ = write!(o, "<li><span class=\"vineta\"></span><span>{}</span></li>", e(pt.g(l)));
+            }
+            o.push_str("</ul>");
+            if let Some(en) = &pu.enlace {
+                let _ = write!(o, r#"<p class="chico"><a class="enlace" href="{}" target="_blank" rel="noopener noreferrer">{} →</a></p>"#, e(en.url), e(en.texto.g(l)));
+            }
+            o.push_str("</div>");
+        }
+        o.push_str("</div></div></li>");
+    }
+    o.push_str("</ol></section>");
+
+    o.push_str(r#"<section id="customer-service" class="contenedor seccion">"#);
+    let _ = write!(o, r#"<h2 class="titulo" data-anim>{}{}</h2>"#, icono("perfil", "ico-t"), x(l, "Atención al cliente", "Customer service"));
+    for (nombre, fecha) in ATENCION {
+        let _ = write!(
+            o,
+            r#"<div class="caja" data-anim><div class="exp-cab"><h3>{}</h3><time>{}</time></div><p class="suave">{}</p><p class="suave">{}</p></div>"#,
+            e(nombre),
+            e(fecha.g(l)),
+            x(l, "Atención al cliente, en paralelo a mis estudios.", "Customer service, alongside my studies."),
+            x(l, "Limpieza, mantenimiento y atención al cliente.", "Cleaning, maintenance and customer service.")
+        );
+    }
+    o.push_str("</section>");
     o
 }
 
 fn habilidades(l: Idioma) -> String {
-    let mut o = format!(r#"<section id="skills" class="seccion"><h2 class="titulo">{}</h2><dl class="habil">"#, x(l, "Habilidades", "Skills"));
+    let mut o = String::from(r#"<section id="skills" class="contenedor seccion">"#);
+    let _ = write!(o, r#"<h2 class="titulo" data-anim>{}{}</h2><dl class="habil">"#, icono("codigo", "ico-t"), x(l, "Habilidades técnicas", "Technical skills"));
     for (grupo, items) in HABILIDADES {
-        let lista: Vec<&str> = items.iter().map(|i| i.g(l)).collect();
-        let _ = write!(o, "<div><dt>{}</dt><dd>{}</dd></div>", e(grupo.g(l)), e(&lista.join(" · ")));
+        let _ = write!(o, r#"<div data-anim><dt>{}</dt><dd>"#, e(grupo.g(l)));
+        for i in *items {
+            let _ = write!(o, "<span>{}</span>", e(i.g(l)));
+        }
+        o.push_str("</dd></div>");
     }
     o.push_str("</dl></section>");
     o
 }
 
 fn formacion(l: Idioma) -> String {
-    let mut o = format!(r#"<section id="education" class="seccion"><h2 class="titulo">{}</h2><ul class="filas exp">"#, x(l, "Formación", "Education"));
-    for (t, d, f) in EDUCACION.iter().chain(CERTIFICACIONES.iter()) {
-        let _ = write!(o, r#"<li><div class="exp-cab"><b>{}</b><time>{}</time></div><p class="suave">{}</p></li>"#, e(t.g(l)), e(f.g(l)), e(d.g(l)));
+    let mut o = String::from(r#"<section id="education" class="contenedor seccion">"#);
+    let _ = write!(
+        o,
+        r#"<h2 class="titulo" data-anim>{}{}</h2><div class="tres">"#,
+        icono("perfil", "ico-t"),
+        x(l, "Formación", "Education")
+    );
+    let grupos: [(&str, &[(T, T, T)]); 2] = [
+        (x(l, "Estudios", "Degrees"), EDUCACION),
+        (x(l, "Cursos y certificaciones", "Courses and certifications"), CERTIFICACIONES),
+    ];
+    for (nombre, filas) in grupos {
+        let _ = write!(o, r#"<div data-anim><h3 class="mini">{}</h3><ul class="cajas">"#, e(nombre));
+        for (t, d, f) in filas {
+            let _ = write!(
+                o,
+                r#"<li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">{}</p></li>"#,
+                e(t.g(l)),
+                e(f.g(l)),
+                e(d.g(l))
+            );
+        }
+        o.push_str("</ul></div>");
     }
     let _ = write!(
         o,
-        r#"<li><div class="exp-cab"><b>{}</b></div><p class="suave">{}</p></li></ul></section>"#,
+        r#"<div data-anim><h3 class="mini">{}</h3><ul class="cajas"><li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">{}</p></li><li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">Centro Boliviano Americano (CBA) · 2019 — 2025</p></li></ul></div></div></section>"#,
         x(l, "Idiomas", "Languages"),
-        x(l, "Español nativo · Inglés intermedio", "Spanish native · English intermediate")
+        x(l, "Español", "Spanish"),
+        x(l, "Nativo", "Native"),
+        x(l, "Lengua materna", "Mother tongue"),
+        x(l, "Inglés", "English"),
+        x(l, "Intermedio", "Intermediate"),
     );
+    o
+}
+
+fn contacto(l: Idioma) -> String {
+    let mut o = format!(
+        r#"<section id="contact" class="contenedor seccion"><div class="contacto" data-anim><p class="sobre">{}</p><h2>{}</h2><p class="suave">{}</p><div class="acciones centro">"#,
+        x(l, "Contacto", "Contact"),
+        x(l, "¿Tienes un proyecto o una vacante?", "Have a project or an opening?"),
+        x(
+            l,
+            "Escríbeme y te respondo. Disponibilidad inmediata, en modalidad remota o presencial en La Paz / El Alto.",
+            "Write to me and I'll get back to you. Available right away, remotely or on site in La Paz / El Alto."
+        )
+    );
+    let _ = write!(o, r#"<a class="boton principal redondo" href="mailto:{CORREO}">{}{CORREO}</a>"#, icono("correo", "ico"));
+    o.push_str(&pastilla(WHATSAPP, "WhatsApp", None));
+    o.push_str(&pastilla(LINKEDIN, "LinkedIn", Some("linkedin")));
+    o.push_str(&pastilla("/cv.pdf", x(l, "Descargar CV", "Download CV"), None));
+    o.push_str("</div></div></section>");
     o
 }
 
@@ -338,16 +581,16 @@ pub fn inicio(l: Idioma) -> String {
         titulo: x(l, "Pedro Chacolla — Programador | La Paz, Bolivia", "Pedro Chacolla — Programmer | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
-            "Pedro Abad Chacolla, programador de La Paz, Bolivia. Aplicaciones web de punta a punta con TypeScript/Next.js, Java/Spring Boot y Python/FastAPI.",
-            "Pedro Abad Chacolla, programmer from La Paz, Bolivia. Web applications end to end with TypeScript/Next.js, Java/Spring Boot and Python/FastAPI.",
+            "Pedro Abad Chacolla, programador de La Paz, Bolivia. Aplicaciones web de punta a punta con TypeScript/Next.js, Java/Spring Boot y Python/FastAPI. 13 aplicaciones publicadas.",
+            "Pedro Abad Chacolla, programmer from La Paz, Bolivia. Web applications end to end with TypeScript/Next.js, Java/Spring Boot and Python/FastAPI. 13 applications online.",
         )
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),
         ruta_en: Idioma::En.inicio().to_string(),
         imagen: PROYECTOS[PRINCIPAL].imagen.unwrap_or("/me.png"),
     };
-    let cuerpo = [proyectos(l), enfoque(l), experiencia(l), habilidades(l), formacion(l)].join("\n");
-    documento(l, &m, l.otro().inicio(), true, &cuerpo)
+    let cuerpo = [hero(l), enfoque(l), destacado(l), proyectos(l), experiencia(l), habilidades(l), formacion(l), contacto(l)].join("\n");
+    documento(l, &m, l.otro().inicio(), &cuerpo)
 }
 
 // ---------- Página de un proyecto ----------
@@ -363,7 +606,7 @@ pub fn proyecto(l: Idioma, i: usize) -> String {
         imagen: p.imagen.unwrap_or("/me.png"),
     };
 
-    let mut o = String::from(r#"<article class="pagina-proy">"#);
+    let mut o = String::from(r#"<article class="contenedor pagina-proy">"#);
     let _ = write!(
         o,
         r#"<a class="migas" href="{}#projects">← {}</a><p class="sobre" data-anim>{}"#,
@@ -468,7 +711,7 @@ pub fn proyecto(l: Idioma, i: usize) -> String {
         e(PROYECTOS[sig].titulo.g(l)),
     );
 
-    documento(l, &m, &l.otro().proyecto(p.slug), false, &o)
+    documento(l, &m, &l.otro().proyecto(p.slug), &o)
 }
 
 /// Rutas de todas las páginas, para el mapa del sitio.

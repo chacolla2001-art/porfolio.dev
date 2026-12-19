@@ -750,11 +750,6 @@ pub const EDUCACION: &[(T, T, T)] = &[
         T("Egresado en Ingeniería de Sistemas", "Systems Engineering graduate"),
         T("2019 — 2025", "2019 — 2025"),
     ),
-    (
-        T("Centro Boliviano Americano (CBA)", "Centro Boliviano Americano (CBA)"),
-        T("Inglés, nivel intermedio", "English, intermediate level"),
-        T("2019 — 2025", "2019 — 2025"),
-    ),
 ];
 
 pub const CERTIFICACIONES: &[(T, T, T)] = &[

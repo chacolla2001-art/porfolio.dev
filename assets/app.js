@@ -1,7 +1,6 @@
 // Tema, aparición suave al desplazarse y sección activa en el menú.
 (function () {
   var raiz = document.documentElement;
-  var orden = ["dark", "light", "system"];
   var consulta = matchMedia("(prefers-color-scheme: dark)");
 
   function aplicar(t) {
@@ -9,15 +8,39 @@
     raiz.dataset.tema = t;
     raiz.classList.toggle("dark", t === "dark" || (t === "system" && consulta.matches));
   }
-  document.getElementById("tema").addEventListener("click", function () {
-    var actual = raiz.dataset.tema || "dark";
-    aplicar(orden[(orden.indexOf(actual) + 1) % orden.length]);
+  var boton = document.getElementById("apar-btn");
+  var panel = document.getElementById("apar-panel");
+  var modos = Array.prototype.slice.call(document.querySelectorAll("[data-tema]")).filter(function (b) { return b.tagName === "BUTTON"; });
+  var paletas = Array.prototype.slice.call(document.querySelectorAll("[data-paleta]")).filter(function (b) { return b.tagName === "BUTTON"; });
+  function marcar() {
+    modos.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tema === raiz.dataset.tema)); });
+    paletas.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.paleta === raiz.dataset.paleta)); });
+  }
+  function abrir(si) {
+    panel.hidden = !si;
+    boton.setAttribute("aria-expanded", String(si));
+  }
+  boton.addEventListener("click", function () { abrir(panel.hidden); });
+  modos.forEach(function (b) { b.addEventListener("click", function () { aplicar(b.dataset.tema); marcar(); }); });
+  paletas.forEach(function (b) {
+    b.addEventListener("click", function () {
+      raiz.dataset.paleta = b.dataset.paleta;
+      localStorage.setItem("palette", b.dataset.paleta);
+      marcar();
+    });
   });
+  document.addEventListener("click", function (ev) {
+    if (!panel.hidden && !panel.contains(ev.target) && !boton.contains(ev.target)) abrir(false);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !panel.hidden) { abrir(false); boton.focus(); }
+  });
+  marcar();
   consulta.addEventListener("change", function () {
     if (raiz.dataset.tema === "system") aplicar("system");
   });
 
-  var items = Array.prototype.slice.call(document.querySelectorAll("[data-anim]"));
+  var items = Array.prototype.slice.call(document.querySelectorAll("[data-anim], [data-linea]"));
   function mostrar(el) { el.classList.add("is-visible"); }
   if (!("IntersectionObserver" in window)) {
     items.forEach(mostrar);
@@ -32,7 +55,7 @@
   // Red de seguridad: si el navegador no avisa de la visibilidad, se muestra todo igualmente
   setTimeout(function () { items.forEach(mostrar); }, 3500);
 
-  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".menu a"));
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".cab a"));
   var secciones = document.querySelectorAll("section[id]");
   if ("IntersectionObserver" in window) {
     var menu = new IntersectionObserver(function (entradas) {
