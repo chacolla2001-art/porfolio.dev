@@ -2,6 +2,7 @@
 //! Cada página se genera en los dos idiomas (`Idioma`).
 
 use crate::datos::*;
+use crate::logos;
 use std::fmt::Write;
 
 /// Elige entre español e inglés para un texto de la interfaz.
@@ -48,12 +49,62 @@ fn icono(nombre: &str, clase: &str) -> String {
         "birrete" => r#"<path d="M22 9l-10 -5l-10 5l10 5l10 -5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6 -1.5 6 -3v-5"/>"#,
         "medalla" => r#"<path d="M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path d="M8.2 13.9l-1.2 7.1l5 -3l5 3l-1.2 -7.1"/>"#,
         "globo" => r#"<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>"#,
+        "chispa" => r#"<path d="M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2z"/><path d="M16 6a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2z"/><path d="M9 18a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6z"/>"#,
+        "cubo" => r#"<path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12v9"/><path d="M12 12l-8 -4.5"/>"#,
+        "verificar" => r#"<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/>"#,
+        "intercambio" => r#"<path d="M7 10h14l-4 -4"/><path d="M17 14h-14l4 4"/>"#,
+        "rayo" => r#"<path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11"/>"#,
+        "ciclo" => r#"<path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/>"#,
+        "imagen" => r#"<path d="M15 8h.01"/><path d="M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12z"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5"/><path d="M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3"/>"#,
+        "candado" => r#"<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>"#,
         "sistema" => r#"<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/>"#,
         _ => "",
     };
     format!(
         r#"<svg class="{clase}" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{cuerpo}</svg>"#
     )
+}
+
+/// Logo de una tecnología: referencia a un símbolo del sprite que lleva cada página.
+fn logo(nombre: &str, clase: &str) -> String {
+    format!(r##"<svg class="{clase}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#l-{nombre}"/></svg>"##)
+}
+
+/// Logo de una tecnología por el nombre que se ve en la página. Si no tiene logo propio y se
+/// pide `con_generico`, usa un icono genérico; si tampoco hay, devuelve vacío.
+fn logo_de(tecnologia: &str, clase: &str, con_generico: bool) -> String {
+    if let Some(n) = logos::de(tecnologia) {
+        return logo(n, clase);
+    }
+    if con_generico {
+        if let Some(g) = logos::generico(tecnologia) {
+            return icono(g, &format!("{clase} g"));
+        }
+    }
+    String::new()
+}
+
+/// Sprite con solo los logos que usa la página (se detectan en el HTML ya armado).
+fn sprite(html: &str) -> String {
+    let marca = "href=\"#l-";
+    let mut usados: Vec<&str> = Vec::new();
+    let mut resto = html;
+    while let Some(i) = resto.find(marca) {
+        resto = &resto[i + marca.len()..];
+        if let Some(f) = resto.find('"') {
+            if !usados.contains(&&resto[..f]) {
+                usados.push(&resto[..f]);
+            }
+        }
+    }
+    let mut o = String::from(r#"<svg class="sprite" aria-hidden="true" focusable="false"><defs>"#);
+    for n in usados {
+        if let Some(d) = logos::trazo(n) {
+            let _ = write!(o, r#"<symbol id="l-{n}" viewBox="0 0 24 24"><path d="{d}"/></symbol>"#);
+        }
+    }
+    o.push_str("</defs></svg>");
+    o
 }
 
 /// Bloque que se despliega con animación. `tag` es "h3" (encabezado de sección) o "div".
@@ -72,7 +123,7 @@ fn etiquetas_n(lista: &[&str], n: usize) -> String {
 fn etiquetas(lista: &[&str]) -> String {
     let mut o = String::from(r#"<ul class="etiquetas">"#);
     for t in lista {
-        let _ = write!(o, "<li>{}</li>", e(t));
+        let _ = write!(o, "<li>{}{}</li>", logo_de(t, "lg", false), e(t));
     }
     o.push_str("</ul>");
     o
@@ -262,6 +313,7 @@ fn documento(l: Idioma, m: &Meta, ruta_otra: &str, cuerpo: &str) -> String {
 </script>
 </head>
 <body>
+{sprite}
 {cab}
 <main>
 {cuerpo}
@@ -279,6 +331,7 @@ fn documento(l: Idioma, m: &Meta, ruta_otra: &str, cuerpo: &str) -> String {
         ruta_en = m.ruta_en,
         ruta_es = m.ruta_es,
         imagen = m.imagen,
+        sprite = sprite(cuerpo),
         cab = cabecera(l, ruta_otra),
         pie = pie(l),
     )
@@ -335,19 +388,31 @@ fn hero(l: Idioma) -> String {
     o
 }
 
+/// Logos de las tecnologías de un stack, sin repetir, sacados de sus capas.
+fn logos_stack(s: &Stack, l: Idioma) -> String {
+    let mut vistos: Vec<&str> = Vec::new();
+    let mut o = format!(r#"<ul class="logos" aria-label="{}">"#, x(l, "Tecnologías", "Technologies"));
+    for (_, tec) in s.capas {
+        for parte in tec.g(l).split(" · ") {
+            if let Some(n) = logos::de(parte) {
+                if vistos.contains(&n) {
+                    continue;
+                }
+                vistos.push(n);
+                let nombre = parte.split(" (").next().unwrap_or(parte);
+                let _ = write!(o, r#"<li title="{0}">{1}<span class="solo-lector">{0}</span></li>"#, e(nombre), logo(n, "lg"));
+            }
+        }
+    }
+    o.push_str("</ul>");
+    o
+}
+
 fn enfoque(l: Idioma) -> String {
-    let mut o = String::from(r#"<section id="focus" class="seccion col">"#);
-    let _ = write!(
-        o,
-        r#"<p class="sobre" data-anim>{}</p><h2 class="titulo" data-anim>{}{}</h2><p class="sub" data-anim>{}</p>"#,
-        x(l, "Enfoque profesional", "Professional focus"),
+    let mut o = format!(
+        r#"<section id="focus" class="seccion col"><h2 class="titulo" data-anim>{}{}</h2>"#,
         icono("capas", "ico-t"),
-        x(l, "Tres stacks y tres bases de datos", "Three stacks and three databases"),
-        x(
-            l,
-            "Elegidos por su demanda en ofertas de empleo. El nivel se basa en proyectos publicados, no en años.",
-            "Chosen for their demand in job postings. Level is based on published projects, not years."
-        ),
+        x(l, "Enfoque profesional", "Professional focus")
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>Full stacks</span><span class="regla"></span></h3><div class="rejilla-3">"#);
     for s in STACKS {
@@ -360,10 +425,11 @@ fn enfoque(l: Idioma) -> String {
         capas.push_str("</dl>");
         let _ = write!(
             o,
-            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4>{}"#,
+            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4>{}{}"#,
             s.numero,
             estado(l, s.estado),
             e(s.nombre.g(l)),
+            logos_stack(s, l),
             medidor(l, s.nivel, publicados)
         );
         let mut det = format!(r#"{capas}<p class="motivo">{}</p><ul class="enlaces">"#, e(s.motivo.g(l)));
@@ -385,7 +451,7 @@ fn enfoque(l: Idioma) -> String {
     );
     for b in BASES {
         let publicados = PROYECTOS.iter().filter(|p| p.etiquetas.iter().any(|t| t.starts_with(b.nombre))).count();
-        let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}{}</h4>{}</div>{}"#, icono("base", "ico-s"), e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
+        let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}{}</h4>{}</div>{}"#, logo_de(b.nombre, "lg", true), e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
         let mut det = format!(r#"<p class="motivo">{}</p><p class="evidencia">{}</p>"#, e(b.motivo.g(l)), e(b.evidencia.g(l)));
         if let Some(sig) = b.siguiente {
             let _ = write!(det, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
@@ -511,8 +577,8 @@ fn proyectos(l: Idioma) -> String {
 fn trio(l: Idioma) -> String {
     let mut o = String::from(r#"<div class="trio">"#);
     o.push_str(&enfoque(l));
-    o.push_str(&experiencia(l));
     o.push_str(&habilidades(l));
+    o.push_str(&experiencia(l));
     o.push_str("</div>");
     o
 }
@@ -559,16 +625,21 @@ fn experiencia(l: Idioma) -> String {
 fn habilidades(l: Idioma) -> String {
     let grupo_html = |grupo: &T, items: &[T]| {
         let ic = match grupo.g(Idioma::Es) {
-            "Frontend" => "codigo",
+            "Frontend" => "sistema",
             "Backend" => "servidor",
             "Bases de datos" => "base",
+            "ORM" => "intercambio",
+            "Realidad mixta y móvil" => "cubo",
             "DevOps e infraestructura" => "nube",
+            "Testing" => "verificar",
             "Arquitectura" => "capas",
+            "Herramientas" => "maletin",
+            "IA" => "chispa",
             _ => "codigo",
         };
         let mut g = format!(r#"<div><dt>{}{}</dt><dd>"#, icono(ic, "ico-s"), e(grupo.g(l)));
         for i in items {
-            let _ = write!(g, "<span>{}</span>", e(i.g(l)));
+            let _ = write!(g, "<span>{}{}</span>", logo_de(i.g(Idioma::Es), "lg", true), e(i.g(l)));
         }
         g.push_str("</dd></div>");
         g
@@ -578,16 +649,10 @@ fn habilidades(l: Idioma) -> String {
         icono("codigo", "ico-t"),
         x(l, "Habilidades técnicas", "Technical skills")
     );
-    for (grupo, items) in HABILIDADES.iter().take(4) {
+    for (grupo, items) in HABILIDADES.iter() {
         o.push_str(&grupo_html(grupo, items));
     }
     o.push_str("</dl>");
-    let mut resto = String::from(r#"<dl class="habil">"#);
-    for (grupo, items) in HABILIDADES.iter().skip(4) {
-        resto.push_str(&grupo_html(grupo, items));
-    }
-    resto.push_str("</dl>");
-    o.push_str(&desplegable("div", "chico-d", x(l, "Ver todas las habilidades", "Show all skills"), &resto, false));
     o.push_str("</div></section>");
     o
 }

@@ -7,6 +7,7 @@
 //! Sin dependencias: solo la biblioteca estándar de Rust.
 
 mod datos;
+mod logos;
 mod vista;
 
 use datos::{Idioma, PROYECTOS, SITIO};
