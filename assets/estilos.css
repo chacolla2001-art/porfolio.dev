@@ -379,3 +379,17 @@ html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 5
 .js .stack[data-anim]:not(.is-visible) .seg.on::after { transform: scaleX(0); }
 .nivel p { margin-top: 0.4rem; font-size: 0.8125rem; }
 @media (prefers-reduced-motion: reduce) { .seg.on::after { transition: none; } .js .stack[data-anim]:not(.is-visible) .seg.on::after { transform: none; } }
+
+/* ---------- Compactación ---------- */
+.seccion { margin-top: 3.5rem; }
+.hero { padding-top: 6rem; padding-bottom: 2rem; }
+@media (min-width: 768px) { .hero { padding-top: 8rem; padding-bottom: 3rem; } }
+.hero .acciones { margin-top: 1.5rem; }
+.datos { margin-top: 1.75rem; padding-top: 1rem; }
+.caso { margin-top: 1.5rem; }
+.caso .chico-d { margin-top: 1.25rem; }
+.fila-acciones { margin-top: 1.5rem; }
+.sub { margin-top: 0.5rem; }
+.grupo { margin: 2rem 0 1rem; }
+.cuerpo { padding: 1rem; }
+.pie-pagina { margin-top: 3rem; }

@@ -59,6 +59,10 @@ fn desplegable(tag: &str, clase: &str, titulo: &str, cuerpo: &str, abierto: bool
     )
 }
 
+fn etiquetas_n(lista: &[&str], n: usize) -> String {
+    etiquetas(&lista[..lista.len().min(n)])
+}
+
 fn etiquetas(lista: &[&str]) -> String {
     let mut o = String::from(r#"<ul class="etiquetas">"#);
     for t in lista {
@@ -285,19 +289,13 @@ fn hero(l: Idioma) -> String {
 <p class="sobre">{}</p>
 <h1>Pedro Abad Chacolla</h1>
 <p class="lead">{}</p>
-<p class="texto">{}</p>
 <nav class="acciones" aria-label="{}">"#,
         x(l, "Disponible para trabajar", "Available for work"),
         x(l, "Programador", "Programmer"),
         x(
             l,
-            "Soy programador de La Paz, Bolivia, e ingeniero de sistemas egresado. Construyo aplicaciones web de punta a punta, desde la base de datos y la API hasta la interfaz, y las publico en línea con despliegue automático.",
-            "I'm a programmer from La Paz, Bolivia, and a Systems Engineering graduate. I build web applications end to end, from the database and the API to the interface, and I publish them online with automated deployments."
-        ),
-        x(
-            l,
-            "Estoy disponible de inmediato para trabajo remoto, o presencial en La Paz y El Alto. Mi inglés es intermedio y me adapto a equipos de cualquier zona horaria.",
-            "I'm available right away for remote work, or on site in La Paz and El Alto. My English is intermediate, and I'm happy to work with teams in any time zone."
+            "Programador de La Paz, Bolivia. Construyo aplicaciones web de punta a punta y las publico en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "Programmer from La Paz, Bolivia. I build web applications end to end and publish them online. Available right away, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -348,18 +346,20 @@ fn enfoque(l: Idioma) -> String {
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>Full stacks</span><span class="regla"></span></h3><div class="rejilla-3">"#);
     for s in STACKS {
         let publicados = PROYECTOS.iter().filter(|p| p.stack == Some(s.numero.parse::<usize>().unwrap_or(0))).count() + s.extra;
+        let mut capas = String::from(r#"<dl class="capas">"#);
+        for (capa, tec) in s.capas {
+            let _ = write!(capas, "<div><dt>{}</dt><dd>{}</dd></div>", e(capa.g(l)), e(tec.g(l)));
+        }
+        capas.push_str("</dl>");
         let _ = write!(
             o,
-            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4>{}<dl class="capas">"#,
+            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4>{}"#,
             s.numero,
             estado(l, s.estado),
             e(s.nombre.g(l)),
             medidor(l, s.nivel, publicados)
         );
-        for (capa, tec) in s.capas {
-            let _ = write!(o, "<div><dt>{}</dt><dd>{}</dd></div>", e(capa.g(l)), e(tec.g(l)));
-        }
-        let mut det = format!(r#"<p class="motivo">{}</p><ul class="enlaces">"#, e(s.motivo.g(l)));
+        let mut det = format!(r#"{capas}<p class="motivo">{}</p><ul class="enlaces">"#, e(s.motivo.g(l)));
         for p in s.proyectos {
             let (href, ext) = if externo(p.url) { (p.url.to_string(), r#" target="_blank" rel="noopener noreferrer""#) } else { (l.proyecto(p.url), "") };
             let _ = write!(det, r#"<li><a href="{}"{ext}>{} →</a></li>"#, e(&href), e(p.texto.g(l)));
@@ -368,7 +368,6 @@ fn enfoque(l: Idioma) -> String {
         if let Some(sig) = s.siguiente {
             let _ = write!(det, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
         }
-        o.push_str("</dl>");
         o.push_str(&desplegable("div", "chico-d", x(l, "Detalle", "Details"), &det, false));
         o.push_str("</article>");
     }
@@ -407,23 +406,21 @@ fn destacado(l: Idioma) -> String {
     );
     let _ = write!(
         o,
-        r#"<div class="caso" data-anim><div class="capturas"><figure class="captura"><img src="{}" alt="{}" width="2000" height="1280" loading="lazy"></figure><figure class="captura movil"><img src="{}" alt="{}" width="780" height="1520" loading="lazy"></figure></div><p class="pie-captura">{}</p><div class="bloques">"#,
+        r#"<div class="caso" data-anim><div class="capturas"><figure class="captura"><img src="{}" alt="{}" width="2000" height="1280" loading="lazy"></figure><figure class="captura movil"><img src="{}" alt="{}" width="780" height="1520" loading="lazy"></figure></div>"#,
         p.imagen.unwrap_or(""),
         x(l, "Panel de la paquetería con la lista de paquetes pendientes", "Staff panel with the list of pending packages"),
         p.imagen_movil.unwrap_or(""),
         x(l, "Vista del cliente en el celular, con el código para recoger su paquete", "Customer view on a phone, with the pickup code for their package"),
-        x(
-            l,
-            "Capturas del modo de demostración, con paquetes y personas de ejemplo: el panel de la paquetería (computador) y la vista del cliente (celular).",
-            "Screenshots from the demo mode, with sample packages and people: the staff panel (desktop) and the customer view (phone)."
-        ),
     );
+    let mut bloques = String::from(r#"<div class="bloques">"#);
     for (t, tx) in p.bloques {
-        let _ = write!(o, "<div><h3>{}</h3><p>{}</p></div>", e(t.g(l)), e(tx.g(l)));
+        let _ = write!(bloques, "<div><h3>{}</h3><p>{}</p></div>", e(t.g(l)), e(tx.g(l)));
     }
+    bloques.push_str("</div>");
+    o.push_str(&desplegable("div", "chico-d", x(l, "El problema, qué hace y cómo está hecho", "The problem, what it does and how it is built"), &bloques, false));
     let _ = write!(
         o,
-        r#"</div><div class="fila-acciones">{}{}{}</div></div></section>"#,
+        r#"<div class="fila-acciones">{}{}{}</div></div></section>"#,
         etiquetas(p.etiquetas),
         boton(&l.proyecto(p.slug), x(l, "Ver el caso completo", "Full case study"), "codigo", true),
         boton(p.demo, x(l, "Abrir la app", "Open the app"), "enlace", false),
@@ -439,7 +436,7 @@ fn tarjeta_proyecto(l: Idioma, p: &Proyecto) -> String {
         botones.push_str(&boton(&format!("{GH}{r}"), x(l, "Código", "Code"), "github", false));
     }
     format!(
-        r#"<article class="proy" data-anim><a class="miniatura" href="{ruta}" aria-label="{}"><img alt="{}" src="{}" width="640" height="400" loading="lazy"></a><div class="cuerpo"><div class="cab-proy"><h4><span class="color" style="background:{}" aria-hidden="true"></span><a href="{ruta}">{}</a></h4><span class="fecha">{}</span></div><p class="desc">{}</p><p class="ctx">{}</p>{}<div class="botones">{botones}</div></div></article>"#,
+        r#"<article class="proy" data-anim><a class="miniatura" href="{ruta}" aria-label="{}"><img alt="{}" src="{}" width="640" height="400" loading="lazy"></a><div class="cuerpo"><div class="cab-proy"><h4><span class="color" style="background:{}" aria-hidden="true"></span><a href="{ruta}">{}</a></h4><span class="fecha">{}</span></div><p class="desc">{}</p>{}<div class="botones">{botones}</div></div></article>"#,
         e(p.titulo.g(l)),
         e(&format!("{} — {}", p.titulo.g(l), x(l, "panel", "dashboard"))),
         e(p.imagen.unwrap_or("")),
@@ -447,8 +444,7 @@ fn tarjeta_proyecto(l: Idioma, p: &Proyecto) -> String {
         e(p.titulo.g(l)),
         e(p.periodo.g(l)),
         e(p.descripcion.g(l)),
-        e(p.contexto.g(l)),
-        etiquetas(p.etiquetas),
+        etiquetas_n(p.etiquetas, 3),
     )
 }
 
