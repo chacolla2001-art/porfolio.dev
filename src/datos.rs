@@ -144,7 +144,7 @@ pub const STACKS: &[Stack] = &[
         numero: "03",
         nombre: T("Python: FastAPI", "Python: FastAPI"),
         capas: &[
-            (T("Interfaz", "Frontend"), T("React (a continuación)", "React (next)")),
+            (T("Interfaz", "Frontend"), T("React · TypeScript · Vite", "React · TypeScript · Vite")),
             (T("Servidor", "Backend"), T("Python 3.12 · FastAPI · SQLAlchemy 2 · Pydantic · pytest", "Python 3.12 · FastAPI · SQLAlchemy 2 · Pydantic · pytest")),
             (T("Datos", "Data"), T("PostgreSQL (SQLite en las pruebas)", "PostgreSQL (SQLite in tests)")),
         ],
@@ -158,8 +158,8 @@ pub const STACKS: &[Stack] = &[
             Enlace { texto: T("KPI Observability", "KPI Observability"), url: "kpi-observability-platform" },
         ],
         siguiente: Some(T(
-            "Hacer la interfaz en React para la Billetera API y publicarla con demo.",
-            "Build a React interface for the Wallet API and publish it with a demo.",
+            "Publicar la Billetera API con su interfaz en React como demo en línea.",
+            "Publish the Wallet API with its React interface as an online demo.",
         )),
     },
 ];
