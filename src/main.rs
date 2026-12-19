@@ -9,6 +9,8 @@
 mod datos;
 mod vista;
 
+use datos::{Idioma, PROYECTOS, SITIO};
+
 use std::fs;
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
@@ -39,6 +41,12 @@ fn copiar_dir(origen: &Path, destino: &Path) -> std::io::Result<u32> {
     Ok(n)
 }
 
+fn escribir_pagina(dist: &Path, ruta: &str, html: String) -> std::io::Result<()> {
+    let carpeta = dist.join(ruta.trim_matches('/'));
+    fs::create_dir_all(&carpeta)?;
+    fs::write(carpeta.join("index.html"), html)
+}
+
 fn generar() -> std::io::Result<()> {
     let dist = base().join("dist");
     let dist = dist.as_path();
@@ -47,11 +55,29 @@ fn generar() -> std::io::Result<()> {
     }
     fs::create_dir_all(dist)?;
     let copiados = copiar_dir(&base().join("public"), dist)?;
-    fs::write(dist.join("index.html"), vista::pagina())?;
+
+    // Inicio y una página por proyecto, en cada idioma
+    let mut paginas = 0;
+    for l in Idioma::TODOS {
+        escribir_pagina(dist, l.inicio(), vista::inicio(l))?;
+        paginas += 1;
+        for i in 0..PROYECTOS.len() {
+            escribir_pagina(dist, &l.proyecto(PROYECTOS[i].slug), vista::proyecto(l, i))?;
+            paginas += 1;
+        }
+    }
+
     fs::write(dist.join("estilos.css"), ESTILOS)?;
     fs::write(dist.join("app.js"), SCRIPT)?;
-    fs::write(dist.join("robots.txt"), "User-agent: *\nAllow: /\n")?;
-    println!("Sitio generado en dist/ ({copiados} archivos copiados de public/ más 4 generados)");
+
+    let mut mapa = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+    for ruta in vista::rutas() {
+        mapa.push_str(&format!("  <url><loc>{SITIO}{ruta}</loc></url>\n"));
+    }
+    mapa.push_str("</urlset>\n");
+    fs::write(dist.join("sitemap.xml"), mapa)?;
+    fs::write(dist.join("robots.txt"), format!("User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n"))?;
+    println!("Sitio generado en dist/: {paginas} páginas, {copiados} archivos copiados de public/ y 4 más");
     Ok(())
 }
 
