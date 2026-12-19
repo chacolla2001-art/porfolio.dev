@@ -42,6 +42,12 @@ fn icono(nombre: &str, clase: &str) -> String {
         "sol" => r#"<path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/>"#,
         "luna" => r#"<path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/>"#,
         "flecha" => r#"<path d="M6 9l6 6l6 -6"/>"#,
+        "servidor" => r#"<path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 13m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l0 .01"/><path d="M7 17l0 .01"/>"#,
+        "base" => r#"<path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/>"#,
+        "nube" => r#"<path d="M7 18a4.6 4.6 0 0 1 0 -9a5 5 0 0 1 9.9 -1a3.5 3.5 0 0 1 .5 7z"/>"#,
+        "birrete" => r#"<path d="M22 9l-10 -5l-10 5l10 5l10 -5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6 -1.5 6 -3v-5"/>"#,
+        "medalla" => r#"<path d="M12 12m-6 0a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"/><path d="M8.2 13.9l-1.2 7.1l5 -3l5 3l-1.2 -7.1"/>"#,
+        "globo" => r#"<path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/>"#,
         "sistema" => r#"<path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10z"/><path d="M7 20h10"/><path d="M9 16v4"/><path d="M15 16v4"/>"#,
         _ => "",
     };
@@ -330,7 +336,7 @@ fn hero(l: Idioma) -> String {
 }
 
 fn enfoque(l: Idioma) -> String {
-    let mut o = String::from(r#"<section id="focus" class="contenedor seccion">"#);
+    let mut o = String::from(r#"<section id="focus" class="seccion col">"#);
     let _ = write!(
         o,
         r#"<p class="sobre" data-anim>{}</p><h2 class="titulo" data-anim>{}{}</h2><p class="sub" data-anim>{}</p>"#,
@@ -347,8 +353,9 @@ fn enfoque(l: Idioma) -> String {
     for s in STACKS {
         let publicados = PROYECTOS.iter().filter(|p| p.stack == Some(s.numero.parse::<usize>().unwrap_or(0))).count() + s.extra;
         let mut capas = String::from(r#"<dl class="capas">"#);
-        for (capa, tec) in s.capas {
-            let _ = write!(capas, "<div><dt>{}</dt><dd>{}</dd></div>", e(capa.g(l)), e(tec.g(l)));
+        for (i, (capa, tec)) in s.capas.iter().enumerate() {
+            let ic = ["sistema", "servidor", "base"][i];
+            let _ = write!(capas, "<div><dt>{}{}</dt><dd>{}</dd></div>", icono(ic, "ico-s"), e(capa.g(l)), e(tec.g(l)));
         }
         capas.push_str("</dl>");
         let _ = write!(
@@ -378,7 +385,7 @@ fn enfoque(l: Idioma) -> String {
     );
     for b in BASES {
         let publicados = PROYECTOS.iter().filter(|p| p.etiquetas.iter().any(|t| t.starts_with(b.nombre))).count();
-        let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}</h4>{}</div>{}"#, e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
+        let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}{}</h4>{}</div>{}"#, icono("base", "ico-s"), e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
         let mut det = format!(r#"<p class="motivo">{}</p><p class="evidencia">{}</p>"#, e(b.motivo.g(l)), e(b.evidencia.g(l)));
         if let Some(sig) = b.siguiente {
             let _ = write!(det, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
@@ -501,18 +508,26 @@ fn proyectos(l: Idioma) -> String {
     o
 }
 
+fn trio(l: Idioma) -> String {
+    let mut o = String::from(r#"<div class="trio">"#);
+    o.push_str(&enfoque(l));
+    o.push_str(&experiencia(l));
+    o.push_str(&habilidades(l));
+    o.push_str("</div>");
+    o
+}
+
 fn experiencia(l: Idioma) -> String {
-    let mut o = String::from(r#"<section id="experience" class="contenedor seccion">"#);
-    let _ = write!(
-        o,
-        r#"<h2 class="titulo" data-anim>{}{}</h2><ol class="linea-tiempo" data-linea>"#,
+    let mut o = format!(
+        r#"<section id="experience" class="seccion col"><h2 class="titulo" data-anim>{}{}</h2><ol class="linea-tiempo" data-linea>"#,
         icono("maletin", "ico-t"),
         x(l, "Experiencia profesional", "Professional experience")
     );
     for (i, emp) in EXPERIENCIA.iter().enumerate() {
         let varios = emp.puestos.len() > 1;
         let titulo = format!(
-            r#"<span class="exp-cab"><span class="h3like">{}</span><time>{}</time></span>"#,
+            r#"<span class="exp-cab"><span class="h3like">{}{}</span><time>{}</time></span>"#,
+            icono("maletin", "ico-s"),
             e(emp.nombre),
             e(emp.periodo.g(l))
         );
@@ -537,26 +552,32 @@ fn experiencia(l: Idioma) -> String {
             desplegable("h3", "exp-d", &titulo, &cuerpo, i == 0)
         );
     }
-    o.push_str("</ol>");
-    let _ = write!(o, r#"<div class="caja atencion" data-anim><h3>{}</h3><ul>"#, x(l, "Atención al cliente", "Customer service"));
-    for (nombre, fecha) in ATENCION {
-        let _ = write!(o, r#"<li><b>{}</b><time>{}</time></li>"#, e(nombre), e(fecha.g(l)));
-    }
-    let _ = write!(o, r#"</ul><p class="suave chico">{}</p></div></section>"#, x(l, "Atención al cliente, limpieza y mantenimiento, en paralelo a mis estudios.", "Customer service, cleaning and maintenance, alongside my studies."));
+    o.push_str("</ol></section>");
     o
 }
 
 fn habilidades(l: Idioma) -> String {
     let grupo_html = |grupo: &T, items: &[T]| {
-        let mut g = format!(r#"<div><dt>{}</dt><dd>"#, e(grupo.g(l)));
+        let ic = match grupo.g(Idioma::Es) {
+            "Frontend" => "codigo",
+            "Backend" => "servidor",
+            "Bases de datos" => "base",
+            "DevOps e infraestructura" => "nube",
+            "Arquitectura" => "capas",
+            _ => "codigo",
+        };
+        let mut g = format!(r#"<div><dt>{}{}</dt><dd>"#, icono(ic, "ico-s"), e(grupo.g(l)));
         for i in items {
             let _ = write!(g, "<span>{}</span>", e(i.g(l)));
         }
         g.push_str("</dd></div>");
         g
     };
-    let mut o = String::from(r#"<section id="skills" class="contenedor seccion">"#);
-    let _ = write!(o, r#"<h2 class="titulo" data-anim>{}{}</h2><div data-anim><dl class="habil">"#, icono("codigo", "ico-t"), x(l, "Habilidades técnicas", "Technical skills"));
+    let mut o = format!(
+        r#"<section id="skills" class="seccion col"><h2 class="titulo" data-anim>{}{}</h2><div data-anim><dl class="habil">"#,
+        icono("codigo", "ico-t"),
+        x(l, "Habilidades técnicas", "Technical skills")
+    );
     for (grupo, items) in HABILIDADES.iter().take(4) {
         o.push_str(&grupo_html(grupo, items));
     }
@@ -572,11 +593,9 @@ fn habilidades(l: Idioma) -> String {
 }
 
 fn formacion(l: Idioma) -> String {
-    let mut o = String::from(r#"<section id="education" class="contenedor seccion">"#);
-    let _ = write!(
-        o,
-        r#"<h2 class="titulo" data-anim>{}{}</h2><div class="tres">"#,
-        icono("perfil", "ico-t"),
+    let mut o = format!(
+        r#"<section id="education" class="contenedor seccion"><h2 class="titulo" data-anim>{}{}</h2><div class="tres">"#,
+        icono("birrete", "ico-t"),
         x(l, "Formación", "Education")
     );
     let fila = |t: &str, f: &str, d: &str, enlace: Option<&str>| {
@@ -586,24 +605,26 @@ fn formacion(l: Idioma) -> String {
         };
         format!(r#"<li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">{}</p>{cert}</li>"#, e(t), e(f), e(d))
     };
-    let grupos: [(&str, &[Fila]); 2] = [
-        (x(l, "Estudios", "Degrees"), EDUCACION),
-        (x(l, "Cursos y certificaciones", "Courses and certifications"), CERTIFICACIONES),
+    let grupos: [(&str, &str, &[Fila]); 2] = [
+        (x(l, "Estudios", "Degrees"), "birrete", EDUCACION),
+        (x(l, "Cursos y certificaciones", "Courses and certifications"), "medalla", CERTIFICACIONES),
     ];
-    for (i, (nombre, filas)) in grupos.iter().enumerate() {
+    for (i, (nombre, ic, filas)) in grupos.iter().enumerate() {
         let mut cuerpo = String::from(r#"<ul class="cajas">"#);
         for (t, d, f, en) in filas.iter() {
             cuerpo.push_str(&fila(t.g(l), f.g(l), d.g(l), *en));
         }
         cuerpo.push_str("</ul>");
-        let _ = write!(o, r#"<div data-anim>{}</div>"#, desplegable("h3", "mini-d", &e(nombre), &cuerpo, i == 0));
+        let titulo = format!("{}{}", icono(ic, "ico-s"), e(nombre));
+        let _ = write!(o, r#"<div data-anim>{}</div>"#, desplegable("h3", "mini-d", &titulo, &cuerpo, i == 0));
     }
     let cuerpo = format!(
         r#"<ul class="cajas">{}{}</ul>"#,
         fila(x(l, "Español", "Spanish"), x(l, "Nativo", "Native"), x(l, "Lengua materna", "Mother tongue"), None),
         fila(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2019 — 2025", None),
     );
-    let _ = write!(o, r#"<div data-anim>{}</div></div></section>"#, desplegable("h3", "mini-d", x(l, "Idiomas", "Languages"), &cuerpo, false));
+    let titulo = format!("{}{}", icono("globo", "ico-s"), e(x(l, "Idiomas", "Languages")));
+    let _ = write!(o, r#"<div data-anim>{}</div></div></section>"#, desplegable("h3", "mini-d", &titulo, &cuerpo, false));
     o
 }
 
@@ -639,7 +660,7 @@ pub fn inicio(l: Idioma) -> String {
         ruta_en: Idioma::En.inicio().to_string(),
         imagen: PROYECTOS[PRINCIPAL].imagen.unwrap_or("/me.png"),
     };
-    let cuerpo = [hero(l), enfoque(l), destacado(l), proyectos(l), experiencia(l), habilidades(l), formacion(l), contacto(l)].join("\n");
+    let cuerpo = [hero(l), trio(l), destacado(l), proyectos(l), formacion(l), contacto(l)].join("\n");
     documento(l, &m, l.otro().inicio(), &cuerpo)
 }
 

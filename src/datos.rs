@@ -693,11 +693,6 @@ pub const EXPERIENCIA: &[Empresa] = &[
     },
 ];
 
-pub const ATENCION: &[(&str, T)] = &[
-    ("Internet Argos", T("2021 — 2023", "2021 — 2023")),
-    ("Internet Marvel", T("2019 — 2021", "2019 — 2021")),
-];
-
 pub const HABILIDADES: &[(T, &[T])] = &[
     (
         T("Frontend", "Frontend"),
