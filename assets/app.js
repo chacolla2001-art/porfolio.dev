@@ -27,6 +27,7 @@
       raiz.dataset.paleta = b.dataset.paleta;
       localStorage.setItem("palette", b.dataset.paleta);
       marcar();
+
     });
   });
   document.addEventListener("click", function (ev) {
@@ -36,6 +37,17 @@
     if (ev.key === "Escape" && !panel.hidden) { abrir(false); boton.focus(); }
   });
   marcar();
+
+  // Bloques desplegables: se abren y cierran con una animación de altura (CSS)
+  Array.prototype.slice.call(document.querySelectorAll(".desp-cab")).forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = b.closest(".desp");
+      var abrir = !d.classList.contains("abierto");
+      d.classList.toggle("abierto", abrir);
+      b.setAttribute("aria-expanded", String(abrir));
+    });
+  });
+
   consulta.addEventListener("change", function () {
     if (raiz.dataset.tema === "system") aplicar("system");
   });

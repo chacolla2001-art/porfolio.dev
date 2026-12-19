@@ -78,9 +78,10 @@ ul, ol { padding: 0; list-style: none; }
 }
 .cab a { padding: 0.375rem 0.625rem; text-decoration: none; transition: color 0.15s; }
 .cab a:hover, .cab a.activo { color: rgb(var(--acento)); }
-#apar-btn { display: inline-flex; margin-left: 0.25rem; padding: 0.375rem; border: 0; background: none; color: inherit; cursor: pointer; }
+#apar-btn { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: 0.25rem; padding: 0.3125rem 0.625rem; border: 1px solid rgb(var(--linea)); border-radius: 9999px; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+.muestra-act { width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: rgb(var(--acento)); }
 #apar-btn:hover, #apar-btn[aria-expanded="true"] { color: rgb(var(--acento)); }
-#apar-btn span { display: none; }
+#apar-btn .t-claro, #apar-btn .t-oscuro, #apar-btn .t-auto { display: none; }
 html[data-tema="light"] #apar-btn .t-claro, html[data-tema="dark"] #apar-btn .t-oscuro, html[data-tema="system"] #apar-btn .t-auto { display: inline-flex; }
 #apar-btn .ico { width: 1.25rem; height: 1.25rem; }
 .cab { flex-direction: column; align-items: center; gap: 0.5rem; }
@@ -337,3 +338,35 @@ html[data-paleta="lima"] { --fondo: 246 247 244; --panel: 255 255 255; --linea: 
 html.dark[data-paleta="lima"] { --fondo: 14 15 13; --panel: 22 24 20; --linea: 40 44 36; --tinta: 236 240 230; --suave: 160 168 150; --acento: 163 230 53; }
 html[data-paleta="rosa"] { --fondo: 250 245 247; --panel: 255 255 255; --linea: 240 224 231; --tinta: 38 16 26; --suave: 118 90 102; --acento: 190 24 93; }
 html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 54 34 45; --tinta: 248 234 241; --suave: 182 150 166; --acento: 244 114 182; }
+
+/* ---------- Bloques desplegables ---------- */
+.desp-h { margin: 0; font: inherit; }
+.desp-cab { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.desp-cab:hover { color: rgb(var(--acento)); }
+.flecha { width: 1.125rem; height: 1.125rem; flex: none; color: rgb(var(--suave)); transition: transform 0.3s ease; }
+.desp.abierto > .desp-h .flecha { transform: rotate(180deg); }
+.js .desp-cuerpo { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s; }
+.js .desp.abierto > .desp-cuerpo { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.desp-int { min-height: 0; overflow: hidden; }
+.chico-d { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgb(var(--linea)); }
+.chico-d .desp-cab { font-size: 0.875rem; font-weight: 600; color: rgb(var(--acento)); }
+.chico-d .desp-int > :first-child { margin-top: 0.75rem; }
+.grande-d { margin-top: 2.5rem; padding: 0.875rem 1.25rem; border: 1px solid rgb(var(--linea)); border-radius: 0.75rem; background: rgb(var(--panel)); }
+.grande-d > .desp-h .desp-cab { font-weight: 600; }
+.grande-d .cuenta { font-weight: 400; color: rgb(var(--suave)); }
+.grande-d .desp-int .lista { margin-top: 0.75rem; }
+.exp-d > .desp-h .desp-cab { align-items: flex-start; }
+.exp-d .exp-cab { flex: 1; }
+.h3like { font-size: 1.125rem; font-weight: 600; }
+.exp-d .desp-int > :first-child { margin-top: 0.75rem; }
+.mini-d { padding-bottom: 0.25rem; }
+.mini-d > .desp-h .desp-cab { padding-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(var(--acento)); }
+.mini-d .cajas { margin-top: 0.25rem; }
+.atencion { margin-top: 1.5rem; }
+.atencion ul { display: grid; gap: 0.25rem; margin-top: 0.5rem; }
+.atencion li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.atencion time { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; color: rgb(var(--acento)); }
+.atencion .chico { margin-top: 0.5rem; }
+.seccion { margin-top: 4.5rem; }
+.apar-etq { display: none; }
+@media (min-width: 640px) { .apar-etq { display: inline; } }
