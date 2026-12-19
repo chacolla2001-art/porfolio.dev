@@ -89,6 +89,48 @@ fn estado(l: Idioma, est: Estado) -> String {
     format!(r#"<span class="{clase}">{}</span>"#, est.etiqueta(l))
 }
 
+fn nivel_texto(l: Idioma, n: u8) -> &'static str {
+    match (n, l) {
+        (0, Idioma::Es) => "Por empezar",
+        (0, Idioma::En) => "Not started",
+        (1, Idioma::Es) => "Básico",
+        (1, Idioma::En) => "Basic",
+        (2, Idioma::Es) => "En desarrollo",
+        (2, Idioma::En) => "Developing",
+        (3, Idioma::Es) => "Intermedio",
+        (3, Idioma::En) => "Intermediate",
+        (4, Idioma::Es) => "Avanzado",
+        (4, Idioma::En) => "Advanced",
+        (_, Idioma::Es) => "Experto",
+        (_, Idioma::En) => "Expert",
+    }
+}
+
+/// Medidor de 5 segmentos que se llena al aparecer. El nivel sale de la evidencia: proyectos publicados.
+fn medidor(l: Idioma, nivel: u8, publicados: usize) -> String {
+    let mut segs = String::new();
+    for i in 0..5u8 {
+        let clase = if i < nivel { "seg on" } else { "seg" };
+        let _ = write!(segs, r#"<span class="{clase}" style="--i:{i}"></span>"#);
+    }
+    let evidencia = match (publicados, l) {
+        (0, Idioma::Es) => "aún sin proyectos publicados".to_string(),
+        (0, Idioma::En) => "no published projects yet".to_string(),
+        (1, Idioma::Es) => "1 proyecto publicado".to_string(),
+        (1, Idioma::En) => "1 published project".to_string(),
+        (n, Idioma::Es) => format!("{n} proyectos publicados"),
+        (n, Idioma::En) => format!("{n} published projects"),
+    };
+    format!(
+        r#"<div class="nivel" role="img" aria-label="{}: {} ({}/5), {}"><div class="segs">{segs}</div><p><b>{}</b> · <span class="suave">{evidencia}</span></p></div>"#,
+        x(l, "Nivel", "Level"),
+        nivel_texto(l, nivel),
+        nivel,
+        evidencia,
+        nivel_texto(l, nivel)
+    )
+}
+
 fn nombre_stack(l: Idioma, n: usize) -> String {
     let s = &STACKS[n - 1];
     format!("{} · {}", s.numero, s.nombre.g(l))
@@ -299,18 +341,20 @@ fn enfoque(l: Idioma) -> String {
         x(l, "Tres stacks y tres bases de datos", "Three stacks and three databases"),
         x(
             l,
-            "Elegidos por su demanda en ofertas de empleo. Abre cada tarjeta para ver el detalle.",
-            "Chosen for their demand in job postings. Open each card for details."
+            "Elegidos por su demanda en ofertas de empleo. El nivel se basa en proyectos publicados, no en años.",
+            "Chosen for their demand in job postings. Level is based on published projects, not years."
         ),
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>Full stacks</span><span class="regla"></span></h3><div class="rejilla-3">"#);
     for s in STACKS {
+        let publicados = PROYECTOS.iter().filter(|p| p.stack == Some(s.numero.parse::<usize>().unwrap_or(0))).count() + s.extra;
         let _ = write!(
             o,
-            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4><dl class="capas">"#,
+            r#"<article class="stack" data-anim><div class="stack-cab"><span class="num">{}</span>{}</div><h4>{}</h4>{}<dl class="capas">"#,
             s.numero,
             estado(l, s.estado),
-            e(s.nombre.g(l))
+            e(s.nombre.g(l)),
+            medidor(l, s.nivel, publicados)
         );
         for (capa, tec) in s.capas {
             let _ = write!(o, "<div><dt>{}</dt><dd>{}</dd></div>", e(capa.g(l)), e(tec.g(l)));
@@ -334,7 +378,8 @@ fn enfoque(l: Idioma) -> String {
         x(l, "Gestores de bases de datos", "Database systems")
     );
     for b in BASES {
-        let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}</h4>{}</div>"#, e(b.nombre), estado(l, b.estado));
+        let publicados = PROYECTOS.iter().filter(|p| p.etiquetas.iter().any(|t| t.starts_with(b.nombre))).count();
+        let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}</h4>{}</div>{}"#, e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
         let mut det = format!(r#"<p class="motivo">{}</p><p class="evidencia">{}</p>"#, e(b.motivo.g(l)), e(b.evidencia.g(l)));
         if let Some(sig) = b.siguiente {
             let _ = write!(det, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
@@ -538,25 +583,29 @@ fn formacion(l: Idioma) -> String {
         icono("perfil", "ico-t"),
         x(l, "Formación", "Education")
     );
-    let fila = |t: &str, f: &str, d: &str| {
-        format!(r#"<li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">{}</p></li>"#, e(t), e(f), e(d))
+    let fila = |t: &str, f: &str, d: &str, enlace: Option<&str>| {
+        let cert = match enlace {
+            Some(u) => format!(r#"<p class="chico"><a class="enlace" href="{}" target="_blank" rel="noopener noreferrer">{} →</a></p>"#, e(u), x(l, "Ver certificado", "View certificate")),
+            None => String::new(),
+        };
+        format!(r#"<li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">{}</p>{cert}</li>"#, e(t), e(f), e(d))
     };
-    let grupos: [(&str, &[(T, T, T)]); 2] = [
+    let grupos: [(&str, &[Fila]); 2] = [
         (x(l, "Estudios", "Degrees"), EDUCACION),
         (x(l, "Cursos y certificaciones", "Courses and certifications"), CERTIFICACIONES),
     ];
     for (i, (nombre, filas)) in grupos.iter().enumerate() {
         let mut cuerpo = String::from(r#"<ul class="cajas">"#);
-        for (t, d, f) in filas.iter() {
-            cuerpo.push_str(&fila(t.g(l), f.g(l), d.g(l)));
+        for (t, d, f, en) in filas.iter() {
+            cuerpo.push_str(&fila(t.g(l), f.g(l), d.g(l), *en));
         }
         cuerpo.push_str("</ul>");
         let _ = write!(o, r#"<div data-anim>{}</div>"#, desplegable("h3", "mini-d", &e(nombre), &cuerpo, i == 0));
     }
     let cuerpo = format!(
         r#"<ul class="cajas">{}{}</ul>"#,
-        fila(x(l, "Español", "Spanish"), x(l, "Nativo", "Native"), x(l, "Lengua materna", "Mother tongue")),
-        fila(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2019 — 2025"),
+        fila(x(l, "Español", "Spanish"), x(l, "Nativo", "Native"), x(l, "Lengua materna", "Mother tongue"), None),
+        fila(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2019 — 2025", None),
     );
     let _ = write!(o, r#"<div data-anim>{}</div></div></section>"#, desplegable("h3", "mini-d", x(l, "Idiomas", "Languages"), &cuerpo, false));
     o

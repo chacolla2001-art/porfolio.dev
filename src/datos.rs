@@ -97,6 +97,10 @@ pub struct Stack {
     pub motivo: T,
     pub proyectos: &'static [Enlace],
     pub siguiente: Option<T>,
+    /// Nivel de 0 a 5, según evidencia (proyectos publicados), no años de experiencia.
+    pub nivel: u8,
+    /// Proyectos publicados que no están en PROYECTOS (repos aparte).
+    pub extra: usize,
 }
 
 pub const STACKS: &[Stack] = &[
@@ -120,6 +124,8 @@ pub const STACKS: &[Stack] = &[
             Enlace { texto: T("SaaS Auth Service", "SaaS Auth Service"), url: "saas-auth-service" },
         ],
         siguiente: None,
+        nivel: 3,
+        extra: 0,
     },
     Stack {
         numero: "02",
@@ -139,6 +145,8 @@ pub const STACKS: &[Stack] = &[
             "Rehacer la interfaz con Angular sobre la API que ya existe y sumar pruebas contra una base real.",
             "Rebuild the interface with Angular on top of the existing API and add tests against a real database.",
         )),
+        nivel: 2,
+        extra: 1,
     },
     Stack {
         numero: "03",
@@ -161,6 +169,8 @@ pub const STACKS: &[Stack] = &[
             "Publicar la Billetera API con su interfaz en React como demo en línea.",
             "Publish the Wallet API with its React interface as an online demo.",
         )),
+        nivel: 2,
+        extra: 1,
     },
 ];
 
@@ -170,6 +180,7 @@ pub struct BaseDatos {
     pub motivo: T,
     pub evidencia: T,
     pub siguiente: Option<T>,
+    pub nivel: u8,
 }
 
 pub const BASES: &[BaseDatos] = &[
@@ -185,6 +196,7 @@ pub const BASES: &[BaseDatos] = &[
             "Neon in Novatech, SMB, Retail, SaaS Auth and KPI; Supabase in Punto de recojo.",
         ),
         siguiente: None,
+        nivel: 2,
     },
     BaseDatos {
         nombre: "MySQL",
@@ -198,6 +210,7 @@ pub const BASES: &[BaseDatos] = &[
             "Correr el inventario de Spring Boot sobre MySQL, con pruebas.",
             "Run the Spring Boot inventory on MySQL, with tests.",
         )),
+        nivel: 0,
     },
     BaseDatos {
         nombre: "SQL Server",
@@ -211,6 +224,7 @@ pub const BASES: &[BaseDatos] = &[
             "Correr la Billetera API sobre SQL Server, con pruebas.",
             "Run the Wallet API on SQL Server, with tests.",
         )),
+        nivel: 0,
     },
 ];
 
@@ -744,28 +758,35 @@ pub const HABILIDADES: &[(T, &[T])] = &[
     ),
 ];
 
-pub const EDUCACION: &[(T, T, T)] = &[
+/// (título, detalle, fecha, enlace al certificado o comprobante si existe)
+pub type Fila = (T, T, T, Option<&'static str>);
+
+pub const EDUCACION: &[Fila] = &[
     (
         T("Universidad Privada del Valle (Univalle)", "Universidad Privada del Valle (Univalle)"),
         T("Egresado en Ingeniería de Sistemas", "Systems Engineering graduate"),
         T("2019 — 2025", "2019 — 2025"),
+        None,
     ),
 ];
 
-pub const CERTIFICACIONES: &[(T, T, T)] = &[
+pub const CERTIFICACIONES: &[Fila] = &[
     (
         T("CCNA 1 y 2 — Cisco Networking Academy", "CCNA 1 and 2 — Cisco Networking Academy"),
         T("Redes y fundamentos de networking", "Networking fundamentals"),
         T("Nov. 2023", "Nov 2023"),
+        None,
     ),
     (
         T("Scrum y Metodologías Ágiles", "Scrum and Agile Methodologies"),
         T("Meetup con certificado", "Meetup with certificate"),
         T("2023", "2023"),
+        None,
     ),
     (
         T("Comunidad Ubuntu Linux — La Paz", "Ubuntu Linux Community — La Paz"),
         T("Instalación y soporte a usuarios", "Installation and user support"),
         T("2023 — Presente", "2023 — Present"),
+        None,
     ),
 ];
