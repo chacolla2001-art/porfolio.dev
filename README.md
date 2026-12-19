@@ -1,19 +1,21 @@
-# Portafolio de Pedro Chacolla
+# porfolio.dev
 
-Sitio personal: https://porfolio-dev-amber.vercel.app
+Portafolio de Pedro Abad Chacolla, hecho en **Rust** sin dependencias: un generador de sitio estático que escribe `dist/`.
 
-Hecho con Astro y Tailwind CSS. Contenido tomado del CV vigente: experiencia, 12 proyectos con demo y código, habilidades, formación y certificaciones. Tema oscuro y claro, con una paleta de azul profundo y un solo color de acento.
+## Cómo está organizado
+- `src/datos.rs`: todo el contenido (stacks, proyectos, experiencia, habilidades). Para cambiar un texto, se edita aquí.
+- `src/vista.rs`: arma el HTML.
+- `src/main.rs`: genera `dist/` y, con `servir`, lo sirve en local.
+- `assets/estilos.css` y `assets/app.js`: estilos y el poco JavaScript que hay (tema, aparición suave, menú activo).
+- `public/`: imágenes, fuentes, `cv.pdf` y favicon; se copian tal cual a `dist/`.
 
-## Cómo editarlo
-- `src/components/Experience.astro`, `Projects.astro`, `Skills.astro` y `Education.astro` tienen los datos al inicio de cada archivo.
-- Los colores están en `src/layouts/Layout.astro` (variables CSS) y se usan en Tailwind con los nombres `fondo`, `panel`, `linea`, `tinta`, `suave`, `acento` y `verde`.
-- `public/cv.pdf` es el CV que descarga el botón «Descargar CV».
+## Cómo usarlo
+Requiere [Rust](https://rustup.rs) (en Windows, la toolchain GNU funciona con MinGW-w64).
 
-## Comandos
 ```bash
-pnpm install
-pnpm dev       # http://localhost:4321
-pnpm build     # revisa tipos y genera dist/
+cargo run                  # genera dist/
+cargo run -- servir 4321   # genera dist/ y lo sirve en http://127.0.0.1:4321
 ```
 
-Cada push a `main` se despliega solo en Vercel.
+## Publicación
+`dist/` se sube al repositorio y Vercel lo publica sin compilar (`vercel.json`). Después de cambiar algo: `cargo run`, y luego commit y push de `dist/`.

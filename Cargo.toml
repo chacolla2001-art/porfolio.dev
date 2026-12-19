@@ -1,0 +1,12 @@
+[package]
+name = "porfolio-dev"
+version = "0.1.0"
+edition = "2021"
+description = "Portafolio de Pedro Chacolla: generador de sitio estático en Rust, sin dependencias"
+license = "MIT"
+
+# Sin dependencias a propósito: compila rápido y no hay cadena de suministro que vigilar.
+[dependencies]
+
+[profile.release]
+opt-level = "s"

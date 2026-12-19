@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo sin-dependencias",
+  "buildCommand": "echo sitio-ya-generado-con-cargo-run",
+  "outputDirectory": "dist"
+}
