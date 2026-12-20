@@ -375,7 +375,11 @@ fn hero(l: Idioma) -> String {
         x(l, "Control de paquetes para La Paz y El Alto", "Package control for La Paz and El Alto"),
         x(l, "Ver el caso →", "See the case →"),
     );
-    o.push_str("</div></section>");
+    let _ = write!(
+        o,
+        r##"</div><a class="seguir" href="#focus">{}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></a></section>"##,
+        x(l, "Desliza para ver el recorrido", "Scroll to take the tour")
+    );
     o
 }
 
@@ -565,13 +569,91 @@ fn proyectos(l: Idioma) -> String {
     o
 }
 
-fn trio(l: Idioma) -> String {
-    let mut o = String::from(r#"<div class="trio">"#);
-    o.push_str(&enfoque(l));
-    o.push_str(&experiencia(l));
-    o.push_str(&habilidades(l));
-    o.push_str("</div>");
+// ---------- Recorrido (scrollytelling) ----------
+// La portada se lee como una historia en capítulos: qué hago, lo que construí, dónde lo apliqué,
+// con qué trabajo, mi base y contacto. Cada capítulo lleva número, nombre y una frase guía,
+// y un índice lateral con barra de progreso acompaña el desplazamiento.
+
+/// (id de la sección, nombre en español, nombre en inglés)
+const CAPITULOS: [(&str, &str, &str); 6] = [
+    ("focus", "Qué hago", "What I do"),
+    ("featured", "Lo que construí", "What I built"),
+    ("experience", "Dónde lo apliqué", "Where I applied it"),
+    ("skills", "Con qué trabajo", "What I work with"),
+    ("education", "Mi base", "My background"),
+    ("contact", "Hablemos", "Let's talk"),
+];
+
+/// Pone el rótulo del capítulo al comienzo de la sección y, si hay, la frase guía tras el título.
+fn capitulo(l: Idioma, html: String, n: usize, entrada: Option<&str>) -> String {
+    let (_, es, en) = CAPITULOS[n - 1];
+    let rotulo = format!(r#"<p class="capitulo" data-anim><span class="cap-n">{n:02}</span><span>{}</span></p>"#, x(l, es, en));
+    let mut o = html;
+    if let Some(i) = o.find("<section") {
+        if let Some(fin) = o[i..].find('>') {
+            o.insert_str(i + fin + 1, &rotulo);
+        }
+    }
+    if let Some(t) = entrada {
+        if let Some(i) = o.find("</h2>") {
+            o.insert_str(i + 5, &format!(r#"<p class="entrada" data-anim>{}</p>"#, e(t)));
+        }
+    }
     o
+}
+
+fn indice(l: Idioma) -> String {
+    let mut o = format!(
+        r#"<div class="progreso" aria-hidden="true"><span></span></div><nav class="indice" aria-label="{}"><ol>"#,
+        x(l, "Recorrido de la página", "Page tour")
+    );
+    for (i, (id, es, en)) in CAPITULOS.iter().enumerate() {
+        let _ = write!(o, r##"<li><a href="#{id}" data-cap="{id}"><span class="cap-n">{:02}</span><span class="cap-t">{}</span></a></li>"##, i + 1, x(l, es, en));
+    }
+    o.push_str("</ol></nav>");
+    o
+}
+
+fn recorrido(l: Idioma) -> String {
+    let enfoque = capitulo(
+        l,
+        enfoque(l),
+        1,
+        Some(x(
+            l,
+            "Me especializo en aplicaciones web completas. Estos son los tres stacks y las bases de datos que más piden las empresas, y cuánto llevo en cada uno.",
+            "I focus on full web applications. These are the three stacks and the databases employers ask for most, and how far along I am in each.",
+        )),
+    );
+    let destacado = capitulo(l, destacado(l), 2, None);
+    let experiencia = capitulo(
+        l,
+        experiencia(l),
+        3,
+        Some(x(l, "Dónde puse en práctica lo que sé, de lo más reciente a lo más antiguo.", "Where I put what I know into practice, most recent first.")),
+    );
+    let habilidades = capitulo(
+        l,
+        habilidades(l),
+        4,
+        Some(x(l, "Las herramientas que uso en esos proyectos, agrupadas por capa.", "The tools I use in those projects, grouped by layer.")),
+    );
+    let formacion = capitulo(
+        l,
+        formacion(l),
+        5,
+        Some(x(l, "Mis estudios, idiomas y cursos.", "My studies, languages and courses.")),
+    );
+    let contacto = capitulo(l, contacto(l), 6, None);
+    [
+        format!(r#"<div class="trio">{enfoque}</div>"#),
+        destacado,
+        proyectos(l),
+        format!(r#"<div class="trio">{experiencia}{habilidades}</div>"#),
+        formacion,
+        contacto,
+    ]
+    .join("\n")
 }
 
 fn experiencia(l: Idioma) -> String {
@@ -724,7 +806,7 @@ pub fn inicio(l: Idioma) -> String {
         ruta_en: Idioma::En.inicio().to_string(),
         imagen: PROYECTOS[PRINCIPAL].imagen.unwrap_or("/me.png"),
     };
-    let cuerpo = [hero(l), trio(l), destacado(l), proyectos(l), formacion(l), contacto(l)].join("\n");
+    let cuerpo = [indice(l), hero(l), recorrido(l)].join("\n");
     documento(l, &m, l.otro().inicio(), &cuerpo)
 }
 

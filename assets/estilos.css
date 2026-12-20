@@ -457,3 +457,34 @@ html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 5
 .cert { padding: 0.875rem 1rem; }
 .contacto { padding: 1.75rem; }
 @media (min-width: 640px) { .contacto { padding: 2.25rem; } }
+
+/* ---------- Recorrido (scrollytelling): capítulos, índice lateral y barra de progreso ---------- */
+.capitulo { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.75rem; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--acento)); }
+.capitulo .cap-n { display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; padding: 0 0.375rem; border: 1px solid rgb(var(--acento) / 0.5); border-radius: 9999px; font-size: 0.75rem; letter-spacing: 0; }
+.entrada { max-width: 42rem; margin-top: 0.5rem; color: rgb(var(--suave)); line-height: 1.6; }
+#contact .capitulo { justify-content: center; }
+
+.progreso { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: 2px; pointer-events: none; }
+.progreso span { display: block; height: 100%; width: 100%; background: rgb(var(--acento)); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+.indice { display: none; }
+@media (min-width: 1280px) {
+  .indice { display: block; position: fixed; left: 1.5rem; top: 50%; z-index: 9; transform: translateY(-50%); }
+  .indice ol { position: relative; display: grid; gap: 0.25rem; }
+  .indice ol::before { content: ""; position: absolute; left: 0.875rem; top: 0.875rem; bottom: 0.875rem; width: 1px; background: rgb(var(--linea)); }
+  .indice a { position: relative; display: flex; align-items: center; gap: 0.625rem; padding: 0.25rem 0; text-decoration: none; color: rgb(var(--suave)); font-size: 0.8125rem; }
+  .indice .cap-n { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid rgb(var(--linea)); border-radius: 9999px; background: rgb(var(--fondo)); font-size: 0.6875rem; font-weight: 600; transition: color 0.2s, border-color 0.2s, background-color 0.2s; }
+  .indice .cap-t { opacity: 0; transform: translateX(-4px); transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
+  .indice:hover .cap-t, .indice a.activo .cap-t { opacity: 1; transform: none; }
+  .indice a:hover { color: rgb(var(--tinta)); }
+  .indice a.visto .cap-n { border-color: rgb(var(--acento) / 0.6); color: rgb(var(--acento)); }
+  .indice a.activo { color: rgb(var(--tinta)); font-weight: 600; }
+  .indice a.activo .cap-n { border-color: rgb(var(--acento)); background: rgb(var(--acento)); color: rgb(var(--fondo)); }
+}
+
+.hero { position: relative; }
+.seguir { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; width: max-content; margin: 2.5rem auto 0; font-size: 0.8125rem; color: rgb(var(--suave)); text-decoration: none; }
+.seguir svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: bajar 2.4s ease-in-out infinite; }
+.seguir:hover { color: rgb(var(--acento)); }
+@keyframes bajar { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .seguir svg { animation: none; } .indice .cap-t { transition: none; } }

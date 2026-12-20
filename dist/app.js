@@ -62,18 +62,52 @@
   // Red de seguridad: si el navegador no avisa de la visibilidad, se muestra todo igualmente
   setTimeout(function () { items.forEach(mostrar); }, 3500);
 
-  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".cab a"));
-  var secciones = document.querySelectorAll("section[id]");
-  if ("IntersectionObserver" in window) {
-    var menu = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        enlaces.forEach(function (a) {
-          var ids = (a.dataset.sec || "").split(" ");
-          a.classList.toggle("activo", ids.indexOf(en.target.id) !== -1);
-        });
-      });
-    }, { threshold: 0.3 });
-    secciones.forEach(function (s) { menu.observe(s); });
+  // Menú: se marca la sección cuyo comienzo ya pasó el 40 % de la pantalla (misma regla que el índice).
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".cab a[data-sec]"));
+  var secciones = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+  var esperaMenu = false;
+  function marcarMenu() {
+    esperaMenu = false;
+    var actual = null;
+    secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * 0.4) actual = s.id; });
+    if (document.documentElement.scrollHeight - innerHeight - scrollY < 4 && secciones.length) actual = secciones[secciones.length - 1].id;
+    enlaces.forEach(function (a) {
+      a.classList.toggle("activo", !!actual && (a.dataset.sec || "").split(" ").indexOf(actual) !== -1);
+    });
   }
+  addEventListener("scroll", function () { if (!esperaMenu) { esperaMenu = true; requestAnimationFrame(marcarMenu); } }, { passive: true });
+  marcarMenu();
+})();
+
+// Recorrido: barra de progreso arriba y capítulo activo en el índice lateral.
+(function () {
+  var barra = document.querySelector(".progreso span");
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll(".indice a"));
+  if (!barra || !enlaces.length) return;
+  // «Lo que construí» abarca el proyecto destacado y la lista de proyectos.
+  var partes = { featured: ["featured", "projects"] };
+  var caps = enlaces.map(function (a) {
+    var id = a.dataset.cap;
+    return { a: a, secs: (partes[id] || [id]).map(function (s) { return document.getElementById(s); }).filter(Boolean) };
+  });
+  var pendiente = false;
+  function actualizar() {
+    pendiente = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - innerHeight;
+    barra.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : "0");
+    var linea = innerHeight * 0.4, activo = -1;
+    caps.forEach(function (c, i) {
+      if (c.secs.length && c.secs[0].getBoundingClientRect().top <= linea) activo = i;
+    });
+    if (max - scrollY < 4) activo = caps.length - 1; // al final siempre se marca Contacto
+    caps.forEach(function (c, i) {
+      c.a.classList.toggle("activo", i === activo);
+      c.a.classList.toggle("visto", i < activo);
+      if (i === activo) c.a.setAttribute("aria-current", "step"); else c.a.removeAttribute("aria-current");
+    });
+  }
+  addEventListener("scroll", function () { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); } }, { passive: true });
+  addEventListener("resize", actualizar);
+  actualizar();
 })();
