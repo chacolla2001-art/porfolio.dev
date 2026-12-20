@@ -8,35 +8,30 @@
     raiz.dataset.tema = t;
     raiz.classList.toggle("dark", t === "dark" || (t === "system" && consulta.matches));
   }
-  var boton = document.getElementById("apar-btn");
-  var panel = document.getElementById("apar-panel");
-  var modos = Array.prototype.slice.call(document.querySelectorAll("[data-tema]")).filter(function (b) { return b.tagName === "BUTTON"; });
-  var paletas = Array.prototype.slice.call(document.querySelectorAll("[data-paleta]")).filter(function (b) { return b.tagName === "BUTTON"; });
-  function marcar() {
-    modos.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tema === raiz.dataset.tema)); });
-    paletas.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.paleta === raiz.dataset.paleta)); });
+  // Modo: día → noche → auto → día. Paleta: recorre la lista y vuelve a la primera.
+  var MODOS = ["light", "dark", "system"];
+  var bModo = document.getElementById("modo-btn");
+  var bPal = document.getElementById("paleta-btn");
+  var paletas = bPal.dataset.paletas.split(",").map(function (p) { var s = p.split(":"); return { id: s[0], nom: s[1] }; });
+  function rotular() {
+    var n = bModo.dataset["n" + raiz.dataset.tema.charAt(0).toUpperCase() + raiz.dataset.tema.slice(1)];
+    bModo.setAttribute("aria-label", n); bModo.title = n;
+    var p = paletas.filter(function (x) { return x.id === raiz.dataset.paleta; })[0] || paletas[0];
+    var t = bPal.dataset.pre + ": " + p.nom;
+    bPal.setAttribute("aria-label", t); bPal.title = t;
   }
-  function abrir(si) {
-    panel.hidden = !si;
-    boton.setAttribute("aria-expanded", String(si));
-  }
-  boton.addEventListener("click", function () { abrir(panel.hidden); });
-  modos.forEach(function (b) { b.addEventListener("click", function () { aplicar(b.dataset.tema); marcar(); }); });
-  paletas.forEach(function (b) {
-    b.addEventListener("click", function () {
-      raiz.dataset.paleta = b.dataset.paleta;
-      localStorage.setItem("palette", b.dataset.paleta);
-      marcar();
-
-    });
+  bModo.addEventListener("click", function () {
+    aplicar(MODOS[(MODOS.indexOf(raiz.dataset.tema) + 1) % MODOS.length]);
+    rotular();
   });
-  document.addEventListener("click", function (ev) {
-    if (!panel.hidden && !panel.contains(ev.target) && !boton.contains(ev.target)) abrir(false);
+  bPal.addEventListener("click", function () {
+    var i = paletas.map(function (x) { return x.id; }).indexOf(raiz.dataset.paleta);
+    var sig = paletas[(i + 1) % paletas.length].id;
+    raiz.dataset.paleta = sig;
+    localStorage.setItem("palette", sig);
+    rotular();
   });
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && !panel.hidden) { abrir(false); boton.focus(); }
-  });
-  marcar();
+  rotular();
 
   // Bloques desplegables: se abren y cierran con una animación de altura (CSS)
   Array.prototype.slice.call(document.querySelectorAll(".desp-cab")).forEach(function (b) {

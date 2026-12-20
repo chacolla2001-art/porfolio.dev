@@ -78,27 +78,14 @@ ul, ol { padding: 0; list-style: none; }
 }
 .cab a { padding: 0.375rem 0.625rem; text-decoration: none; transition: color 0.15s; }
 .cab a:hover, .cab a.activo { color: rgb(var(--acento)); }
-#apar-btn { display: inline-flex; align-items: center; gap: 0.375rem; margin-left: 0.25rem; padding: 0.3125rem 0.625rem; border: 1px solid rgb(var(--linea)); border-radius: 9999px; background: none; color: inherit; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
-.muestra-act { width: 0.75rem; height: 0.75rem; border-radius: 9999px; background: rgb(var(--acento)); }
-#apar-btn:hover, #apar-btn[aria-expanded="true"] { color: rgb(var(--acento)); }
-#apar-btn .t-claro, #apar-btn .t-oscuro, #apar-btn .t-auto { display: none; }
-html[data-tema="light"] #apar-btn .t-claro, html[data-tema="dark"] #apar-btn .t-oscuro, html[data-tema="system"] #apar-btn .t-auto { display: inline-flex; }
-#apar-btn .ico { width: 1.25rem; height: 1.25rem; }
-.cab { flex-direction: column; align-items: center; gap: 0.5rem; }
-.apar-panel { pointer-events: auto; width: min(100% - 1rem, 19rem); padding: 1rem; border: 1px solid rgb(var(--linea)); border-radius: 1rem; background: rgb(var(--panel)); box-shadow: 0 12px 32px rgb(0 0 0 / 0.18); animation: abrir 0.18s ease-out; }
-.apar-panel[hidden] { display: none; }
-@keyframes abrir { from { opacity: 0; transform: translateY(-6px); } }
-.apar-t { margin: 0 0 0.5rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--suave)); }
-.apar-t:not(:first-child) { margin-top: 1rem; }
-.modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.1875rem; border: 1px solid rgb(var(--linea)); border-radius: 0.625rem; background: rgb(var(--fondo)); }
-.modos button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; padding: 0.4375rem 0.25rem; border: 0; border-radius: 0.5rem; background: none; color: rgb(var(--suave)); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
-.modos button:hover { color: rgb(var(--acento)); }
-.modos button[aria-pressed="true"] { background: rgb(var(--acento)); color: rgb(var(--fondo)); }
-.paletas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.375rem; }
-.paletas button { display: flex; align-items: center; gap: 0.5rem; padding: 0.4375rem 0.5rem; border: 1px solid rgb(var(--linea)); border-radius: 0.5rem; background: none; color: rgb(var(--tinta)); font: inherit; font-size: 0.8125rem; cursor: pointer; }
-.paletas button:hover { border-color: rgb(var(--acento)); }
-.paletas button[aria-pressed="true"] { border-color: rgb(var(--acento)); box-shadow: 0 0 0 1px rgb(var(--acento)); font-weight: 600; }
-.muestra { width: 0.875rem; height: 0.875rem; border-radius: 9999px; flex: none; }
+.ctl { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; border: 1px solid rgb(var(--linea)); border-radius: 9999px; background: none; color: inherit; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+#modo-btn { margin-left: 0.25rem; }
+#paleta-btn { margin-left: 0.25rem; }
+.ctl:hover { color: rgb(var(--acento)); border-color: rgb(var(--acento)); }
+.muestra-act { width: 0.875rem; height: 0.875rem; border-radius: 9999px; background: rgb(var(--acento)); transition: background-color 0.2s; }
+#modo-btn .t-claro, #modo-btn .t-oscuro, #modo-btn .t-auto { display: none; }
+html[data-tema="light"] #modo-btn .t-claro, html[data-tema="dark"] #modo-btn .t-oscuro, html[data-tema="system"] #modo-btn .t-auto { display: inline-flex; }
+#modo-btn .ico { width: 1.125rem; height: 1.125rem; }
 
 /* ---------- Texto común ---------- */
 .sobre { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--acento)); }
@@ -368,8 +355,6 @@ html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 5
 .atencion time { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; color: rgb(var(--acento)); }
 .atencion .chico { margin-top: 0.5rem; }
 .seccion { margin-top: 4.5rem; }
-.apar-etq { display: none; }
-@media (min-width: 640px) { .apar-etq { display: inline; } }
 
 /* ---------- Medidor de nivel (se llena al aparecer) ---------- */
 .nivel { margin-top: 0.75rem; }

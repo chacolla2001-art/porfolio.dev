@@ -234,33 +234,24 @@ fn cabecera(l: Idioma, ruta_otra: &str) -> String {
         x(l, "Read this page in English", "Leer esta página en español"),
         otro.siglas()
     );
+    // Un botón para el modo (día → noche → auto) y otro para la paleta: cada pulsación pasa a la siguiente y vuelve al inicio.
     let _ = write!(
         o,
-        r#"<button id="apar-btn" type="button" aria-expanded="false" aria-controls="apar-panel" aria-label="{}"><span class="t-claro">{}</span><span class="t-oscuro">{}</span><span class="t-auto">{}</span><span class="apar-etq">{}</span><span class="muestra-act" aria-hidden="true"></span></button></nav>"#,
-        x(l, "Apariencia", "Appearance"),
+        r#"<button id="modo-btn" class="ctl" type="button" data-n-light="{}" data-n-dark="{}" data-n-system="{}"><span class="t-claro">{}</span><span class="t-oscuro">{}</span><span class="t-auto">{}</span></button>"#,
+        x(l, "Modo: día. Pulsa para cambiar", "Mode: day. Click to change"),
+        x(l, "Modo: noche. Pulsa para cambiar", "Mode: night. Click to change"),
+        x(l, "Modo: automático. Pulsa para cambiar", "Mode: auto. Click to change"),
         icono("sol", "ico"),
         icono("luna", "ico"),
         icono("sistema", "ico"),
-        x(l, "Tema", "Theme")
     );
+    let lista: Vec<String> = PALETAS.iter().map(|(id, es, en, _)| format!("{id}:{}", x(l, es, en))).collect();
     let _ = write!(
         o,
-        r#"<div id="apar-panel" class="apar-panel" hidden><p class="apar-t">{}</p><div class="modos" role="group" aria-label="{}"><button type="button" data-tema="light" aria-pressed="false">{}{}</button><button type="button" data-tema="dark" aria-pressed="false">{}{}</button><button type="button" data-tema="system" aria-pressed="false">{}Auto</button></div><p class="apar-t">{}</p><div class="paletas" role="group" aria-label="{}">"#,
-        x(l, "Modo", "Mode"),
-        x(l, "Modo de color", "Color mode"),
-        icono("sol", "ico"),
-        x(l, "Día", "Day"),
-        icono("luna", "ico"),
-        x(l, "Noche", "Night"),
-        icono("sistema", "ico"),
+        r#"<button id="paleta-btn" class="ctl" type="button" data-paletas="{}" data-pre="{}"><span class="muestra-act" aria-hidden="true"></span></button></nav></header>"#,
+        lista.join(","),
         x(l, "Paleta", "Palette"),
-        x(l, "Paleta de color", "Color palette"),
     );
-    for (id, es, en, color) in PALETAS {
-        let nombre = x(l, es, en);
-        let _ = write!(o, r#"<button type="button" data-paleta="{id}" aria-pressed="false" aria-label="{nombre}" title="{nombre}"><span class="muestra" style="background:{color}"></span><span class="nom">{nombre}</span></button>"#);
-    }
-    o.push_str("</div></div></header>");
     o
 }
 
