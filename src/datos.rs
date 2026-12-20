@@ -638,23 +638,6 @@ pub const EXPERIENCIA: &[Empresa] = &[
         ],
     },
     Empresa {
-        nombre: "Astrogeomática",
-        lugar: "La Paz, Bolivia",
-        periodo: T("Jun. 2024 — Dic. 2024", "Jun 2024 — Dec 2024"),
-        puestos: &[Puesto {
-            titulo: T("Desarrollador Web — Freelance", "Web Developer — Freelance"),
-            fecha: T("Jun. 2024 — Dic. 2024", "Jun 2024 — Dec 2024"),
-            puntos: &[
-                T(
-                    "Desplegar y configurar astrogeomatics.com (WordPress, CloudFlare y Nginx).",
-                    "Deploy and configure astrogeomatics.com (WordPress, CloudFlare and Nginx).",
-                ),
-                T("Montar una plataforma Moodle de capacitación interna.", "Set up a Moodle platform for internal training."),
-            ],
-            enlace: Some(Enlace { texto: T("Ver el sitio", "Visit the site"), url: "https://astrogeomatics.com/" }),
-        }],
-    },
-    Empresa {
         nombre: "Centro Boliviano Americano (CBA)",
         lugar: "La Paz, Bolivia",
         periodo: T("Feb. 2024 — May. 2024", "Feb 2024 — May 2024"),
@@ -693,62 +676,45 @@ pub const EXPERIENCIA: &[Empresa] = &[
     },
 ];
 
+/// Solo lo que sirve a los 3 full stacks y las bases de datos del Enfoque (sin tecnologías sueltas de otros rubros).
 pub const HABILIDADES: &[(T, &[T])] = &[
     (
         T("Frontend", "Frontend"),
         &[
             T("TypeScript", "TypeScript"),
             T("JavaScript", "JavaScript"),
+            T("React", "React"),
             T("Next.js", "Next.js"),
-            T("Angular", "Angular"),
-            T("Vue 3", "Vue 3"),
+            T("Tailwind CSS", "Tailwind CSS"),
             T("HTML5", "HTML5"),
             T("CSS3", "CSS3"),
-            T("Tailwind CSS", "Tailwind CSS"),
-            T("Astro", "Astro"),
         ],
     ),
-    (T("Backend", "Backend"), &[T(".NET Core / C#", ".NET Core / C#"), T("Python (básico)", "Python (basic)")]),
-    (T("Bases de datos", "Databases"), &[T("MongoDB", "MongoDB"), T("SQL (en formación)", "SQL (learning)")]),
-    (T("ORM", "ORM"), &[T("Entity Framework", "Entity Framework"), T("Prisma", "Prisma"), T("TypeORM", "TypeORM")]),
-    (T("Realidad mixta y móvil", "Mixed reality and mobile"), &[T("ARCore", "ARCore"), T("Flutter", "Flutter")]),
     (
-        T("DevOps e infraestructura", "DevOps and infrastructure"),
+        T("Backend", "Backend"),
+        &[
+            T("Node.js", "Node.js"),
+            T("Java / Spring Boot (en formación)", "Java / Spring Boot (learning)"),
+            T("Python / FastAPI (básico)", "Python / FastAPI (basic)"),
+        ],
+    ),
+    (
+        T("Bases de datos", "Databases"),
+        &[T("PostgreSQL", "PostgreSQL"), T("SQL", "SQL"), T("MongoDB", "MongoDB"), T("Prisma", "Prisma"), T("TypeORM", "TypeORM")],
+    ),
+    (T("APIs y arquitectura", "APIs and architecture"), &[T("API REST", "REST API"), T("Swagger/OpenAPI", "Swagger/OpenAPI"), T("MVC", "MVC"), T("WebSockets", "WebSockets")]),
+    (T("Pruebas", "Testing"), &[T("Jest", "Jest"), T("pytest", "pytest")]),
+    (
+        T("Despliegue y herramientas", "Deployment and tools"),
         &[
             T("Git", "Git"),
             T("Linux", "Linux"),
-            T("Nginx", "Nginx"),
-            T("Grafana", "Grafana"),
             T("Vercel", "Vercel"),
             T("Neon", "Neon"),
-            T("VPS", "VPS"),
-        ],
-    ),
-    (T("Testing", "Testing"), &[T("Jest", "Jest"), T("Jasmine", "Jasmine"), T("Karma", "Karma")]),
-    (T("Arquitectura", "Architecture"), &[T("MVC", "MVC"), T("API REST", "REST API"), T("WebSockets", "WebSockets")]),
-    (
-        T("Herramientas", "Tools"),
-        &[
             T("VSCode", "VSCode"),
-            T("Visual Studio 2022", "Visual Studio 2022"),
-            T("Swagger/OpenAPI", "Swagger/OpenAPI"),
-            T("Figma", "Figma"),
-            T("WordPress", "WordPress"),
-            T("Moodle", "Moodle"),
-            T("CloudFlare", "CloudFlare"),
-            T("Scrum", "Scrum"),
-        ],
-    ),
-    (
-        T("IA", "AI"),
-        &[
-            T("Google Gemini", "Google Gemini"),
-            T("Claude", "Claude"),
-            T("OpenCode", "OpenCode"),
             T("GitHub Copilot", "GitHub Copilot"),
-            T("Midjourney", "Midjourney"),
-            T("DALL·E", "DALL·E"),
-            T("Leonardo AI", "Leonardo AI"),
+            T("Claude", "Claude"),
+            T("Scrum", "Scrum"),
         ],
     ),
 ];

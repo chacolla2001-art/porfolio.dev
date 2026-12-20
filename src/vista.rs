@@ -619,13 +619,9 @@ fn habilidades(l: Idioma) -> String {
             "Frontend" => "sistema",
             "Backend" => "servidor",
             "Bases de datos" => "base",
-            "ORM" => "intercambio",
-            "Realidad mixta y móvil" => "cubo",
-            "DevOps e infraestructura" => "nube",
-            "Testing" => "verificar",
-            "Arquitectura" => "capas",
-            "Herramientas" => "maletin",
-            "IA" => "chispa",
+            "APIs y arquitectura" => "capas",
+            "Pruebas" => "verificar",
+            "Despliegue y herramientas" => "nube",
             _ => "codigo",
         };
         let mut g = format!(r#"<div><dt>{}{}</dt><dd>"#, icono(ic, "ico-s"), e(grupo.g(l)));
@@ -650,37 +646,49 @@ fn habilidades(l: Idioma) -> String {
 
 fn formacion(l: Idioma) -> String {
     let mut o = format!(
-        r#"<section id="education" class="contenedor seccion"><h2 class="titulo" data-anim>{}{}</h2><div class="tres">"#,
+        r#"<section id="education" class="contenedor seccion"><h2 class="titulo" data-anim>{}{}</h2><div class="form-top">"#,
         icono("birrete", "ico-t"),
         x(l, "Formación", "Education")
     );
-    let fila = |t: &str, f: &str, d: &str, enlace: Option<&str>| {
-        let cert = match enlace {
-            Some(u) => format!(r#"<p class="chico"><a class="enlace" href="{}" target="_blank" rel="noopener noreferrer">{} →</a></p>"#, e(u), x(l, "Ver certificado", "View certificate")),
+    // Estudios: tarjeta destacada
+    for (t, d, f, _) in EDUCACION.iter() {
+        let _ = write!(
+            o,
+            r#"<article class="caja form-card" data-anim><span class="form-ico">{}</span><div><p class="form-et">{}</p><h3>{}</h3><p class="suave">{}</p><p class="form-fecha">{}</p></div></article>"#,
+            icono("birrete", "ico"),
+            x(l, "Estudios", "Degree"),
+            e(d.g(l)),
+            e(t.g(l)),
+            e(f.g(l))
+        );
+    }
+    // Idiomas: dos filas con su nivel
+    let idioma = |n: &str, nivel: &str, det: &str| format!(r#"<li><div><b>{}</b><span class="suave chico">{}</span></div><span class="nivel-et">{}</span></li>"#, e(n), e(det), e(nivel));
+    let _ = write!(
+        o,
+        r#"<article class="caja form-card" data-anim><span class="form-ico">{}</span><div class="crece"><p class="form-et">{}</p><ul class="idiomas">{}{}</ul></div></article></div>"#,
+        icono("globo", "ico"),
+        x(l, "Idiomas", "Languages"),
+        idioma(x(l, "Español", "Spanish"), x(l, "Nativo", "Native"), x(l, "Lengua materna", "Mother tongue")),
+        idioma(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2019 — 2025"),
+    );
+    // Cursos: tarjetas pequeñas en rejilla
+    let _ = write!(o, r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><ul class="rejilla-3 certs">"#, x(l, "Cursos y certificaciones", "Courses and certifications"));
+    for (t, d, f, en) in CERTIFICACIONES.iter() {
+        let cert = match en {
+            Some(u) => format!(r#"<a class="enlace chico" href="{}" target="_blank" rel="noopener noreferrer">{} →</a>"#, e(u), x(l, "Ver certificado", "View certificate")),
             None => String::new(),
         };
-        format!(r#"<li class="caja chica"><div class="exp-cab"><b>{}</b><span class="suave chico">{}</span></div><p class="suave">{}</p>{cert}</li>"#, e(t), e(f), e(d))
-    };
-    let grupos: [(&str, &str, &[Fila]); 2] = [
-        (x(l, "Estudios", "Degrees"), "birrete", EDUCACION),
-        (x(l, "Cursos y certificaciones", "Courses and certifications"), "medalla", CERTIFICACIONES),
-    ];
-    for (i, (nombre, ic, filas)) in grupos.iter().enumerate() {
-        let mut cuerpo = String::from(r#"<ul class="cajas">"#);
-        for (t, d, f, en) in filas.iter() {
-            cuerpo.push_str(&fila(t.g(l), f.g(l), d.g(l), *en));
-        }
-        cuerpo.push_str("</ul>");
-        let titulo = format!("{}{}", icono(ic, "ico-s"), e(nombre));
-        let _ = write!(o, r#"<div data-anim>{}</div>"#, desplegable("h3", "mini-d", &titulo, &cuerpo, i == 0));
+        let _ = write!(
+            o,
+            r#"<li class="caja cert" data-anim>{}<b>{}</b><p class="suave chico">{}</p><p class="form-fecha">{}</p>{cert}</li>"#,
+            icono("medalla", "ico-s"),
+            e(t.g(l)),
+            e(d.g(l)),
+            e(f.g(l))
+        );
     }
-    let cuerpo = format!(
-        r#"<ul class="cajas">{}{}</ul>"#,
-        fila(x(l, "Español", "Spanish"), x(l, "Nativo", "Native"), x(l, "Lengua materna", "Mother tongue"), None),
-        fila(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2019 — 2025", None),
-    );
-    let titulo = format!("{}{}", icono("globo", "ico-s"), e(x(l, "Idiomas", "Languages")));
-    let _ = write!(o, r#"<div data-anim>{}</div></div></section>"#, desplegable("h3", "mini-d", &titulo, &cuerpo, false));
+    o.push_str("</ul></section>");
     o
 }
 

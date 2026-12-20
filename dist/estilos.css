@@ -401,6 +401,25 @@ html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 5
 .logos { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.75rem; }
 .logos li { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid rgb(var(--linea)); border-radius: 0.5rem; background: rgb(var(--fondo)); }
 .logos .lg { width: 1.25rem; height: 1.25rem; }
+/* ---------- Formación ---------- */
+.form-top { display: grid; gap: 1rem; margin-top: 1.75rem; }
+@media (min-width: 760px) { .form-top { grid-template-columns: 1fr 1fr; } }
+.form-card { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem; }
+.form-card h3 { margin-top: 0.25rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+.form-card .crece { flex: 1; }
+.form-ico { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 0.625rem; background: rgb(var(--acento) / 0.12); color: rgb(var(--acento)); }
+.form-ico .ico { width: 1.25rem; height: 1.25rem; }
+.form-et { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(var(--acento)); }
+.form-fecha { margin-top: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: rgb(var(--suave)); }
+.idiomas { margin-top: 0.5rem; }
+.idiomas li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.625rem 0; border-top: 1px solid rgb(var(--linea)); }
+.idiomas li:first-child { border-top: 0; }
+.idiomas li > div { display: flex; flex-direction: column; }
+.nivel-et { flex: none; padding: 0.125rem 0.5rem; font-size: 0.75rem; font-weight: 600; border: 1px solid rgb(var(--linea)); border-radius: 9999px; color: rgb(var(--tinta)); }
+.certs { gap: 1rem; }
+.cert { display: flex; flex-direction: column; gap: 0.25rem; padding: 1rem 1.125rem; }
+.cert .ico-s { width: 1.125rem; height: 1.125rem; margin-bottom: 0.25rem; }
+
 /* Habilidades: cada grupo en una tarjeta; 2 columnas en tableta, 3 en escritorio */
 .trio .habil { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.75rem; }
 .trio .habil > div { padding: 1rem 1.125rem; border: 1px solid rgb(var(--linea)); border-radius: 0.75rem; background: rgb(var(--panel)); }
