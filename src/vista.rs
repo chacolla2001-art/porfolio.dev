@@ -344,8 +344,8 @@ fn hero(l: Idioma) -> String {
         x(l, "Programador", "Programmer"),
         x(
             l,
-            "Programador de La Paz, Bolivia. Construyo aplicaciones web de punta a punta y las publico en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "Programmer from La Paz, Bolivia. I build web applications end to end and publish them online. Available right away, remote or on site in La Paz and El Alto."
+            "Programador de La Paz, Bolivia. Creo aplicaciones web fáciles de entender, útiles y con buen aspecto, y las mejoro con la opinión de quien las usa. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "Programmer from La Paz, Bolivia. I create web applications that are easy to understand, useful and good-looking, and improve them with feedback from the people who use them. Available right away, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
