@@ -344,8 +344,8 @@ fn hero(l: Idioma) -> String {
         x(l, "Programador", "Programmer"),
         x(
             l,
-            "Programador de La Paz, Bolivia. Creo aplicaciones web fáciles de entender, útiles y con buen aspecto, y las mejoro con la opinión de quien las usa. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "Programmer from La Paz, Bolivia. I create web applications that are easy to understand, useful and good-looking, and improve them with feedback from the people who use them. Available right away, remote or on site in La Paz and El Alto."
+            "Desarrollador full stack en La Paz, Bolivia. Diseño y construyo aplicaciones web claras, útiles y bien cuidadas, y las ajusto con la retroalimentación de quienes las usan. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "Full stack developer based in La Paz, Bolivia. I design and build clear, useful, polished web applications and refine them with feedback from the people who use them. Available immediately, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -798,8 +798,8 @@ pub fn inicio(l: Idioma) -> String {
         titulo: x(l, "Pedro Chacolla — Programador | La Paz, Bolivia", "Pedro Chacolla — Programmer | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
-            "Pedro Abad Chacolla, programador de La Paz, Bolivia. Aplicaciones web de punta a punta con TypeScript/Next.js, Java/Spring Boot y Python/FastAPI. 13 aplicaciones publicadas.",
-            "Pedro Abad Chacolla, programmer from La Paz, Bolivia. Web applications end to end with TypeScript/Next.js, Java/Spring Boot and Python/FastAPI. 13 applications online.",
+            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript/Next.js, Java/Spring Boot y Python/FastAPI. 13 aplicaciones publicadas.",
+            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript/Next.js, Java/Spring Boot and Python/FastAPI. 13 applications online.",
         )
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),
