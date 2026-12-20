@@ -169,6 +169,14 @@ h1 { margin-top: 0.75rem; font-size: clamp(2.25rem, 7vw, 3.75rem); font-weight: 
 .siguiente { margin-top: auto; padding-top: 1rem; font-size: 0.8125rem; line-height: 1.5; color: rgb(var(--suave)); }
 .siguiente b { color: rgb(var(--tinta)); }
 .stack .motivo + .enlaces, .stack .motivo + .evidencia { margin-top: 0.75rem; }
+.proy-cab { margin-top: 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(var(--suave)); }
+.proy-stack { margin: 0.5rem 0 0.75rem; padding: 0; list-style: none; display: grid; gap: 0.375rem; font-size: 0.875rem; }
+.proy-stack li { display: flex; flex-direction: column; padding: 0.5rem 0.625rem; border: 1px solid rgb(var(--linea)); border-radius: 0.5rem; }
+.proy-stack li small { font-size: 0.75rem; color: rgb(var(--suave)); }
+.proy-stack li.hecho a { color: rgb(var(--acento)); font-weight: 600; text-decoration: none; }
+.proy-stack li.hecho a:hover { text-decoration: underline; }
+.proy-stack li.pendiente { border-style: dashed; color: rgb(var(--suave)); }
+.proy-stack li.pendiente small { color: rgb(var(--ambar)); }
 
 /* ---------- Caso de estudio ---------- */
 .caso { margin-top: 2.5rem; }
@@ -199,7 +207,7 @@ h1 { margin-top: 0.75rem; font-size: clamp(2.25rem, 7vw, 3.75rem); font-weight: 
 .desc.chico { margin-top: 0.25rem; color: rgb(var(--suave)); opacity: 1; }
 .ctx { margin-top: 0.5rem; font-size: 0.875rem; color: rgb(var(--suave)); }
 .cuerpo .etiquetas { margin-top: 0.75rem; }
-.botones { display: flex; gap: 0.75rem; margin-top: auto; padding-top: 1.25rem; }
+.botones { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; margin-top: auto; padding-top: 1.25rem; }
 .lista { display: block; }
 .fila-proy { display: grid; gap: 0.5rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid rgb(var(--linea)); }
 .fila-proy .etiquetas { margin-top: 0.5rem; }
@@ -258,6 +266,9 @@ h1 { margin-top: 0.75rem; font-size: clamp(2.25rem, 7vw, 3.75rem); font-weight: 
 @media (min-width: 640px) {
   .contacto { padding: 3rem; }
   .rejilla-2 { grid-template-columns: repeat(2, 1fr); }
+  /* Si sobra una tarjeta, ocupa todo el ancho: imagen a la izquierda, texto a la derecha */
+  .rejilla-2 > .proy:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .rejilla-2 > .proy:last-child:nth-child(odd) .miniatura { flex: 0 0 50%; border-bottom: 0; border-right: 1px solid rgb(var(--linea)); }
   .habil { grid-template-columns: repeat(2, 1fr); }
   .dos { grid-template-columns: repeat(2, 1fr); }
   .tres { grid-template-columns: repeat(2, 1fr); }
@@ -488,3 +499,14 @@ html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 5
 .seguir:hover { color: rgb(var(--acento)); }
 @keyframes bajar { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .seguir svg { animation: none; } .indice .cap-t { transition: none; } }
+
+/* Celular: menú en una sola fila (Habilidades y Formación se alcanzan bajando; si aún no cabe, se desliza) */
+@media (max-width: 639px) {
+  .cab nav { flex-wrap: nowrap; justify-content: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 0.25rem 0.375rem; font-size: 0.75rem; }
+  .cab nav::-webkit-scrollbar { display: none; }
+  .cab a { padding: 0.375rem 0.25rem; white-space: nowrap; }
+  .proy .botones { gap: 0.5rem; }
+  .proy .botones .boton { padding: 0.5rem 0.7rem; }
+  .cab a[data-sec="skills"], .cab a[data-sec="education"] { display: none; }
+}
+@media (max-width: 370px) { .cab a[data-sec="contact"] { display: none; } }

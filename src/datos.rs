@@ -90,18 +90,24 @@ impl Estado {
     }
 }
 
+/// Un proyecto dentro de un stack: página propia (slug), enlace externo o en construcción (None).
+pub struct ProyStack {
+    pub nombre: T,
+    pub url: Option<&'static str>,
+    pub detalle: T,
+}
+
 pub struct Stack {
     pub numero: &'static str,
     pub nombre: T,
     pub capas: &'static [(T, T)],
     pub estado: Estado,
     pub motivo: T,
-    pub proyectos: &'static [Enlace],
+    /// Tres proyectos por stack. `url: None` = en construcción.
+    pub proyectos: &'static [ProyStack],
     pub siguiente: Option<T>,
     /// Nivel de 0 a 5, según evidencia (proyectos publicados), no años de experiencia.
     pub nivel: u8,
-    /// Proyectos publicados que no están en PROYECTOS (repos aparte).
-    pub extra: usize,
 }
 
 pub const STACKS: &[Stack] = &[
@@ -119,13 +125,12 @@ pub const STACKS: &[Stack] = &[
             "React, TypeScript and Node.js are what full stack job postings ask for most, especially remote ones.",
         ),
         proyectos: &[
-            Enlace { texto: T("Novatech RRHH", "Novatech HR"), url: "novatech-rrhh" },
-            Enlace { texto: T("SMB Commerce", "SMB Commerce"), url: "smb-commerce-platform" },
-            Enlace { texto: T("Retail Inventory", "Retail Inventory"), url: "retail-inventory-platform" },
+            ProyStack { nombre: T("Novatech RRHH", "Novatech HR"), url: Some("novatech-rrhh"), detalle: T("Demo en línea", "Live demo") },
+            ProyStack { nombre: T("SMB Commerce", "SMB Commerce"), url: Some("smb-commerce-platform"), detalle: T("Demo en línea", "Live demo") },
+            ProyStack { nombre: T("Retail Inventory", "Retail Inventory"), url: Some("retail-inventory-platform"), detalle: T("Demo en línea", "Live demo") },
         ],
         siguiente: None,
         nivel: 3,
-        extra: 0,
     },
     Stack {
         numero: "02",
@@ -140,13 +145,16 @@ pub const STACKS: &[Stack] = &[
             "Java es de los lenguajes más presentes en las ofertas de backend, y Spring Boot es su estándar en las empresas.",
             "Java is one of the most common languages in backend job postings, and Spring Boot is its enterprise standard.",
         ),
-        proyectos: &[Enlace { texto: T("Inventario con Spring Boot", "Inventory with Spring Boot"), url: "https://github.com/chacolla2001-art/inventario-spring" }],
+        proyectos: &[
+            ProyStack { nombre: T("Inventario con Spring Boot", "Inventory with Spring Boot"), url: Some("https://github.com/chacolla2001-art/inventario-spring"), detalle: T("Código y pruebas en GitHub", "Code and tests on GitHub") },
+            ProyStack { nombre: T("Reservas de citas · con MySQL", "Appointment booking · with MySQL"), url: None, detalle: T("En construcción", "In progress") },
+            ProyStack { nombre: T("Punto de venta · con Angular", "Point of sale · with Angular"), url: None, detalle: T("En construcción", "In progress") },
+        ],
         siguiente: Some(T(
             "Rehacer la interfaz con Angular sobre la API que ya existe y sumar pruebas contra una base real.",
             "Rebuild the interface with Angular on top of the existing API and add tests against a real database.",
         )),
         nivel: 2,
-        extra: 1,
     },
     Stack {
         numero: "03",
@@ -162,15 +170,15 @@ pub const STACKS: &[Stack] = &[
             "Python appears in nearly half of tech job postings, and FastAPI is one of the fastest-growing frameworks in them.",
         ),
         proyectos: &[
-            Enlace { texto: T("Billetera API", "Wallet API"), url: "https://github.com/chacolla2001-art/billetera-api" },
-            Enlace { texto: T("KPI Observability", "KPI Observability"), url: "kpi-observability-platform" },
+            ProyStack { nombre: T("Billetera API", "Wallet API"), url: Some("https://github.com/chacolla2001-art/billetera-api"), detalle: T("Código y pruebas en GitHub", "Code and tests on GitHub") },
+            ProyStack { nombre: T("KPI Observability", "KPI Observability"), url: Some("kpi-observability-platform"), detalle: T("Demo en línea · hecho con Flask", "Live demo · built with Flask") },
+            ProyStack { nombre: T("Tablero de ventas · con SQL Server", "Sales dashboard · with SQL Server"), url: None, detalle: T("En construcción", "In progress") },
         ],
         siguiente: Some(T(
             "Publicar la Billetera API con su interfaz en React como demo en línea.",
             "Publish the Wallet API with its React interface as an online demo.",
         )),
         nivel: 2,
-        extra: 1,
     },
 ];
 
@@ -192,8 +200,8 @@ pub const BASES: &[BaseDatos] = &[
             "The most used and most admired database among developers, and among the first in job postings.",
         ),
         evidencia: T(
-            "Neon en Novatech, SMB y Retail; Supabase en Punto de recojo.",
-            "Neon in Novatech, SMB and Retail; Supabase in Punto de recojo.",
+            "Neon en Novatech, SMB, Retail y KPI; Supabase en Punto de recojo.",
+            "Neon in Novatech, SMB, Retail and KPI; Supabase in Punto de recojo.",
         ),
         siguiente: None,
         nivel: 2,
@@ -205,10 +213,10 @@ pub const BASES: &[BaseDatos] = &[
             "Entre las bases más extendidas del mundo y la que más se aprende al empezar.",
             "Among the most widespread databases in the world and the one most people learn first.",
         ),
-        evidencia: T("Aún sin proyecto publicado.", "No published project yet."),
+        evidencia: T("Se usará en Reservas de citas, del stack Java.", "It will be used in Appointment booking, on the Java stack."),
         siguiente: Some(T(
-            "Correr el inventario de Spring Boot sobre MySQL, con pruebas.",
-            "Run the Spring Boot inventory on MySQL, with tests.",
+            "Usarla en Reservas de citas (Spring Boot), con pruebas.",
+            "Use it in Appointment booking (Spring Boot), with tests.",
         )),
         nivel: 0,
     },
@@ -219,18 +227,18 @@ pub const BASES: &[BaseDatos] = &[
             "Muy presente en ofertas de empleo de empresas y en el mundo .NET.",
             "Very common in enterprise job postings and in the .NET world.",
         ),
-        evidencia: T("Aún sin proyecto publicado.", "No published project yet."),
+        evidencia: T("Se usará en Tablero de ventas, del stack Python.", "It will be used in Sales dashboard, on the Python stack."),
         siguiente: Some(T(
-            "Correr la Billetera API sobre SQL Server, con pruebas.",
-            "Run the Wallet API on SQL Server, with tests.",
+            "Usarla en Tablero de ventas (FastAPI), con pruebas.",
+            "Use it in Sales dashboard (FastAPI), with tests.",
         )),
         nivel: 0,
     },
 ];
 
 pub const OTRAS_BASES: T = T(
-    "Estoy aprendiendo Java (Spring Boot), Python (FastAPI), MySQL y SQL Server.",
-    "I am learning Java (Spring Boot), Python (FastAPI), MySQL and SQL Server.",
+    "También he trabajado con MongoDB.",
+    "I have also worked with MongoDB.",
 );
 
 // ---------- Proyectos (cada uno tiene su propia página) ----------
@@ -397,6 +405,29 @@ pub const PROYECTOS: &[Proyecto] = &[
         etiquetas: &["Next.js 14", "Prisma", "PostgreSQL (Neon)", "NextAuth"],
         destacado: true,
         stack: Some(1),
+        bloques: &[],
+        nota: None,
+    },
+    Proyecto {
+        slug: "kpi-observability-platform",
+        titulo: T("KPI Observability Platform", "KPI Observability Platform"),
+        repo: Some("kpi-observability-platform"),
+        demo: "https://kpi-observability-platform.vercel.app",
+        imagen: Some("/projects/kpi-observability-platform.png"),
+        imagen_movil: None,
+        color: "#9B2C5E",
+        periodo: T("19 mar. – 20 abr. 2026", "Mar 19 – Apr 20, 2026"),
+        contexto: T(
+            "Junta 18 indicadores de negocio y de sistema (ventas, conversión, errores 5xx, tiempo de respuesta) con 30 días de datos.",
+            "Gathers 18 business and system indicators (sales, conversion, 5xx errors, response time) with 30 days of data.",
+        ),
+        descripcion: T(
+            "Recolección y visualización de indicadores (KPI) en un panel web y en tableros de Grafana.",
+            "Collection and visualization of indicators (KPIs) in a web dashboard and in Grafana boards.",
+        ),
+        etiquetas: &["Python", "Flask", "PostgreSQL (Neon)", "Grafana"],
+        destacado: true,
+        stack: Some(3),
         bloques: &[],
         nota: None,
     },

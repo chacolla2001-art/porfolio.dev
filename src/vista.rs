@@ -344,8 +344,8 @@ fn hero(l: Idioma) -> String {
         x(l, "Desarrollador full stack · La Paz, Bolivia", "Full stack developer · La Paz, Bolivia"),
         x(
             l,
-            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 5 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 5 are already live. Available immediately, remote or on site in La Paz and El Alto."
+            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 6 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 6 are already live. Available immediately, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -359,7 +359,7 @@ fn hero(l: Idioma) -> String {
     o.push_str(&pastilla(GITHUB, "GitHub", Some("github")));
     let _ = write!(
         o,
-        r#"</nav><dl class="datos"><div><dt>5</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
+        r#"</nav><dl class="datos"><div><dt>6</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
         x(l, "aplicaciones publicadas", "applications online"),
         x(l, "trabajo continuo desde", "working continuously since"),
         x(l, "español nativo · inglés intermedio", "Spanish native · English intermediate"),
@@ -410,8 +410,8 @@ fn enfoque(l: Idioma) -> String {
         x(l, "Enfoque profesional", "Professional focus")
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>Full stacks</span><span class="regla"></span></h3><div class="rejilla-3">"#);
-    for s in STACKS.iter().filter(|s| s.estado == Estado::EnUso) {
-        let publicados = PROYECTOS.iter().filter(|p| p.stack == Some(s.numero.parse::<usize>().unwrap_or(0))).count() + s.extra;
+    for s in STACKS {
+        let publicados = s.proyectos.iter().filter(|p| p.url.is_some()).count();
         let mut capas = String::from(r#"<dl class="capas">"#);
         for (i, (capa, tec)) in s.capas.iter().enumerate() {
             let ic = ["sistema", "servidor", "base"][i];
@@ -427,12 +427,20 @@ fn enfoque(l: Idioma) -> String {
             logos_stack(s, l),
             medidor(l, s.nivel, publicados)
         );
-        let mut det = format!(r#"{capas}<p class="motivo">{}</p><ul class="enlaces">"#, e(s.motivo.g(l)));
+        let _ = write!(o, r#"<p class="proy-cab">{}</p><ol class="proy-stack">"#, x(l, "3 proyectos", "3 projects"));
         for p in s.proyectos {
-            let (href, ext) = if externo(p.url) { (p.url.to_string(), r#" target="_blank" rel="noopener noreferrer""#) } else { (l.proyecto(p.url), "") };
-            let _ = write!(det, r#"<li><a href="{}"{ext}>{} →</a></li>"#, e(&href), e(p.texto.g(l)));
+            let nombre = match p.url {
+                Some(u) => {
+                    let (href, ext) = if externo(u) { (u.to_string(), r#" target="_blank" rel="noopener noreferrer""#) } else { (l.proyecto(u), "") };
+                    format!(r#"<a href="{}"{ext}>{}</a>"#, e(&href), e(p.nombre.g(l)))
+                }
+                None => format!("<span>{}</span>", e(p.nombre.g(l))),
+            };
+            let clase = if p.url.is_some() { "hecho" } else { "pendiente" };
+            let _ = write!(o, r#"<li class="{clase}">{nombre}<small>{}</small></li>"#, e(p.detalle.g(l)));
         }
-        det.push_str("</ul>");
+        o.push_str("</ol>");
+        let mut det = format!(r#"{capas}<p class="motivo">{}</p>"#, e(s.motivo.g(l)));
         if let Some(sig) = s.siguiente {
             let _ = write!(det, r#"<p class="siguiente"><b>{}</b> {}</p>"#, x(l, "Siguiente paso:", "Next step:"), e(sig.g(l)));
         }
@@ -444,7 +452,7 @@ fn enfoque(l: Idioma) -> String {
         r#"</div><h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-3">"#,
         x(l, "Gestores de bases de datos", "Database systems")
     );
-    for b in BASES.iter().filter(|b| b.estado == Estado::EnUso) {
+    for b in BASES {
         let publicados = PROYECTOS.iter().filter(|p| p.etiquetas.iter().any(|t| t.starts_with(b.nombre))).count();
         let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}{}</h4>{}</div>{}"#, logo_de(b.nombre, "lg", true), e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
         let mut det = format!(r#"<p class="motivo">{}</p><p class="evidencia">{}</p>"#, e(b.motivo.g(l)), e(b.evidencia.g(l)));
@@ -456,8 +464,9 @@ fn enfoque(l: Idioma) -> String {
     }
     let _ = write!(
         o,
-        r#"</div><p class="nota" data-anim>{} <a href="https://survey.stackoverflow.co/2025/technology/" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2025</a></p></section>"#,
+        r#"</div><p class="nota" data-anim>{} {} <a href="https://survey.stackoverflow.co/2025/technology/" target="_blank" rel="noopener noreferrer">Stack Overflow Developer Survey 2025</a></p></section>"#,
         e(OTRAS_BASES.g(l)),
+        x(l, "Fuente de la elección:", "Source for the choice:"),
     );
     o
 }
@@ -527,8 +536,8 @@ fn proyectos(l: Idioma) -> String {
         x(l, "Proyectos personales", "Personal projects"),
         x(
             l,
-            "Cuatro aplicaciones más, publicadas en Vercel, con código en GitHub.",
-            "Four more applications, deployed on Vercel, with code on GitHub."
+            "Cinco aplicaciones más, publicadas en Vercel, con código en GitHub.",
+            "Five more applications, deployed on Vercel, with code on GitHub."
         ),
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-2">"#, x(l, "Destacados", "Highlights"));
@@ -623,8 +632,8 @@ fn recorrido(l: Idioma) -> String {
         1,
         Some(x(
             l,
-            "Me especializo en aplicaciones web completas. Este es el stack y la base de datos que uso en mis proyectos, y cuánto llevo en cada uno.",
-            "I focus on full web applications. This is the stack and database I use in my projects, and how far along I am in each.",
+            "Me especializo en aplicaciones web completas. Estoy aprendiendo los 3 stacks y las 3 bases de datos que más piden las empresas. Cada stack tiene 3 proyectos: los hechos se pueden abrir y los demás están en construcción.",
+            "I focus on full web applications. I am learning the 3 stacks and 3 databases employers ask for most. Each stack has 3 projects: finished ones can be opened and the rest are in progress.",
         )),
     );
     let destacado = capitulo(l, destacado(l), 2, None);
@@ -800,8 +809,8 @@ pub fn inicio(l: Idioma) -> String {
         titulo: x(l, "Pedro Chacolla — Desarrollador full stack | La Paz, Bolivia", "Pedro Chacolla — Full stack developer | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
-            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript, Next.js y PostgreSQL. 5 aplicaciones publicadas.",
-            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript, Next.js and PostgreSQL. 5 applications online.",
+            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript, Next.js y PostgreSQL. 6 aplicaciones publicadas.",
+            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript, Next.js and PostgreSQL. 6 applications online.",
         )
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),
