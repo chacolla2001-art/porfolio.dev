@@ -351,7 +351,7 @@ fn hero(l: Idioma) -> String {
     );
     let _ = write!(
         o,
-        r#"<a class="boton principal redondo" href="/cv.pdf" target="_blank" rel="noopener">{}</a>"#,
+        r#"<a class="boton principal redondo" href="/CV_PedroChacollaSistemas.pdf" target="_blank" rel="noopener">{}</a>"#,
         x(l, "Descargar CV", "Download CV")
     );
     o.push_str(&pastilla(&format!("mailto:{CORREO}"), x(l, "Escríbeme", "Email me"), Some("correo")));
@@ -788,7 +788,7 @@ fn contacto(l: Idioma) -> String {
     let _ = write!(o, r#"<a class="boton principal redondo" href="mailto:{CORREO}">{}{CORREO}</a>"#, icono("correo", "ico"));
     o.push_str(&pastilla(WHATSAPP, "WhatsApp", None));
     o.push_str(&pastilla(LINKEDIN, "LinkedIn", Some("linkedin")));
-    o.push_str(&pastilla("/cv.pdf", x(l, "Descargar CV", "Download CV"), None));
+    o.push_str(&pastilla("/CV_PedroChacollaSistemas.pdf", x(l, "Descargar CV", "Download CV"), None));
     o.push_str("</div></div></section>");
     o
 }
