@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://porfolio-dev-amber.vercel.app/sitemap.xml

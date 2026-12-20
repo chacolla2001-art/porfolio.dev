@@ -568,8 +568,8 @@ fn proyectos(l: Idioma) -> String {
 fn trio(l: Idioma) -> String {
     let mut o = String::from(r#"<div class="trio">"#);
     o.push_str(&enfoque(l));
-    o.push_str(&habilidades(l));
     o.push_str(&experiencia(l));
+    o.push_str(&habilidades(l));
     o.push_str("</div>");
     o
 }
