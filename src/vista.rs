@@ -344,8 +344,8 @@ fn hero(l: Idioma) -> String {
         x(l, "Desarrollador full stack · La Paz, Bolivia", "Full stack developer · La Paz, Bolivia"),
         x(
             l,
-            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 13 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 13 are already live. Available immediately, remote or on site in La Paz and El Alto."
+            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 5 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 5 are already live. Available immediately, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -359,10 +359,10 @@ fn hero(l: Idioma) -> String {
     o.push_str(&pastilla(GITHUB, "GitHub", Some("github")));
     let _ = write!(
         o,
-        r#"</nav><dl class="datos"><div><dt>13</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
+        r#"</nav><dl class="datos"><div><dt>5</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
         x(l, "aplicaciones publicadas", "applications online"),
         x(l, "trabajo continuo desde", "working continuously since"),
-        x(l, "nativo · intermedio", "native · intermediate"),
+        x(l, "español nativo · inglés intermedio", "Spanish native · English intermediate"),
     );
     let _ = write!(
         o,
@@ -410,7 +410,7 @@ fn enfoque(l: Idioma) -> String {
         x(l, "Enfoque profesional", "Professional focus")
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>Full stacks</span><span class="regla"></span></h3><div class="rejilla-3">"#);
-    for s in STACKS {
+    for s in STACKS.iter().filter(|s| s.estado == Estado::EnUso) {
         let publicados = PROYECTOS.iter().filter(|p| p.stack == Some(s.numero.parse::<usize>().unwrap_or(0))).count() + s.extra;
         let mut capas = String::from(r#"<dl class="capas">"#);
         for (i, (capa, tec)) in s.capas.iter().enumerate() {
@@ -444,7 +444,7 @@ fn enfoque(l: Idioma) -> String {
         r#"</div><h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-3">"#,
         x(l, "Gestores de bases de datos", "Database systems")
     );
-    for b in BASES {
+    for b in BASES.iter().filter(|b| b.estado == Estado::EnUso) {
         let publicados = PROYECTOS.iter().filter(|p| p.etiquetas.iter().any(|t| t.starts_with(b.nombre))).count();
         let _ = write!(o, r#"<article class="stack" data-anim><div class="stack-cab"><h4 class="sin-margen">{}{}</h4>{}</div>{}"#, logo_de(b.nombre, "lg", true), e(b.nombre), estado(l, b.estado), medidor(l, b.nivel, publicados));
         let mut det = format!(r#"<p class="motivo">{}</p><p class="evidencia">{}</p>"#, e(b.motivo.g(l)), e(b.evidencia.g(l)));
@@ -527,8 +527,8 @@ fn proyectos(l: Idioma) -> String {
         x(l, "Proyectos personales", "Personal projects"),
         x(
             l,
-            "Doce aplicaciones más, publicadas en Vercel, con código en GitHub.",
-            "Twelve more applications, deployed on Vercel, with code on GitHub."
+            "Cuatro aplicaciones más, publicadas en Vercel, con código en GitHub.",
+            "Four more applications, deployed on Vercel, with code on GitHub."
         ),
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-2">"#, x(l, "Destacados", "Highlights"));
@@ -564,7 +564,9 @@ fn proyectos(l: Idioma) -> String {
         )
     );
     let titulo = format!("<span>{} <span class=\"cuenta\">({})</span></span>", x(l, "Más proyectos", "More projects"), resto.len());
-    o.push_str(&desplegable("h3", "grande-d", &titulo, &lista, false));
+    if !resto.is_empty() {
+        o.push_str(&desplegable("h3", "grande-d", &titulo, &lista, false));
+    }
     o.push_str("</section>");
     o
 }
@@ -621,8 +623,8 @@ fn recorrido(l: Idioma) -> String {
         1,
         Some(x(
             l,
-            "Me especializo en aplicaciones web completas. Estos son los tres stacks y las bases de datos que más piden las empresas, y cuánto llevo en cada uno.",
-            "I focus on full web applications. These are the three stacks and the databases employers ask for most, and how far along I am in each.",
+            "Me especializo en aplicaciones web completas. Este es el stack y la base de datos que uso en mis proyectos, y cuánto llevo en cada uno.",
+            "I focus on full web applications. This is the stack and database I use in my projects, and how far along I am in each.",
         )),
     );
     let destacado = capitulo(l, destacado(l), 2, None);
@@ -798,8 +800,8 @@ pub fn inicio(l: Idioma) -> String {
         titulo: x(l, "Pedro Chacolla — Desarrollador full stack | La Paz, Bolivia", "Pedro Chacolla — Full stack developer | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
-            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript/Next.js, Java/Spring Boot y Python/FastAPI. 13 aplicaciones publicadas.",
-            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript/Next.js, Java/Spring Boot and Python/FastAPI. 13 applications online.",
+            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript, Next.js y PostgreSQL. 5 aplicaciones publicadas.",
+            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript, Next.js and PostgreSQL. 5 applications online.",
         )
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),
