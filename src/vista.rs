@@ -341,11 +341,11 @@ fn hero(l: Idioma) -> String {
 <p class="lead">{}</p>
 <nav class="acciones" aria-label="{}">"#,
         x(l, "Disponible para trabajar", "Available for work"),
-        x(l, "Programador", "Programmer"),
+        x(l, "Desarrollador full stack · La Paz, Bolivia", "Full stack developer · La Paz, Bolivia"),
         x(
             l,
-            "Desarrollador full stack en La Paz, Bolivia. Diseño y construyo aplicaciones web claras, útiles y bien cuidadas, y las ajusto con la retroalimentación de quienes las usan. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "Full stack developer based in La Paz, Bolivia. I design and build clear, useful, polished web applications and refine them with feedback from the people who use them. Available immediately, remote or on site in La Paz and El Alto."
+            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 13 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 13 are already live. Available immediately, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -795,7 +795,7 @@ fn contacto(l: Idioma) -> String {
 
 pub fn inicio(l: Idioma) -> String {
     let m = Meta {
-        titulo: x(l, "Pedro Chacolla — Programador | La Paz, Bolivia", "Pedro Chacolla — Programmer | La Paz, Bolivia").to_string(),
+        titulo: x(l, "Pedro Chacolla — Desarrollador full stack | La Paz, Bolivia", "Pedro Chacolla — Full stack developer | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
             "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript/Next.js, Java/Spring Boot y Python/FastAPI. 13 aplicaciones publicadas.",
