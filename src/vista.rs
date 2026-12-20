@@ -335,7 +335,7 @@ fn hero(l: Idioma) -> String {
     let mut o = String::from(r#"<section class="contenedor hero"><div class="hero-grid"><div data-anim>"#);
     let _ = write!(
         o,
-        r#"<div class="perfil"><img src="/me.png" alt="Pedro Chacolla" width="64" height="64"><span class="insignia"><span class="punto"></span>{}</span></div>
+        r#"<div class="perfil"><img src="/me.jpg" alt="Pedro Chacolla" width="64" height="64"><span class="insignia"><span class="punto"></span>{}</span></div>
 <p class="sobre">{}</p>
 <h1>Pedro Abad Chacolla</h1>
 <p class="lead">{}</p>
@@ -804,7 +804,7 @@ pub fn inicio(l: Idioma) -> String {
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),
         ruta_en: Idioma::En.inicio().to_string(),
-        imagen: PROYECTOS[PRINCIPAL].imagen.unwrap_or("/me.png"),
+        imagen: PROYECTOS[PRINCIPAL].imagen.unwrap_or("/me.jpg"),
     };
     let cuerpo = [indice(l), hero(l), recorrido(l)].join("\n");
     documento(l, &m, l.otro().inicio(), &cuerpo)
@@ -820,7 +820,7 @@ pub fn proyecto(l: Idioma, i: usize) -> String {
         descripcion: p.descripcion.g(l).to_string(),
         ruta_es: Idioma::Es.proyecto(p.slug),
         ruta_en: Idioma::En.proyecto(p.slug),
-        imagen: p.imagen.unwrap_or("/me.png"),
+        imagen: p.imagen.unwrap_or("/me.jpg"),
     };
 
     let mut o = String::from(r#"<article class="contenedor pagina-proy">"#);
