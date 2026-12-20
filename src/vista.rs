@@ -284,7 +284,7 @@ fn documento(l: Idioma, m: &Meta, ruta_otra: &str, cuerpo: &str) -> String {
 <link rel="canonical" href="{sitio}{propia}">
 <link rel="alternate" hreflang="en" href="{sitio}{ruta_en}">
 <link rel="alternate" hreflang="es" href="{sitio}{ruta_es}">
-<link rel="alternate" hreflang="x-default" href="{sitio}{ruta_en}">
+<link rel="alternate" hreflang="x-default" href="{sitio}{ruta_es}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{titulo}">
 <meta property="og:description" content="{desc}">

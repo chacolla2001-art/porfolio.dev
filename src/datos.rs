@@ -37,17 +37,18 @@ impl Idioma {
             Idioma::En => "EN",
         }
     }
-    /// Ruta de la página de inicio. El inglés es el idioma por defecto (raíz del sitio).
+    /// Ruta de la página de inicio. El español es el idioma por defecto (raíz del sitio);
+    /// el inglés vive en /en/.
     pub fn inicio(self) -> &'static str {
         match self {
-            Idioma::En => "/",
-            Idioma::Es => "/es/",
+            Idioma::Es => "/",
+            Idioma::En => "/en/",
         }
     }
     pub fn proyecto(self, slug: &str) -> String {
         match self {
-            Idioma::En => format!("/projects/{slug}/"),
-            Idioma::Es => format!("/es/proyectos/{slug}/"),
+            Idioma::Es => format!("/proyectos/{slug}/"),
+            Idioma::En => format!("/en/projects/{slug}/"),
         }
     }
 }
