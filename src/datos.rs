@@ -125,9 +125,9 @@ pub const STACKS: &[Stack] = &[
             "React, TypeScript and Node.js are what full stack job postings ask for most, especially remote ones.",
         ),
         proyectos: &[
-            ProyStack { nombre: T("Novatech RRHH", "Novatech HR"), url: Some("novatech-rrhh"), detalle: T("Demo en línea", "Live demo") },
-            ProyStack { nombre: T("SMB Commerce", "SMB Commerce"), url: Some("smb-commerce-platform"), detalle: T("Demo en línea", "Live demo") },
-            ProyStack { nombre: T("Retail Inventory", "Retail Inventory"), url: Some("retail-inventory-platform"), detalle: T("Demo en línea", "Live demo") },
+            ProyStack { nombre: T("PlanillaAndina", "PlanillaAndina"), url: Some("novatech-rrhh"), detalle: T("Demo en línea", "Live demo") },
+            ProyStack { nombre: T("SurtiBolivia", "SurtiBolivia"), url: Some("smb-commerce-platform"), detalle: T("Demo en línea", "Live demo") },
+            ProyStack { nombre: T("SurtiAlmacén", "SurtiAlmacén"), url: Some("retail-inventory-platform"), detalle: T("Demo en línea", "Live demo") },
         ],
         siguiente: None,
         nivel: 3,
@@ -171,7 +171,7 @@ pub const STACKS: &[Stack] = &[
         ),
         proyectos: &[
             ProyStack { nombre: T("Billetera API", "Wallet API"), url: Some("https://github.com/chacolla2001-art/billetera-api"), detalle: T("Código y pruebas en GitHub", "Code and tests on GitHub") },
-            ProyStack { nombre: T("KPI Observability", "KPI Observability"), url: Some("kpi-observability-platform"), detalle: T("Demo en línea · hecho con Flask", "Live demo · built with Flask") },
+            ProyStack { nombre: T("TableroIllimani", "TableroIllimani"), url: Some("kpi-observability-platform"), detalle: T("Demo en línea · hecho con Flask", "Live demo · built with Flask") },
             ProyStack { nombre: T("Tablero de ventas · con SQL Server", "Sales dashboard · with SQL Server"), url: None, detalle: T("En construcción", "In progress") },
         ],
         siguiente: Some(T(
@@ -200,8 +200,8 @@ pub const BASES: &[BaseDatos] = &[
             "The most used and most admired database among developers, and among the first in job postings.",
         ),
         evidencia: T(
-            "Neon en Novatech, SMB, Retail y KPI; Supabase en Punto de recojo.",
-            "Neon in Novatech, SMB, Retail and KPI; Supabase in Punto de recojo.",
+            "Neon en PlanillaAndina, CuentasClaras, SurtiBolivia, SurtiAlmacén y TableroIllimani; Supabase en EncomiendaSegura.",
+            "Neon in PlanillaAndina, CuentasClaras, SurtiBolivia, SurtiAlmacén and TableroIllimani; Supabase in EncomiendaSegura.",
         ),
         siguiente: None,
         nivel: 2,
@@ -270,7 +270,7 @@ pub const PRINCIPAL: usize = 0;
 pub const PROYECTOS: &[Proyecto] = &[
     Proyecto {
         slug: "punto-de-recojo",
-        titulo: T("Punto de recojo: control de paquetes", "Punto de recojo: package control"),
+        titulo: T("EncomiendaSegura: control de paquetes", "EncomiendaSegura: package control"),
         repo: None,
         demo: "https://punto-de-recojo.vercel.app",
         imagen: Some("/projects/punto-de-recojo.png"),
@@ -278,8 +278,8 @@ pub const PROYECTOS: &[Proyecto] = &[
         color: "#6F4528",
         periodo: T("Diciembre 2026", "December 2026"),
         contexto: T(
-            "Un punto de recojo en La Paz y El Alto sabe dónde está cada paquete, quién lo recoge y cuánto se cobró.",
-            "A pickup point in La Paz and El Alto knows where each package is, who collects it and how much was charged.",
+            "EncomiendaSegura, un punto de recojo ficticio de La Paz y El Alto, sabe dónde está cada paquete, quién lo recoge y cuánto se cobró.",
+            "EncomiendaSegura, a fictional pickup point in La Paz and El Alto, knows where each package is, who collects it and how much was charged.",
         ),
         descripcion: T(
             "Registro de paquetes con fotos y código, avisos por WhatsApp, traslados entre sucursales, entrega, cobro y caja del día.",
@@ -318,7 +318,7 @@ pub const PROYECTOS: &[Proyecto] = &[
     },
     Proyecto {
         slug: "novatech-rrhh",
-        titulo: T("Novatech RRHH", "Novatech HR"),
+        titulo: T("PlanillaAndina", "PlanillaAndina"),
         repo: Some("novatech-rrhh"),
         demo: "https://novatech-rrhh.vercel.app",
         imagen: Some("/projects/novatech-rrhh.png"),
@@ -341,7 +341,7 @@ pub const PROYECTOS: &[Proyecto] = &[
     },
     Proyecto {
         slug: "novatech-contabilidad",
-        titulo: T("Novatech Contabilidad", "Novatech Accounting"),
+        titulo: T("CuentasClaras", "CuentasClaras"),
         repo: Some("novatech-contabilidad"),
         demo: "https://novatech-contabilidad.vercel.app",
         imagen: Some("/projects/novatech-contabilidad.png"),
@@ -364,7 +364,7 @@ pub const PROYECTOS: &[Proyecto] = &[
     },
     Proyecto {
         slug: "smb-commerce-platform",
-        titulo: T("SMB Commerce Platform", "SMB Commerce Platform"),
+        titulo: T("SurtiBolivia", "SurtiBolivia"),
         repo: Some("smb-commerce-platform"),
         demo: "https://smb-commerce-platform.vercel.app",
         imagen: Some("/projects/smb-commerce-platform.png"),
@@ -387,7 +387,7 @@ pub const PROYECTOS: &[Proyecto] = &[
     },
     Proyecto {
         slug: "retail-inventory-platform",
-        titulo: T("Retail Inventory Platform", "Retail Inventory Platform"),
+        titulo: T("SurtiAlmacén", "SurtiAlmacén"),
         repo: Some("retail-inventory-platform"),
         demo: "https://retail-inventory-platform-gamma.vercel.app",
         imagen: Some("/projects/retail-inventory-platform.png"),
@@ -410,7 +410,7 @@ pub const PROYECTOS: &[Proyecto] = &[
     },
     Proyecto {
         slug: "kpi-observability-platform",
-        titulo: T("KPI Observability Platform", "KPI Observability Platform"),
+        titulo: T("TableroIllimani", "TableroIllimani"),
         repo: Some("kpi-observability-platform"),
         demo: "https://kpi-observability-platform.vercel.app",
         imagen: Some("/projects/kpi-observability-platform.png"),
