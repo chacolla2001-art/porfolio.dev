@@ -344,8 +344,8 @@ fn hero(l: Idioma) -> String {
         x(l, "Desarrollador full stack · La Paz, Bolivia", "Full stack developer · La Paz, Bolivia"),
         x(
             l,
-            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 6 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 6 are already live. Available immediately, remote or on site in La Paz and El Alto."
+            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 3 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 3 are already live. Available immediately, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -359,19 +359,19 @@ fn hero(l: Idioma) -> String {
     o.push_str(&pastilla(GITHUB, "GitHub", Some("github")));
     let _ = write!(
         o,
-        r#"</nav><dl class="datos"><div><dt>6</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
+        r#"</nav><dl class="datos"><div><dt>3</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
         x(l, "aplicaciones publicadas", "applications online"),
         x(l, "trabajo continuo desde", "working continuously since"),
         x(l, "español nativo · inglés intermedio", "Spanish native · English intermediate"),
     );
     let _ = write!(
         o,
-        r##"<a href="{}" class="tarjeta-hero" data-anim aria-label="{}"><p class="sobre-chico">{}</p><div class="marco"><div class="recorte"><img src="{}" alt="{}" width="390" height="760"></div><div class="pie"><p class="nombre">Punto de recojo</p><p class="suave">{}</p><p class="ver">{}</p></div></div></a>"##,
+        r##"<a href="{}" class="tarjeta-hero" data-anim aria-label="{}"><p class="sobre-chico">{}</p><div class="marco"><div class="recorte"><img src="{}" alt="{}" width="390" height="760"></div><div class="pie"><p class="nombre">EncomiendaSegura</p><p class="suave">{}</p><p class="ver">{}</p></div></div></a>"##,
         l.proyecto(p.slug),
-        x(l, "Ver el proyecto destacado: Punto de recojo", "See the featured project: Punto de recojo"),
+        x(l, "Ver el proyecto destacado: EncomiendaSegura", "See the featured project: EncomiendaSegura"),
         x(l, "Proyecto más reciente", "Latest project"),
         p.imagen_movil.unwrap_or(""),
-        x(l, "Vista del cliente en Punto de recojo: código para recoger un paquete", "Customer view in Punto de recojo: pickup code for a package"),
+        x(l, "Vista del cliente en EncomiendaSegura: código para recoger un paquete", "Customer view in EncomiendaSegura: pickup code for a package"),
         x(l, "Control de paquetes para La Paz y El Alto", "Package control for La Paz and El Alto"),
         x(l, "Ver el caso →", "See the case →"),
     );
@@ -427,7 +427,7 @@ fn enfoque(l: Idioma) -> String {
             logos_stack(s, l),
             medidor(l, s.nivel, publicados)
         );
-        let _ = write!(o, r#"<p class="proy-cab">{}</p><ol class="proy-stack">"#, x(l, "3 proyectos", "3 projects"));
+        let _ = write!(o, r#"<p class="proy-cab">{} {}</p><ol class="proy-stack">"#, s.proyectos.len(), x(l, "proyectos", "projects"));
         for p in s.proyectos {
             let nombre = match p.url {
                 Some(u) => {
@@ -536,8 +536,8 @@ fn proyectos(l: Idioma) -> String {
         x(l, "Proyectos personales", "Personal projects"),
         x(
             l,
-            "Cinco aplicaciones más, publicadas en Vercel, con código en GitHub.",
-            "Five more applications, deployed on Vercel, with code on GitHub."
+            "Dos aplicaciones más, publicadas en Vercel, con código en GitHub.",
+            "Two more applications, deployed on Vercel, with code on GitHub."
         ),
     );
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><div class="rejilla-2">"#, x(l, "Destacados", "Highlights"));
@@ -632,8 +632,8 @@ fn recorrido(l: Idioma) -> String {
         1,
         Some(x(
             l,
-            "Me especializo en aplicaciones web completas. Estoy aprendiendo los 3 stacks y las 3 bases de datos que más piden las empresas. Cada stack tiene 3 proyectos: los hechos se pueden abrir y los demás están en construcción.",
-            "I focus on full web applications. I am learning the 3 stacks and 3 databases employers ask for most. Each stack has 3 projects: finished ones can be opened and the rest are in progress.",
+            "Me especializo en aplicaciones web completas. Estoy aprendiendo los 3 stacks y las 3 bases de datos que más piden las empresas. En cada stack, los proyectos hechos se pueden abrir y los demás están en construcción.",
+            "I focus on full web applications. I am learning the 3 stacks and 3 databases employers ask for most. In each stack, finished projects can be opened and the rest are in progress.",
         )),
     );
     let destacado = capitulo(l, destacado(l), 2, None);
@@ -809,8 +809,8 @@ pub fn inicio(l: Idioma) -> String {
         titulo: x(l, "Pedro Chacolla — Desarrollador full stack | La Paz, Bolivia", "Pedro Chacolla — Full stack developer | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
-            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript, Next.js y PostgreSQL. 6 aplicaciones publicadas.",
-            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript, Next.js and PostgreSQL. 6 applications online.",
+            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript, Next.js y PostgreSQL. 3 aplicaciones publicadas.",
+            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript, Next.js and PostgreSQL. 3 applications online.",
         )
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),

@@ -113,7 +113,7 @@ pub struct Stack {
 pub const STACKS: &[Stack] = &[
     Stack {
         numero: "01",
-        nombre: T("TypeScript: Next.js y Node.js", "TypeScript: Next.js and Node.js"),
+        nombre: T("T3: TypeScript y Next.js", "T3: TypeScript and Next.js"),
         capas: &[
             (T("Interfaz", "Frontend"), T("React · Next.js · Tailwind CSS", "React · Next.js · Tailwind CSS")),
             (T("Servidor", "Backend"), T("Node.js · TypeScript · Prisma · NextAuth", "Node.js · TypeScript · Prisma · NextAuth")),
@@ -127,14 +127,13 @@ pub const STACKS: &[Stack] = &[
         proyectos: &[
             ProyStack { nombre: T("PlanillaAndina", "PlanillaAndina"), url: Some("novatech-rrhh"), detalle: T("Demo en línea", "Live demo") },
             ProyStack { nombre: T("SurtiBolivia", "SurtiBolivia"), url: Some("smb-commerce-platform"), detalle: T("Demo en línea", "Live demo") },
-            ProyStack { nombre: T("SurtiAlmacén", "SurtiAlmacén"), url: Some("retail-inventory-platform"), detalle: T("Demo en línea", "Live demo") },
         ],
         siguiente: None,
         nivel: 3,
     },
     Stack {
         numero: "02",
-        nombre: T("Java: Spring Boot", "Java: Spring Boot"),
+        nombre: T("JSAP: Java, Spring, Angular y PostgreSQL", "JSAP: Java, Spring, Angular and PostgreSQL"),
         capas: &[
             (T("Interfaz", "Frontend"), T("HTML, CSS y JavaScript hoy; Angular a continuación", "HTML, CSS and JavaScript today; Angular next")),
             (T("Servidor", "Backend"), T("Java 21 · Spring Boot 3 · Spring Data JPA · Hibernate", "Java 21 · Spring Boot 3 · Spring Data JPA · Hibernate")),
@@ -158,7 +157,7 @@ pub const STACKS: &[Stack] = &[
     },
     Stack {
         numero: "03",
-        nombre: T("Python: FastAPI", "Python: FastAPI"),
+        nombre: T("FARP: FastAPI, React y PostgreSQL", "FARP: FastAPI, React and PostgreSQL"),
         capas: &[
             (T("Interfaz", "Frontend"), T("React · TypeScript · Vite", "React · TypeScript · Vite")),
             (T("Servidor", "Backend"), T("Python 3.12 · FastAPI · SQLAlchemy 2 · Pydantic · pytest", "Python 3.12 · FastAPI · SQLAlchemy 2 · Pydantic · pytest")),
@@ -171,7 +170,6 @@ pub const STACKS: &[Stack] = &[
         ),
         proyectos: &[
             ProyStack { nombre: T("Billetera API", "Wallet API"), url: Some("https://github.com/chacolla2001-art/billetera-api"), detalle: T("Código y pruebas en GitHub", "Code and tests on GitHub") },
-            ProyStack { nombre: T("TableroIllimani", "TableroIllimani"), url: Some("kpi-observability-platform"), detalle: T("Demo en línea · hecho con Flask", "Live demo · built with Flask") },
             ProyStack { nombre: T("Tablero de ventas · con SQL Server", "Sales dashboard · with SQL Server"), url: None, detalle: T("En construcción", "In progress") },
         ],
         siguiente: Some(T(
@@ -200,8 +198,8 @@ pub const BASES: &[BaseDatos] = &[
             "The most used and most admired database among developers, and among the first in job postings.",
         ),
         evidencia: T(
-            "Neon en PlanillaAndina, CuentasClaras, SurtiBolivia, SurtiAlmacén y TableroIllimani; Supabase en EncomiendaSegura.",
-            "Neon in PlanillaAndina, CuentasClaras, SurtiBolivia, SurtiAlmacén and TableroIllimani; Supabase in EncomiendaSegura.",
+            "Neon en PlanillaAndina y SurtiBolivia; Supabase en EncomiendaSegura.",
+            "Neon in PlanillaAndina and SurtiBolivia; Supabase in EncomiendaSegura.",
         ),
         siguiente: None,
         nivel: 2,
@@ -340,29 +338,6 @@ pub const PROYECTOS: &[Proyecto] = &[
         nota: None,
     },
     Proyecto {
-        slug: "novatech-contabilidad",
-        titulo: T("CuentasClaras", "CuentasClaras"),
-        repo: Some("novatech-contabilidad"),
-        demo: "https://novatech-contabilidad.vercel.app",
-        imagen: Some("/projects/novatech-contabilidad.png"),
-        imagen_movil: None,
-        color: "#24426B",
-        periodo: T("15 – 20 abr. 2026", "Apr 15–20, 2026"),
-        contexto: T(
-            "Contabilidad de la misma empresa ficticia: plan de cuentas, libros y facturación con montos en bolivianos.",
-            "Accounting for the same fictional company: chart of accounts, ledgers and invoicing with amounts in bolivianos.",
-        ),
-        descripcion: T(
-            "Módulo contable para registrar ingresos y egresos, asientos, libro diario y mayor, facturas y reportes.",
-            "Accounting module to record income and expenses, journal entries, general journal and ledger, invoices and reports.",
-        ),
-        etiquetas: &["Nuxt 4", "Vue 3", "Prisma", "PostgreSQL (Neon)", "Chart.js"],
-        destacado: true,
-        stack: None,
-        bloques: &[],
-        nota: None,
-    },
-    Proyecto {
         slug: "smb-commerce-platform",
         titulo: T("SurtiBolivia", "SurtiBolivia"),
         repo: Some("smb-commerce-platform"),
@@ -382,52 +357,6 @@ pub const PROYECTOS: &[Proyecto] = &[
         etiquetas: &["Next.js 14", "Prisma", "PostgreSQL (Neon)", "Stripe"],
         destacado: true,
         stack: Some(1),
-        bloques: &[],
-        nota: None,
-    },
-    Proyecto {
-        slug: "retail-inventory-platform",
-        titulo: T("SurtiAlmacén", "SurtiAlmacén"),
-        repo: Some("retail-inventory-platform"),
-        demo: "https://retail-inventory-platform-gamma.vercel.app",
-        imagen: Some("/projects/retail-inventory-platform.png"),
-        imagen_movil: None,
-        color: "#A85A1B",
-        periodo: T("18 mar. – 20 abr. 2026", "Mar 18 – Apr 20, 2026"),
-        contexto: T(
-            "El inventario del mismo supermercado: comparte base de datos con la tienda, 2.863 unidades en 36 productos.",
-            "The inventory of the same supermarket: it shares a database with the store, 2,863 units across 36 products.",
-        ),
-        descripcion: T(
-            "Control de inventario y stock para tiendas, con movimientos, alertas de stock bajo, usuarios y roles.",
-            "Inventory and stock control for stores, with movements, low-stock alerts, users and roles.",
-        ),
-        etiquetas: &["Next.js 14", "Prisma", "PostgreSQL (Neon)", "NextAuth"],
-        destacado: true,
-        stack: Some(1),
-        bloques: &[],
-        nota: None,
-    },
-    Proyecto {
-        slug: "kpi-observability-platform",
-        titulo: T("TableroIllimani", "TableroIllimani"),
-        repo: Some("kpi-observability-platform"),
-        demo: "https://kpi-observability-platform.vercel.app",
-        imagen: Some("/projects/kpi-observability-platform.png"),
-        imagen_movil: None,
-        color: "#9B2C5E",
-        periodo: T("19 mar. – 20 abr. 2026", "Mar 19 – Apr 20, 2026"),
-        contexto: T(
-            "Junta 18 indicadores de negocio y de sistema (ventas, conversión, errores 5xx, tiempo de respuesta) con 30 días de datos.",
-            "Gathers 18 business and system indicators (sales, conversion, 5xx errors, response time) with 30 days of data.",
-        ),
-        descripcion: T(
-            "Recolección y visualización de indicadores (KPI) en un panel web y en tableros de Grafana.",
-            "Collection and visualization of indicators (KPIs) in a web dashboard and in Grafana boards.",
-        ),
-        etiquetas: &["Python", "Flask", "PostgreSQL (Neon)", "Grafana"],
-        destacado: true,
-        stack: Some(3),
         bloques: &[],
         nota: None,
     },
