@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Chacolla — Beta Tester | La Paz, Bolivia</title>
+<meta name="description" content="Pedro Abad Chacolla: customer-facing background, software development and sample bug reports. La Paz, Bolivia.">
+<meta name="theme-color" content="#0a0f1f">
+<link rel="canonical" href="https://porfolio-dev-amber.vercel.app/beta-tester/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/estilos.css">
+<script>
+(function () {
+  var t = localStorage.getItem("theme") || "dark";
+  var oscuro = t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", oscuro);
+})();
+</script>
+<style>
+  .bt { padding: 3rem 0 4rem; }
+  .bt h2 { margin: 3.5rem 0 1rem; font-size: 1.5rem; }
+  .bt .lista { list-style: disc; padding-left: 1.25rem; color: rgb(var(--suave)); line-height: 1.8; }
+  .informe { margin-top: 1.25rem; padding: 1.25rem; border: 1px solid rgb(var(--linea)); border-radius: 0.75rem; background: rgb(var(--panel)); }
+  .informe h3 { font-size: 1.0625rem; margin: 0.25rem 0 0.5rem; }
+  .informe ol { list-style: decimal; padding-left: 1.25rem; margin: 0.25rem 0 0.75rem; }
+  .informe p { margin-top: 0.375rem; }
+  .grave { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--ambar)); }
+</style>
+</head>
+<body>
+<main class="contenedor bt">
+  <div class="perfil">
+    <img src="/me.jpg" alt="Pedro Abad Chacolla" width="64" height="64">
+    <span class="insignia"><span class="punto"></span>Available now</span>
+  </div>
+  <p class="sobre">Beta Tester · La Paz, Bolivia</p>
+  <h1>Pedro Abad Chacolla</h1>
+  <p class="lead">I have worked face to face with customers since 2019, and I also build web apps. I like trying new products, noticing where people get stuck, and writing it down so a team can act on it.</p>
+  <div class="acciones">
+    <a class="boton principal" href="/CV_PedroChacolla_BetaTester.pdf">Download CV</a>
+    <a class="boton" href="mailto:chacolla43@gmail.com">Email</a>
+    <a class="boton" href="https://wa.me/59176591390">WhatsApp</a>
+    <a class="boton" href="https://linkedin.com/in/pedro-chacolla-b18918359">LinkedIn</a>
+    <a class="boton" href="/en/">Developer portfolio</a>
+  </div>
+
+  <h2>What I bring</h2>
+  <ul class="lista">
+    <li>Customer service at computer service shops (2019 – 2023) and at my family's business (2023 – present).</li>
+    <li>Tutoring first-year students as a teaching assistant in logic and programming.</li>
+    <li>Helping people install and use Linux in the Ubuntu community in La Paz.</li>
+    <li>A Systems Engineering background, so I can talk to users and to developers.</li>
+  </ul>
+
+  <h2>Sample bug reports</h2>
+  <p class="suave">From <a class="enlace" href="https://novatech-rrhh.vercel.app">PlanillaAndina</a>, my own HR demo app with sample data. Environment: desktop web browser.</p>
+
+  <article class="informe">
+    <span class="grave">Severity: critical</span>
+    <h3>A manager account can see every employee's salary</h3>
+    <ol>
+      <li>Sign in with the manager demo account.</li>
+      <li>Open "Planilla" (payroll) in the side menu.</li>
+      <li>Choose March 2025 and click "Consultar".</li>
+    </ol>
+    <p><b>Expected:</b> salary data is limited to HR and administrators.</p>
+    <p><b>Actual:</b> the whole payroll table is shown, with each person's pay.</p>
+    <p><b>Suggestion:</b> hide the menu option for this role and block the page itself too.</p>
+  </article>
+
+  <article class="informe">
+    <span class="grave">Severity: high</span>
+    <h3>"Edit employee" opens a "page not found" screen</h3>
+    <ol>
+      <li>Sign in with the administrator demo account.</li>
+      <li>Open "Empleados" (employees) in the side menu.</li>
+      <li>Click the pencil icon on any employee.</li>
+    </ol>
+    <p><b>Expected:</b> a form to edit that employee.</p>
+    <p><b>Actual:</b> a 404 "This page could not be found" screen. No employee record can be corrected.</p>
+    <p><b>Suggestion:</b> build the edit screen, or remove the icon until it exists.</p>
+  </article>
+
+  <article class="informe">
+    <span class="grave">Severity: low</span>
+    <h3>The notification bell shows "3" but does nothing</h3>
+    <ol>
+      <li>Sign in with any demo account.</li>
+      <li>Look at the bell at the top right: it shows a red "3".</li>
+      <li>Click it.</li>
+    </ol>
+    <p><b>Expected:</b> a list with three notifications.</p>
+    <p><b>Actual:</b> nothing happens and the "3" stays, so people think they are missing messages.</p>
+    <p><b>Suggestion:</b> remove the number until notifications exist.</p>
+  </article>
+</main>
+</body>
+</html>
