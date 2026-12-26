@@ -372,7 +372,7 @@ pub struct Puesto {
 }
 
 pub struct Empresa {
-    pub nombre: &'static str,
+    pub nombre: T,
     pub lugar: &'static str,
     pub periodo: T,
     pub puestos: &'static [Puesto],
@@ -380,7 +380,7 @@ pub struct Empresa {
 
 pub const EXPERIENCIA: &[Empresa] = &[
     Empresa {
-        nombre: "Mi Teleférico — Parque de las Culturas",
+        nombre: T("Mi Teleférico — Parque de las Culturas", "Mi Teleférico — Parque de las Culturas"),
         lugar: "La Paz, Bolivia",
         periodo: T("Ago. 2024 — Jun. 2026", "Aug 2024 — Jun 2026"),
         puestos: &[
@@ -413,7 +413,7 @@ pub const EXPERIENCIA: &[Empresa] = &[
         ],
     },
     Empresa {
-        nombre: "Centro Boliviano Americano (CBA)",
+        nombre: T("Centro Boliviano Americano (CBA)", "Centro Boliviano Americano (CBA)"),
         lugar: "La Paz, Bolivia",
         periodo: T("Feb. 2024 — May. 2024", "Feb 2024 — May 2024"),
         puestos: &[Puesto {
@@ -433,7 +433,7 @@ pub const EXPERIENCIA: &[Empresa] = &[
         }],
     },
     Empresa {
-        nombre: "Universidad Privada del Valle (Univalle)",
+        nombre: T("Universidad Privada del Valle (Univalle)", "Universidad Privada del Valle (Univalle)"),
         lugar: "La Paz, Bolivia",
         periodo: T("2022 — Ene. 2024", "2022 — Jan 2024"),
         puestos: &[Puesto {
@@ -448,6 +448,31 @@ pub const EXPERIENCIA: &[Empresa] = &[
             ],
             enlace: None,
         }],
+    },
+    Empresa {
+        nombre: T("Atención a usuarios y comunidad", "User support and community"),
+        lugar: "La Paz, Bolivia",
+        periodo: T("2019 — Presente", "2019 — Present"),
+        puestos: &[
+            Puesto {
+                titulo: T("Atención y ventas — Negocio familiar", "Customer Service and Sales — Family business"),
+                fecha: T("2023 — Presente", "2023 — Present"),
+                puntos: &[T("Atender a decenas de clientes al día, tomar pedidos por teléfono y WhatsApp y resolver reclamos con calma.", "Serve dozens of customers a day, take orders by phone and WhatsApp and calmly handle complaints.")],
+                enlace: None,
+            },
+            Puesto {
+                titulo: T("Atención y soporte básico — Internet Argos e Internet Marvel", "Customer Service and Basic Tech Support — Internet Argos and Internet Marvel"),
+                fecha: T("2019 — 2023", "2019 — 2023"),
+                puntos: &[T("Guiar a personas con poca experiencia en computación y resolver problemas comunes de sus equipos.", "Guide people with little computer experience and fix common problems with their computers.")],
+                enlace: None,
+            },
+            Puesto {
+                titulo: T("Soporte a usuarios — Comunidad Ubuntu Linux", "User support — Ubuntu Linux Community"),
+                fecha: T("2023 — Presente", "2023 — Present"),
+                puntos: &[T("Ayudar a instalar Linux y a resolver problemas de uso.", "Help people install Linux and solve problems using it.")],
+                enlace: None,
+            },
+        ],
     },
 ];
 
@@ -517,12 +542,6 @@ pub const CERTIFICACIONES: &[Fila] = &[
         T("Scrum y Metodologías Ágiles", "Scrum and Agile Methodologies"),
         T("Meetup con certificado", "Meetup with certificate"),
         T("2023", "2023"),
-        None,
-    ),
-    (
-        T("Comunidad Ubuntu Linux — La Paz", "Ubuntu Linux Community — La Paz"),
-        T("Instalación y soporte a usuarios", "Installation and user support"),
-        T("2023 — Presente", "2023 — Present"),
         None,
     ),
 ];

@@ -510,3 +510,13 @@ html.dark[data-paleta="rosa"] { --fondo: 20 11 16; --panel: 30 18 25; --linea: 5
   .cab a[data-sec="skills"], .cab a[data-sec="education"] { display: none; }
 }
 @media (max-width: 370px) { .cab a[data-sec="contact"] { display: none; } }
+
+/* ---------- QA ---------- */
+.qa-caja { margin-top: 0.75rem; padding: 0.875rem 1.125rem; border: 1px solid rgb(var(--linea)); border-radius: 0.75rem; background: rgb(var(--panel)); }
+.qa-caja .desp-cab { font-weight: 600; }
+.qa-caja .desp-int > :first-child { margin-top: 0.75rem; }
+.qa-caja ol { list-style: decimal; padding-left: 1.25rem; color: rgb(var(--suave)); line-height: 1.7; }
+.qa-caja p { margin-top: 0.5rem; color: rgb(var(--suave)); line-height: 1.6; }
+.qa-caja b { color: rgb(var(--tinta)); }
+.qa-grave { margin-right: 0.625rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(var(--ambar)); }
+.qa-herr li { padding: 0.25rem 0.75rem; font-size: 0.875rem; }

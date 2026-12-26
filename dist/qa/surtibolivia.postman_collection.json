@@ -1,0 +1,65 @@
+{
+  "info": {
+    "name": "SurtiBolivia - API pública de la tienda",
+    "description": "Pruebas de solo lectura sobre la demo https://smb-commerce-platform.vercel.app",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base", "value": "https://smb-commerce-platform.vercel.app" }],
+  "item": [
+    {
+      "name": "Listar productos con límite",
+      "request": { "method": "GET", "url": "{{base}}/api/products?limit=2&page=1" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('responde 200', function () { pm.response.to.have.status(200); });",
+        "const d = pm.response.json();",
+        "pm.test('respeta el límite de 2', function () { pm.expect(d.products.length).to.be.at.most(2); });",
+        "pm.test('informa la página y el total', function () { pm.expect(d.page).to.eql(1); pm.expect(d.total).to.be.at.least(d.products.length); });"
+      ] } }]
+    },
+    {
+      "name": "Buscar algo que no existe",
+      "request": { "method": "GET", "url": "{{base}}/api/products?search=zzzzqqq" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('responde 200', function () { pm.response.to.have.status(200); });",
+        "const d = pm.response.json();",
+        "pm.test('no devuelve productos', function () { pm.expect(d.total).to.eql(0); pm.expect(d.products).to.eql([]); });"
+      ] } }]
+    },
+    {
+      "name": "Filtrar por rango de precio",
+      "request": { "method": "GET", "url": "{{base}}/api/products?minPrice=10&maxPrice=100&limit=50" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('responde 200', function () { pm.response.to.have.status(200); });",
+        "const d = pm.response.json();",
+        "pm.test('hay resultados', function () { pm.expect(d.products.length).to.be.above(0); });",
+        "pm.test('todos los precios están en el rango', function () { pm.expect(d.products.every(function (p) { return p.price >= 10 && p.price <= 100; })).to.be.true; });"
+      ] } }]
+    },
+    {
+      "name": "Ordenar por precio de menor a mayor",
+      "request": { "method": "GET", "url": "{{base}}/api/products?sort=price&order=asc&limit=10" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('responde 200', function () { pm.response.to.have.status(200); });",
+        "const precios = pm.response.json().products.map(function (p) { return p.price; });",
+        "pm.test('vienen ordenados', function () { pm.expect(precios).to.eql(precios.slice().sort(function (a, b) { return a - b; })); });"
+      ] } }]
+    },
+    {
+      "name": "Listar categorías",
+      "request": { "method": "GET", "url": "{{base}}/api/categories" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('responde 200', function () { pm.response.to.have.status(200); });",
+        "const lista = pm.response.json();",
+        "pm.test('cada categoría tiene nombre y slug', function () { pm.expect(lista.length).to.be.above(0); pm.expect(lista.every(function (c) { return Boolean(c.name && c.slug); })).to.be.true; });"
+      ] } }]
+    },
+    {
+      "name": "Buscador con una sola letra",
+      "request": { "method": "GET", "url": "{{base}}/api/search?q=a" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('responde 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('pide al menos 2 letras', function () { pm.expect(pm.response.json().products).to.eql([]); });"
+      ] } }]
+    }
+  ]
+}

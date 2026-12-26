@@ -214,6 +214,7 @@ fn cabecera(l: Idioma, ruta_otra: &str) -> String {
     let items = [
         (x(l, "Enfoque", "Focus"), "focus", "focus"),
         (x(l, "Proyectos", "Projects"), "featured", "featured projects"),
+        ("QA", "qa", "qa"),
         (x(l, "Experiencia", "Experience"), "experience", "experience customer-service"),
         (x(l, "Habilidades", "Skills"), "skills", "skills"),
         (x(l, "Formación", "Education"), "education", "education"),
@@ -344,8 +345,8 @@ fn hero(l: Idioma) -> String {
         x(l, "Desarrollador full stack · La Paz, Bolivia", "Full stack developer · La Paz, Bolivia"),
         x(
             l,
-            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL, y las mejoro con los comentarios de quienes las usan: ya hay 3 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "I build web applications with TypeScript, Next.js and PostgreSQL and improve them with feedback from the people who use them: 3 are already live. Available immediately, remote or on site in La Paz and El Alto."
+            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL. Las pruebo como las usaría un cliente, escucho dónde se traba la gente y las mejoro: ya hay 3 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
+            "I build web applications with TypeScript, Next.js and PostgreSQL. I try them the way a customer would, listen to where people get stuck and improve them: 3 are already live. Available immediately, remote or on site in La Paz and El Alto."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -359,9 +360,9 @@ fn hero(l: Idioma) -> String {
     o.push_str(&pastilla(GITHUB, "GitHub", Some("github")));
     let _ = write!(
         o,
-        r#"</nav><dl class="datos"><div><dt>3</dt><dd>{}</dd></div><div><dt>2022</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
+        r#"</nav><dl class="datos"><div><dt>3</dt><dd>{}</dd></div><div><dt>2019</dt><dd>{}</dd></div><div><dt>ES · EN</dt><dd>{}</dd></div></dl></div>"#,
         x(l, "aplicaciones publicadas", "applications online"),
-        x(l, "trabajo continuo desde", "working continuously since"),
+        x(l, "atendiendo personas desde", "working with people since"),
         x(l, "español nativo · inglés intermedio", "Spanish native · English intermediate"),
     );
     let _ = write!(
@@ -586,9 +587,10 @@ fn proyectos(l: Idioma) -> String {
 // y un índice lateral con barra de progreso acompaña el desplazamiento.
 
 /// (id de la sección, nombre en español, nombre en inglés)
-const CAPITULOS: [(&str, &str, &str); 6] = [
+const CAPITULOS: [(&str, &str, &str); 7] = [
     ("focus", "Qué hago", "What I do"),
     ("featured", "Lo que construí", "What I built"),
+    ("qa", "Cómo lo pruebo", "How I test it"),
     ("experience", "Dónde lo apliqué", "Where I applied it"),
     ("skills", "Con qué trabajo", "What I work with"),
     ("education", "Mi base", "My background"),
@@ -640,26 +642,32 @@ fn recorrido(l: Idioma) -> String {
     let experiencia = capitulo(
         l,
         experiencia(l),
-        3,
-        Some(x(l, "Dónde puse en práctica lo que sé, de lo más reciente a lo más antiguo.", "Where I put what I know into practice, most recent first.")),
+        4,
+        Some(x(l, "Dónde puse en práctica lo que sé y dónde aprendí a escuchar a quien usa las cosas.", "Where I put what I know into practice and learned to listen to the people who use things.")),
     );
     let habilidades = capitulo(
         l,
         habilidades(l),
-        4,
+        5,
         Some(x(l, "Las herramientas que uso en esos proyectos, agrupadas por capa.", "The tools I use in those projects, grouped by layer.")),
     );
     let formacion = capitulo(
         l,
         formacion(l),
-        5,
+        6,
         Some(x(l, "Mis estudios, idiomas y cursos.", "My studies, languages and courses.")),
     );
-    let contacto = capitulo(l, contacto(l), 6, None);
+    let contacto = capitulo(l, contacto(l), 7, None);
+    // La sección de QA es texto fijo, con su rótulo de capítulo incluido.
+    let qa = match l {
+        Idioma::Es => include_str!("qa_es.html"),
+        Idioma::En => include_str!("qa_en.html"),
+    };
     [
         format!(r#"<div class="trio">{enfoque}</div>"#),
         destacado,
         proyectos(l),
+        qa.to_string(),
         format!(r#"<div class="trio">{experiencia}{habilidades}</div>"#),
         formacion,
         contacto,
@@ -678,7 +686,7 @@ fn experiencia(l: Idioma) -> String {
         let titulo = format!(
             r#"<span class="exp-cab"><span class="h3like">{}{}</span><time>{}</time></span>"#,
             icono("maletin", "ico-s"),
-            e(emp.nombre),
+            e(emp.nombre.g(l)),
             e(emp.periodo.g(l))
         );
         let mut cuerpo = format!(r#"<p class="suave chico">{}</p><div class="puestos">"#, e(emp.lugar));
