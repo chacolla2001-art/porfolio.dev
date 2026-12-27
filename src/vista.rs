@@ -343,11 +343,11 @@ fn hero(l: Idioma) -> String {
 <p class="lead">{}</p>
 <nav class="acciones" aria-label="{}">"#,
         x(l, "Disponible para trabajar", "Available for work"),
-        x(l, "Desarrollador full stack · La Paz, Bolivia", "Full stack developer · La Paz, Bolivia"),
+        x(l, "Full stack junior y QA · La Paz, Bolivia", "Junior full stack & QA · La Paz, Bolivia"),
         x(
             l,
-            "Construyo aplicaciones web con TypeScript, Next.js y PostgreSQL. Las pruebo como las usaría un cliente, escucho dónde se traba la gente y las mejoro: ya hay 3 publicadas en línea. Disponible de inmediato, en remoto o presencial en La Paz y El Alto.",
-            "I build web applications with TypeScript, Next.js and PostgreSQL. I try them the way a customer would, listen to where people get stuck and improve them: 3 are already live. Available immediately, remote or on site in La Paz and El Alto."
+            "Desarrollo soluciones tecnológicas y cuido su calidad. Soy egresado de Ingeniería de Sistemas, me gusta trabajar en equipo y aprendo rápido cosas nuevas. Tengo experiencia atendiendo personas y sé escuchar lo que necesitan. Busco un equipo donde aportar en desarrollo y QA, y seguir creciendo.",
+            "I build technology solutions and look after their quality. I am a Systems Engineering graduate, I enjoy teamwork and I pick up new things quickly. I have experience serving people and I know how to listen to what they need. I am looking for a team where I can contribute to development and QA, and keep growing."
         ),
         x(l, "Contacto y enlaces", "Contact and links"),
     );
@@ -816,11 +816,11 @@ fn contacto(l: Idioma) -> String {
 
 pub fn inicio(l: Idioma) -> String {
     let m = Meta {
-        titulo: x(l, "Pedro Chacolla — Desarrollador full stack | La Paz, Bolivia", "Pedro Chacolla — Full stack developer | La Paz, Bolivia").to_string(),
+        titulo: x(l, "Pedro Chacolla — Full stack junior y QA | La Paz, Bolivia", "Pedro Chacolla — Junior full stack & QA | La Paz, Bolivia").to_string(),
         descripcion: x(
             l,
-            "Pedro Abad Chacolla, desarrollador full stack en La Paz, Bolivia. Aplicaciones web claras y útiles con TypeScript, Next.js y PostgreSQL. 3 aplicaciones publicadas.",
-            "Pedro Abad Chacolla, full stack developer based in La Paz, Bolivia. Clear, useful web applications with TypeScript, Next.js and PostgreSQL. 3 applications online.",
+            "Pedro Abad Chacolla, full stack junior y QA en La Paz, Bolivia. Desarrollo soluciones tecnológicas y cuido su calidad.",
+            "Pedro Abad Chacolla, junior full stack and QA based in La Paz, Bolivia. I build technology solutions and look after their quality.",
         )
         .to_string(),
         ruta_es: Idioma::Es.inicio().to_string(),
