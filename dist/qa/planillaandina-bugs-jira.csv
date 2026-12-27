@@ -1,25 +1,78 @@
 Summary,Issue Type,Priority,Description
-"A manager account can see every employee's salary",Bug,Highest,"Steps:
+"PA-01 Payroll deducts the 10% health contribution from the employee",Bug,Highest,"Steps:
+1. Sign in as administrator and open “Planilla” (payroll).
+2. Choose March 2025 and click “Consultar” (search).
+3. Check the “Seg. Salud” (health) column and the net pay.
+
+Expected: in Bolivia the employer pays the 10% health contribution; the employee is charged pensions (12.71%) and, when applicable, RC-IVA.
+Actual: an extra 10% is taken from each person's salary.
+Suggestion: record health as an employer cost and do not subtract it from net pay."
+"PA-02 Generate, approve and export payroll do nothing",Bug,Highest,"Steps:
+1. Sign in as administrator and open “Planilla” (payroll).
+2. Click “Generar Planilla”, “Aprobar Todo” (approve all) and “Exportar PDF”.
+
+Expected: payroll is generated, approved and downloaded.
+Actual: no button responds and no request reaches the server.
+Suggestion: connect the buttons to the payroll API, which already creates the payslips."
+"PA-03 A manager account can see every salary",Bug,Highest,"Steps:
 1. Sign in with the manager demo account.
-2. Open ""Planilla"" (payroll) in the side menu.
-3. Choose March 2025 and click ""Consultar"".
+2. Open “Planilla” (payroll) in the menu.
+3. Choose March 2025 and click “Consultar” (search).
 
 Expected: only HR and administrators see salaries.
 Actual: the whole payroll is shown, with each person's pay.
 Suggestion: hide the option for that role and block the page too."
-"""Edit employee"" opens a page that does not exist",Bug,High,"Steps:
-1. Sign in with the administrator demo account.
-2. Open ""Empleados"" (employees).
+"PA-04 Two of the three demo accounts on the login screen do not work",Bug,High,"Steps:
+1. Open the login screen.
+2. Sign in with the HR account listed there.
+3. Repeat with the employee account.
+
+Expected: both sign in.
+Actual: the server answers 401 and the login screen stays.
+Suggestion: make the seed passwords match the ones on screen."
+"PA-05 “Edit employee” opens a page that does not exist",Bug,High,"Steps:
+1. Sign in as administrator.
+2. Open “Empleados” (employees).
 3. Click the pencil icon on any employee.
 
 Expected: a form to correct the employee's data.
 Actual: a 404 error; no record can be corrected.
 Suggestion: build the edit screen, or remove the icon until it exists."
-"The notification bell shows ""3"" and does nothing",Bug,Low,"Steps:
-1. Sign in with any demo account.
+"PA-06 Leave and expense requests cannot be created or approved",Bug,High,"Steps:
+1. Sign in as administrator and open “Permisos” (leave).
+2. Click “Nueva Solicitud” (new request), then approve or reject a pending one.
+3. Repeat in “Gastos” (expenses).
+
+Expected: the form opens and the request changes status.
+Actual: the buttons do not respond.
+Suggestion: connect them to the API, which already creates requests and changes their status."
+"PA-07 The payroll filter does not offer 2027",Bug,Medium,"Steps:
+1. Open payroll in January 2027, or add ?month=1&year=2027 to the URL.
+2. Look at the “Año” (year) list.
+
+Expected: 2027 is listed and selected.
+Actual: the list ends at 2026 and shows 2023, while the period reads 1/2027.
+Suggestion: build the list from the current year."
+"PA-08 A negative salary is accepted",Bug,Medium,"Steps:
+1. Open employees, then “Nuevo Empleado” (new employee).
+2. Type -5000 in “Salario” (salary).
+
+Expected: both the form and the API reject it.
+Actual: the form treats it as valid and the API stores it as is (checked with a mocked database).
+Suggestion: require a value above zero on both sides."
+"PA-09 Create and export buttons do not respond in eight modules",Bug,Medium,"Steps:
+1. Sign in as administrator.
+2. Open contracts, departments, performance, recruiting, documents, reports, assets or attendance.
+3. Click “New…”, “Edit” or “Export”.
+
+Expected: a form opens or a file downloads.
+Actual: nothing happens.
+Suggestion: hide the buttons until they are built."
+"PA-10 The notification bell shows “3” and does nothing",Bug,Low,"Steps:
+1. Sign in with any working account.
 2. Look at the bell at the top right.
 3. Click it.
 
 Expected: a list with three notifications.
-Actual: nothing happens and the ""3"" stays.
+Actual: nothing happens and the “3” stays.
 Suggestion: remove the number until notifications exist."

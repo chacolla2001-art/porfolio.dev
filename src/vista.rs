@@ -3,6 +3,7 @@
 
 use crate::datos::*;
 use crate::logos;
+use crate::qa;
 use std::fmt::Write;
 
 /// Elige entre español e inglés para un texto de la interfaz.
@@ -663,6 +664,7 @@ fn recorrido(l: Idioma) -> String {
         Idioma::Es => include_str!("qa_es.html"),
         Idioma::En => include_str!("qa_en.html"),
     };
+    let qa = qa.replace("<!--QA_POR_PROYECTO-->", &qa_por_proyecto(l));
     [
         format!(r#"<div class="trio">{enfoque}</div>"#),
         destacado,
@@ -831,6 +833,141 @@ pub fn inicio(l: Idioma) -> String {
 
 // ---------- Página de un proyecto ----------
 
+/// Cuántos errores, casos y pruebas automáticas tiene un proyecto.
+fn resumen_qa(l: Idioma, q: &qa::Qa) -> String {
+    match l {
+        Idioma::Es => format!("{} errores reportados · {} casos de prueba · {} pruebas automáticas", q.fallos.len(), q.casos.len(), q.automaticas),
+        Idioma::En => format!("{} bugs reported · {} test cases · {} automated tests", q.fallos.len(), q.casos.len(), q.automaticas),
+    }
+}
+
+/// Tarjetas del inicio con el control de calidad de cada proyecto.
+fn qa_por_proyecto(l: Idioma) -> String {
+    let mut o = String::from(r#"<ul class="rejilla-3 certs">"#);
+    for q in qa::QA {
+        let Some(p) = PROYECTOS.iter().find(|p| p.slug == q.slug) else { continue };
+        let nombre = p.titulo.g(l).split(':').next().unwrap_or_default();
+        let _ = write!(
+            o,
+            r##"<li class="caja cert" data-anim><b>{}</b><p class="suave chico">{}</p><a class="enlace chico" href="{}#qa">{} →</a></li>"##,
+            e(nombre),
+            e(&resumen_qa(l, q)),
+            l.proyecto(p.slug),
+            x(l, "Ver el detalle", "See the detail")
+        );
+    }
+    o.push_str("</ul>");
+    o
+}
+
+/// Control de calidad en la página de un proyecto: plan, casos y errores.
+fn seccion_qa(l: Idioma, q: &qa::Qa) -> String {
+    let mut o = String::from(r#"<section id="qa" class="qa-proy">"#);
+    let _ = write!(
+        o,
+        r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><p class="qa-resumen" data-anim>{}</p><p class="suave chico" data-anim>{} {}. {}</p>"#,
+        x(l, "Control de calidad", "Quality assurance"),
+        e(&resumen_qa(l, q)),
+        x(l, "Ejecutado el", "Run on"),
+        e(qa::FECHA.g(l)),
+        x(
+            l,
+            "Cada caso dice si pasa o falla; los errores se pudieron reproducir y siguen abiertos.",
+            "Each case shows whether it passes or fails; every bug was reproduced and is still open."
+        )
+    );
+
+    // Plan, con el resultado calculado a partir de los errores abiertos
+    let mut plan = String::new();
+    for (k, v) in q.plan {
+        let _ = write!(plan, "<p><b>{}:</b> {}</p>", e(k.g(l)), e(v.g(l)));
+    }
+    let cuantos = |g: qa::Grave| q.fallos.iter().filter(|f| f.grave == g).count();
+    let (criticos, altos) = (cuantos(qa::Grave::Critico), cuantos(qa::Grave::Alto));
+    let resultado = match (l, criticos + altos) {
+        (Idioma::Es, 0) => "cumple el criterio de salida.".to_string(),
+        (Idioma::En, 0) => "meets the exit criteria.".to_string(),
+        (Idioma::Es, _) => format!("no cumple el criterio de salida; errores abiertos: {criticos} críticos y {altos} altos."),
+        (Idioma::En, _) => format!("does not meet the exit criteria; open bugs: {criticos} critical and {altos} high."),
+    };
+    let _ = write!(plan, "<p><b>{}:</b> {}</p>", x(l, "Resultado", "Result"), resultado);
+    let titulo = format!("<span>{}</span>", x(l, "Plan de pruebas", "Test plan"));
+    o.push_str(&desplegable("h4", "qa-caja", &titulo, &plan, false));
+
+    let fallan = q.casos.iter().filter(|c| matches!(c.estado, qa::Estado::Falla(_))).count();
+    let mut casos = String::from(r#"<ol class="qa-casos">"#);
+    for c in q.casos {
+        let (clase, estado) = match c.estado {
+            qa::Estado::Auto => ("", x(l, "Pasa · automática", "Pass · automated").to_string()),
+            qa::Estado::Manual => ("", x(l, "Pasa · manual", "Pass · manual").to_string()),
+            qa::Estado::Falla(id) => (" falla", format!("{} · {id}", x(l, "Falla", "Fail"))),
+        };
+        let _ = write!(
+            casos,
+            r#"<li><b>{}:</b> {} <span class="qa-estado{clase}">{estado}</span></li>"#,
+            e(c.accion.g(l)),
+            e(c.esperado.g(l))
+        );
+    }
+    casos.push_str("</ol>");
+    let pasan = q.casos.len() - fallan;
+    let titulo = match l {
+        Idioma::Es => format!("<span>{} casos de prueba: {pasan} pasan y {fallan} fallan</span>", q.casos.len()),
+        Idioma::En => format!("<span>{} test cases: {pasan} pass and {fallan} fail</span>", q.casos.len()),
+    };
+    o.push_str(&desplegable("h4", "qa-caja", &titulo, &casos, false));
+
+    let _ = write!(o, r#"<h4 class="qa-sub" data-anim>{}</h4>"#, x(l, "Errores reportados", "Reported bugs"));
+    for f in q.fallos {
+        let mut cuerpo = String::from("<ol>");
+        for paso in f.pasos {
+            let _ = write!(cuerpo, "<li>{}</li>", e(paso.g(l)));
+        }
+        let _ = write!(
+            cuerpo,
+            "</ol><p><b>{}:</b> {}</p><p><b>{}:</b> {}</p><p><b>{}:</b> {}</p>",
+            x(l, "Esperado", "Expected"),
+            e(f.esperado.g(l)),
+            x(l, "Obtenido", "Actual"),
+            e(f.obtenido.g(l)),
+            x(l, "Sugerencia", "Suggestion"),
+            e(f.sugerencia.g(l))
+        );
+        let titulo = format!(
+            r#"<span><span class="qa-grave">{} · {}</span>{}</span>"#,
+            f.id,
+            f.grave.nombre().g(l),
+            e(f.titulo.g(l))
+        );
+        o.push_str(&desplegable("h5", "qa-caja", &titulo, &cuerpo, false));
+    }
+    let _ = write!(
+        o,
+        r#"<p class="nota" data-anim><a href="/qa/{}" download>{} →</a></p>"#,
+        q.csv,
+        x(l, "Descargar los reportes para importarlos en Jira (CSV, en inglés)", "Download the reports to import into Jira (CSV)")
+    );
+
+    let _ = write!(
+        o,
+        r#"<h4 class="qa-sub" data-anim>{}</h4><p class="suave chico" data-anim><b>{}.</b> {}</p>"#,
+        x(l, "Pruebas automáticas", "Automated tests"),
+        match l {
+            Idioma::Es => format!("{} pruebas", q.automaticas),
+            Idioma::En => format!("{} tests", q.automaticas),
+        },
+        e(q.sobre.g(l))
+    );
+    if let Some(url) = q.codigo {
+        let _ = write!(o, r#"<p class="nota" data-anim><a href="{url}" target="_blank" rel="noopener noreferrer">{} →</a></p>"#, x(l, "Qué cubren y cómo correrlas", "What they cover and how to run them"));
+    }
+    if let Some((texto, url)) = q.extra {
+        let _ = write!(o, r#"<p class="nota" data-anim><a href="{url}" download>{} →</a></p>"#, e(texto.g(l)));
+    }
+    o.push_str("</section>");
+    o
+}
+
 pub fn proyecto(l: Idioma, i: usize) -> String {
     let p = &PROYECTOS[i];
     let titulo = p.titulo.g(l);
@@ -914,6 +1051,10 @@ pub fn proyecto(l: Idioma, i: usize) -> String {
     }
     if let Some(n) = p.nota {
         let _ = write!(o, r#"<p class="nota" data-anim>{}</p>"#, e(n.g(l)));
+    }
+
+    if let Some(q) = qa::de(p.slug) {
+        o.push_str(&seccion_qa(l, q));
     }
 
     // Relacionados: mismo stack

@@ -8,6 +8,7 @@
 
 mod datos;
 mod logos;
+mod qa;
 mod vista;
 
 use datos::{Idioma, PROYECTOS, SITIO};
@@ -68,6 +69,12 @@ fn generar() -> std::io::Result<()> {
         }
     }
 
+    // Reportes de errores de cada proyecto, para importarlos en Jira
+    fs::create_dir_all(dist.join("qa"))?;
+    for q in qa::QA {
+        fs::write(dist.join("qa").join(q.csv), qa::csv(q))?;
+    }
+
     fs::write(dist.join("estilos.css"), ESTILOS)?;
     fs::write(dist.join("app.js"), SCRIPT)?;
 
@@ -78,7 +85,7 @@ fn generar() -> std::io::Result<()> {
     mapa.push_str("</urlset>\n");
     fs::write(dist.join("sitemap.xml"), mapa)?;
     fs::write(dist.join("robots.txt"), format!("User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n"))?;
-    println!("Sitio generado en dist/: {paginas} páginas, {copiados} archivos copiados de public/ y 4 más");
+    println!("Sitio generado en dist/: {paginas} páginas, {copiados} archivos copiados de public/ y {} más", 4 + qa::QA.len());
     Ok(())
 }
 

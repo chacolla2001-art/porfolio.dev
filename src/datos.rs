@@ -351,8 +351,8 @@ pub const PROYECTOS: &[Proyecto] = &[
             "SurtiBolivia, a fictional online supermarket in La Paz: 36 products priced in bolivianos and 15 sample orders.",
         ),
         descripcion: T(
-            "Tienda en línea para pequeños negocios con catálogo, carrito, cupones, panel de administración y pagos con Stripe.",
-            "Online store for small businesses with catalog, cart, coupons, admin panel and Stripe payments.",
+            "Tienda en línea para pequeños negocios con catálogo, carrito, cupones y panel de administración. El cobro con Stripe está en la API; falta conectar el botón de pago.",
+            "Online store for small businesses with catalog, cart, coupons and admin panel. Stripe checkout exists in the API; the pay button is not wired up yet.",
         ),
         etiquetas: &["Next.js 14", "Prisma", "PostgreSQL (Neon)", "Stripe"],
         destacado: true,

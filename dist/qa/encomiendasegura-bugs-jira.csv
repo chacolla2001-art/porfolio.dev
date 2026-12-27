@@ -1,0 +1,37 @@
+Summary,Issue Type,Priority,Description
+"ES-01 A phone number with an extra digit is accepted and the notice goes to another number",Bug,High,"Steps:
+1. Sign in as staff and open “Registrar” (register).
+2. Type 10 digits as the phone number, for example 7654321099, and save.
+3. Click “Enviar aviso por WhatsApp” (send WhatsApp notice).
+
+Expected: a warning that the phone number must have 8 digits.
+Actual: it is saved, and the WhatsApp link uses those 10 digits without Bolivia's country code (591).
+Suggestion: require 8 digits, or 11 when it starts with 591."
+"ES-02 A package registered with a wrong value cannot be corrected",Bug,Medium,"Steps:
+1. Register a package with a mistyped phone number or amount.
+2. Open its detail sheet from “Pendientes” (pending).
+
+Expected: an option to correct the data.
+Actual: it can only be handed over, returned, notified, printed or given photos.
+Suggestion: add an “Edit details” action and record the change in the history."
+"ES-03 On a phone, the notify and hand-over buttons are off screen",Bug,Medium,"Steps:
+1. Sign in as staff on a 375 px wide screen.
+2. Look at the “Pendientes” (pending) list.
+
+Expected: each package's actions in view.
+Actual: the table is more than twice as wide as the screen and has to be scrolled sideways.
+Suggestion: on narrow screens, hide columns or move the actions below the name."
+"ES-04 The browser's Back button leaves the app",Bug,Medium,"Steps:
+1. Sign in and open “Caja” (cash) from the menu.
+2. Press the browser's Back button.
+
+Expected: to return to the previous screen.
+Actual: screen changes are not added to the history, so Back leaves the site; reloading returns to “Pendientes”.
+Suggestion: keep the current screen in the URL."
+"ES-05 Switching tabs clears what was typed in the register form",Bug,Low,"Steps:
+1. Open the register form and fill in seller, name and phone.
+2. Go to “Pendientes” without saving and come back.
+
+Expected: the data is still there, or a confirmation is asked before losing it.
+Actual: the form is empty.
+Suggestion: keep the draft until it is saved."

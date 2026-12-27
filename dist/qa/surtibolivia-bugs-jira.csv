@@ -1,0 +1,46 @@
+Summary,Issue Type,Priority,Description
+"SB-01 There is no add-to-cart button",Bug,Highest,"Steps:
+1. Open the store.
+2. Look at the product cards and open a product page.
+
+Expected: an “Add to cart” button.
+Actual: there is none, so nothing can be bought from the catalog.
+Suggestion: use the already written button on the cards and on the product page."
+"SB-02 A nonexistent coupon is reported as applied and the total becomes “BsNaN”",Bug,Highest,"Steps:
+1. With a product in the cart, type NOEXISTE as the coupon.
+2. Apply it.
+
+Expected: an invalid coupon warning and the same total.
+Actual: “Cupón aplicado: -BsNaN” (coupon applied) and the total shows “BsNaN”.
+Suggestion: check that the response says the coupon is valid before discounting."
+"SB-03 “Pay” does not lead to checkout",Bug,High,"Steps:
+1. With a product in the cart, click “Pagar” (pay).
+
+Expected: test-mode checkout opens.
+Actual: only a “payment gateway under development” message appears.
+Suggestion: connect the button to the checkout API, which is already written."
+"SB-04 The cart allows more units than are in stock",Bug,High,"Steps:
+1. Put the “Hamaca Artesanal” hammock (10 in stock) in the cart.
+2. Press + until it reads 11.
+
+Expected: the quantity stops at 10 with a warning.
+Actual: it goes to 11 and prices all 11.
+Suggestion: cap the quantity at stock and check it again at checkout."
+"SB-05 The sample coupons are expired",Bug,Medium,"Steps:
+1. With a product in the cart, apply SURTI10.
+
+Expected: a demo coupon that works.
+Actual: the answer is “Cupón expirado” (coupon expired).
+Suggestion: give the sample coupons a long validity date."
+"SB-06 A coupon typed in lower case is not recognised",Bug,Low,"Steps:
+1. Apply “surti10” instead of “SURTI10”.
+
+Expected: the same answer as in upper case.
+Actual: “Cupón inválido o inactivo” (invalid or inactive coupon).
+Suggestion: upper-case the code before looking it up."
+"SB-07 The hammock photo shows a dining room",Bug,Low,"Steps:
+1. Find “Hamaca Artesanal” and look at its photo.
+
+Expected: a photo of a hammock.
+Actual: a table with chairs.
+Suggestion: replace the image."
