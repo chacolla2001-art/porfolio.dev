@@ -2,7 +2,6 @@
 //!
 //! Solo se escribe aquí lo comprobado: un caso «pasa» porque lo cubre una prueba
 //! automática o se ejecutó a mano, y un error se publica si se pudo reproducir.
-//! Los fallos de seguridad no se publican mientras la demo siga expuesta.
 
 use crate::datos::T;
 
