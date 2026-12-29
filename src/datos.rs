@@ -402,14 +402,6 @@ pub const EXPERIENCIA: &[Empresa] = &[
                     url: "https://play.google.com/store/apps/details?id=com.univalle.pedrochacolla",
                 }),
             },
-            Puesto {
-                titulo: T("Practicante — Soporte de Servidores e Infraestructura", "Intern — Server and Infrastructure Support"),
-                fecha: T("Ene. 2025 — Ago. 2025", "Jan 2025 — Aug 2025"),
-                puntos: &[
-                    T("Mantener servidores Linux y administrar servicios de red.", "Maintain Linux servers and manage network services."),
-                ],
-                enlace: None,
-            },
         ],
     },
     Empresa {
