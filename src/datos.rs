@@ -382,11 +382,11 @@ pub const EXPERIENCIA: &[Empresa] = &[
     Empresa {
         nombre: T("Mi Teleférico — Parque de las Culturas", "Mi Teleférico — Parque de las Culturas"),
         lugar: "La Paz, Bolivia",
-        periodo: T("Ago. 2024 — Jun. 2026", "Aug 2024 — Jun 2026"),
+        periodo: T("Ene. 2023 — Nov. 2023", "Jan 2023 — Nov 2023"),
         puestos: &[
             Puesto {
                 titulo: T("Tesista — Sistema de Realidad Mixta", "Thesis Student — Mixed Reality System"),
-                fecha: T("Ago. 2024 — Jun. 2026", "Aug 2024 — Jun 2026"),
+                fecha: T("Ene. 2023 — Nov. 2023", "Jan 2023 — Nov 2023"),
                 puntos: &[
                     T(
                         "Diseñar e implementar una aplicación de realidad mixta con ARCore para el Parque de las Culturas y de la Madre Tierra.",
@@ -407,10 +407,10 @@ pub const EXPERIENCIA: &[Empresa] = &[
     Empresa {
         nombre: T("Centro Boliviano Americano (CBA)", "Centro Boliviano Americano (CBA)"),
         lugar: "La Paz, Bolivia",
-        periodo: T("Feb. 2024 — May. 2024", "Feb 2024 — May 2024"),
+        periodo: T("Ago. 2024 — Dic. 2024", "Aug 2024 — Dec 2024"),
         puestos: &[Puesto {
             titulo: T("Practicante — Desarrollador Web", "Intern — Web Developer"),
-            fecha: T("Feb. 2024 — May. 2024", "Feb 2024 — May 2024"),
+            fecha: T("Ago. 2024 — Dic. 2024", "Aug 2024 — Dec 2024"),
             puntos: &[
                 T(
                     "Desarrollar una plataforma de control de acceso con Angular y .NET Core.",
@@ -427,10 +427,10 @@ pub const EXPERIENCIA: &[Empresa] = &[
     Empresa {
         nombre: T("Universidad Privada del Valle (Univalle)", "Universidad Privada del Valle (Univalle)"),
         lugar: "La Paz, Bolivia",
-        periodo: T("2022 — Ene. 2024", "2022 — Jan 2024"),
+        periodo: T("Ago. 2022 — Dic. 2022", "Aug 2022 — Dec 2022"),
         puestos: &[Puesto {
             titulo: T("Auxiliar de Docencia — Lógica y Programación", "Teaching Assistant — Logic and Programming"),
-            fecha: T("2022 — Ene. 2024", "2022 — Jan 2024"),
+            fecha: T("Ago. 2022 — Dic. 2022", "Aug 2022 — Dec 2022"),
             puntos: &[
                 T("Dictar clases prácticas y diseñar evaluaciones.", "Teach practical classes and design assessments."),
                 T(
@@ -518,7 +518,7 @@ pub const EDUCACION: &[Fila] = &[
     (
         T("Universidad Privada del Valle (Univalle)", "Universidad Privada del Valle (Univalle)"),
         T("Egresado en Ingeniería de Sistemas", "Systems Engineering graduate"),
-        T("2019 — 2025", "2019 — 2025"),
+        T("2020 — 2027", "2020 — 2027"),
         None,
     ),
 ];
