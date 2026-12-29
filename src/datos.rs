@@ -385,17 +385,10 @@ pub const EXPERIENCIA: &[Empresa] = &[
         periodo: T("Ene. 2023 — Nov. 2023", "Jan 2023 — Nov 2023"),
         puestos: &[
             Puesto {
-                titulo: T("Tesista — Sistema de Realidad Mixta", "Thesis Student — Mixed Reality System"),
+                titulo: T("Practicante", "Intern"),
                 fecha: T("Ene. 2023 — Nov. 2023", "Jan 2023 — Nov 2023"),
                 puntos: &[
-                    T(
-                        "Diseñar e implementar una aplicación de realidad mixta con ARCore para el Parque de las Culturas y de la Madre Tierra.",
-                        "Design and implement a mixed reality application with ARCore for the Parque de las Culturas y de la Madre Tierra.",
-                    ),
-                    T(
-                        "Documentar el sistema para su entrega como proyecto de grado.",
-                        "Document the system for submission as a degree project.",
-                    ),
+                    T("Desarrollé una app Android de realidad mixta con ARCore para el Parque de las Culturas y de la Madre Tierra, publicada en Google Play.", "Built a mixed reality Android app with ARCore for the Parque de las Culturas y de la Madre Tierra, published on Google Play."),
                 ],
                 enlace: Some(Enlace {
                     texto: T("Ver la app en Google Play", "See the app on Google Play"),
@@ -518,7 +511,7 @@ pub const EDUCACION: &[Fila] = &[
     (
         T("Universidad Privada del Valle (Univalle)", "Universidad Privada del Valle (Univalle)"),
         T("Egresado en Ingeniería de Sistemas", "Systems Engineering graduate"),
-        T("2020 — 2027", "2020 — 2027"),
+        T("2020 — 2026", "2020 — 2026"),
         None,
     ),
 ];

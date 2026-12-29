@@ -773,7 +773,7 @@ fn formacion(l: Idioma) -> String {
         icono("globo", "ico"),
         x(l, "Idiomas", "Languages"),
         idioma(x(l, "Español", "Spanish"), x(l, "Nativo", "Native"), x(l, "Lengua materna", "Mother tongue")),
-        idioma(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2019 — 2025"),
+        idioma(x(l, "Inglés", "English"), x(l, "Intermedio", "Intermediate"), "Centro Boliviano Americano (CBA) · 2018 — 2025"),
     );
     // Cursos: tarjetas pequeñas en rejilla
     let _ = write!(o, r#"<h3 class="grupo" data-anim><span>{}</span><span class="regla"></span></h3><ul class="rejilla-3 certs">"#, x(l, "Cursos y certificaciones", "Courses and certifications"));
