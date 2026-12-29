@@ -518,15 +518,9 @@ pub const EDUCACION: &[Fila] = &[
 
 pub const CERTIFICACIONES: &[Fila] = &[
     (
-        T("CCNA 1 y 2 — Cisco Networking Academy", "CCNA 1 and 2 — Cisco Networking Academy"),
+        T("CCNA 1 y 2 (cursos) — Cisco Networking Academy", "CCNA 1 and 2 (course completion) — Cisco Networking Academy"),
         T("Redes y fundamentos de networking", "Networking fundamentals"),
         T("Nov. 2023", "Nov 2023"),
-        None,
-    ),
-    (
-        T("Scrum y Metodologías Ágiles", "Scrum and Agile Methodologies"),
-        T("Meetup con certificado", "Meetup with certificate"),
-        T("2023", "2023"),
         None,
     ),
 ];
